@@ -133,6 +133,7 @@ public partial class SchedaInterventoViewModel(ShellViewModel shell, Guid interv
             : null;
         OnPropertyChanged(nameof(SenzaRighe));
         OnPropertyChanged(nameof(PuoScaricareRapportino));
+        await CaricaFgasAsync(intervento);
 
         var aperto = intervento.Stato is "da_pianificare" or "pianificato" or "in_corso";
         PuoPianificare = aperto && shell.PianificaInterventi;
@@ -243,6 +244,50 @@ public partial class SchedaInterventoViewModel(ShellViewModel shell, Guid interv
             shell.MostraDialogo(new AnnullamentoInterventoViewModel(shell, intervento, () => _ = CaricaAsync()));
         }
     }
+
+    private IReadOnlyList<ApparecchiaturaFgas> _apparecchiature = [];
+
+    /// <summary>Operazioni F-Gas registrate con questo intervento.</summary>
+    public ObservableCollection<RigaOperazioneFgas> OperazioniFgas { get; } = [];
+
+    /// <summary>La sezione compare solo se l'impianto ha apparecchiature F-Gas.</summary>
+    [ObservableProperty]
+    public partial bool HaFgas { get; set; }
+
+    [ObservableProperty]
+    public partial bool PuoRegistrareFgas { get; set; }
+
+    public bool SenzaOperazioniFgas => OperazioniFgas.Count == 0;
+
+    private async Task CaricaFgasAsync(Intervento intervento)
+    {
+        OperazioniFgas.Clear();
+        _apparecchiature = shell.VedeFgas ? (await shell.Api.ApparecchiatureFgasAsync(intervento.ImpiantoId)).Valore ?? [] : [];
+        var oggi = FormatoInterventi.Oggi(shell.Orologio);
+        foreach (var o in _apparecchiature.SelectMany(a => a.Operazioni).Where(o => o.InterventoId == interventoId).OrderByDescending(o => o.EseguitoIl))
+        {
+            OperazioniFgas.Add(FormatoFgas.Riga(o, oggi, shell.GestisceFgas));
+        }
+
+        HaFgas = _apparecchiature.Count > 0;
+        PuoRegistrareFgas = HaFgas && shell.ScriveFgas && intervento.Stato != "annullato";
+        OnPropertyChanged(nameof(SenzaOperazioniFgas));
+    }
+
+    [RelayCommand]
+    private async Task RegistraOperazioneFgasAsync()
+    {
+        if (_intervento is not { } intervento || _apparecchiature.Count == 0)
+        {
+            return;
+        }
+
+        var tecnici = shell.GestisceFgas ? await shell.TecniciPerDialogoAsync() : [];
+        shell.MostraDialogo(new OperazioneFgasViewModel(shell, intervento, _apparecchiature, tecnici, () => _ = CaricaAsync()));
+    }
+
+    [RelayCommand]
+    private void AnnullaOperazioneFgas(RigaOperazioneFgas riga) => FormatoFgas.ChiediAnnullamento(shell, riga, () => _ = CaricaAsync());
 
     // Si torna alla settimana dell'intervento; se non è ancora pianificato, a quella di oggi.
     private DateOnly Giorno() =>

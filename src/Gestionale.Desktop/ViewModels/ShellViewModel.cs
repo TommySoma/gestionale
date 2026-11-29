@@ -164,6 +164,29 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
     /// <summary>I promemoria ai clienti li invia chi gestisce le scadenze di tutta l'azienda.</summary>
     public bool InviaPromemoria => Profilo.Permessi.Any(p => p.Codice == "scadenze.scrittura" && p.Ambito == "tutti");
 
+    public bool VedeFgas => Profilo.Ha("fgas.lettura");
+
+    /// <summary>Registrare operazioni e dati delle apparecchiature: anche il Tecnico, sui propri impianti.</summary>
+    public bool ScriveFgas => Profilo.Ha("fgas.scrittura");
+
+    /// <summary>Annullare, togliere apparecchiature e segnare le comunicazioni spetta all'ufficio.</summary>
+    public bool GestisceFgas => Profilo.Permessi.Any(p => p.Codice == "fgas.scrittura" && p.Ambito == "tutti");
+
+    /// <summary>Le comunicazioni alla Banca dati FGAS riguardano tutta l'azienda: il Tecnico non le vede.</summary>
+    public bool VedeComunicazioniFgas => Profilo.Permessi.Any(p => p.Codice == "fgas.lettura" && p.Ambito == "tutti");
+
+    [ObservableProperty]
+    public partial bool FgasAttivo { get; set; }
+
+    [RelayCommand]
+    public async Task ApriComunicazioniFgasAsync()
+    {
+        Evidenzia(nameof(FgasAttivo));
+        var comunicazioni = new ComunicazioniFgasViewModel(this);
+        Contenuto = comunicazioni;
+        await comunicazioni.CaricaAsync();
+    }
+
     public void ApriImportazione()
     {
         Evidenzia(nameof(ClientiAttivo));
@@ -246,6 +269,7 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
         RapportiAttivo = area == nameof(RapportiAttivo);
         BolliniAttivo = area == nameof(BolliniAttivo);
         InviiAttivo = area == nameof(InviiAttivo);
+        FgasAttivo = area == nameof(FgasAttivo);
     }
 
     private VociImpianti? _vociImpianti;

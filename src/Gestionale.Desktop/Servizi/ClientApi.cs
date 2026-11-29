@@ -376,6 +376,44 @@ public sealed class ClientApi : IDisposable
     public Task<Risposta<IReadOnlyList<Promemoria>>> InviaPromemoriaAsync(IReadOnlyList<Guid> scadenze, string? nota, CancellationToken ct = default) =>
         AutenticataAsync<IReadOnlyList<Promemoria>>(HttpMethod.Post, "api/promemoria", new { scadenze, nota }, ct);
 
+    // --- Registro F-Gas (M4b, ADR 0008) -----------------------------------
+
+    public Task<Risposta<IReadOnlyList<GasFluorurato>>> GasFluoruratiAsync(CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<GasFluorurato>>(HttpMethod.Get, "api/fgas/gas", null, ct);
+
+    public Task<Risposta<IReadOnlyList<ApparecchiaturaFgas>>> ApparecchiatureFgasAsync(Guid impiantoId, CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<ApparecchiaturaFgas>>(HttpMethod.Get, $"api/impianti/{impiantoId}/fgas", null, ct);
+
+    public Task<Risposta<EsitoScrittura>> SalvaApparecchiaturaFgasAsync(Guid impiantoId, Guid generatoreId, DatiApparecchiatura dati, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScrittura>(HttpMethod.Put, $"api/impianti/{impiantoId}/generatori/{generatoreId}/fgas", dati, ct);
+
+    public Task<Risposta<object>> EliminaApparecchiaturaFgasAsync(Guid impiantoId, Guid generatoreId, int versione, CancellationToken ct = default) =>
+        AutenticataAsync<object>(HttpMethod.Delete, $"api/impianti/{impiantoId}/generatori/{generatoreId}/fgas?versione={versione}", null, ct);
+
+    public Task<Risposta<EsitoScrittura>> RegistraOperazioneFgasAsync(DatiOperazioneFgas dati, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScrittura>(HttpMethod.Post, "api/fgas/operazioni", dati, ct);
+
+    public Task<Risposta<EsitoScrittura>> AnnullaOperazioneFgasAsync(Guid operazioneId, int versione, string motivo, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScrittura>(HttpMethod.Post, $"api/fgas/operazioni/{operazioneId}/annullamento", new { versione, motivo }, ct);
+
+    public Task<Risposta<EsitoScrittura>> SegnaComunicataFgasAsync(Guid operazioneId, int versione, DateOnly comunicatoIl, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScrittura>(HttpMethod.Post, $"api/fgas/operazioni/{operazioneId}/comunicazione", new { versione, comunicatoIl }, ct);
+
+    /// <summary>Le operazioni da inserire nella Banca dati FGAS; con tutte=true anche quelle già comunicate.</summary>
+    public Task<Risposta<IReadOnlyList<ComunicazioneFgas>>> ComunicazioniFgasAsync(bool tutte, CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<ComunicazioneFgas>>(HttpMethod.Get, $"api/fgas/comunicazioni?daComunicare={(tutte ? "false" : "true")}", null, ct);
+
+    public Task<Risposta<IReadOnlyList<Certificazione>>> CertificazioniAsync(CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<Certificazione>>(HttpMethod.Get, "api/fgas/certificazioni", null, ct);
+
+    public Task<Risposta<EsitoScrittura>> SalvaCertificazioneAsync(Guid? certificazioneId, DatiCertificazione dati, CancellationToken ct = default) =>
+        certificazioneId is { } id
+            ? AutenticataAsync<EsitoScrittura>(HttpMethod.Put, $"api/fgas/certificazioni/{id}", dati, ct)
+            : AutenticataAsync<EsitoScrittura>(HttpMethod.Post, "api/fgas/certificazioni", dati, ct);
+
+    public Task<Risposta<object>> EliminaCertificazioneAsync(Guid certificazioneId, int versione, CancellationToken ct = default) =>
+        AutenticataAsync<object>(HttpMethod.Delete, $"api/fgas/certificazioni/{certificazioneId}?versione={versione}", null, ct);
+
     // --- Importazione da CSV (M4b) -----------------------------------------
 
     /// <summary>Fa tutto il lavoro dell'importazione e lo annulla: dice cosa succederà.</summary>

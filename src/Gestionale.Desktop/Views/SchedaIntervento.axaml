@@ -98,6 +98,39 @@
               </ItemsControl>
             </StackPanel>
           </Border>
+
+          <!-- Registro F-Gas: le operazioni di questo intervento sulle apparecchiature dell'impianto -->
+          <Border Classes="scheda" IsVisible="{Binding HaFgas}">
+            <StackPanel>
+              <DockPanel Margin="20,12">
+                <Button DockPanel.Dock="Right" Classes="collegamento" Content="{x:Static r:Testi.RegistraOperazioneFgas}" IsVisible="{Binding PuoRegistrareFgas}" Command="{Binding RegistraOperazioneFgasCommand}" />
+                <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.RegistroFgas}" VerticalAlignment="Center" />
+              </DockPanel>
+              <Border Height="1" Background="{DynamicResource Divisore}" />
+              <TextBlock Classes="secondario" FontSize="14" Margin="20,16" TextWrapping="Wrap" IsVisible="{Binding SenzaOperazioniFgas}" Text="{x:Static r:Testi.NessunaOperazioneFgasIntervento}" />
+              <ItemsControl ItemsSource="{Binding OperazioniFgas}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RigaOperazioneFgas">
+                    <Border BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1" Padding="20,12">
+                      <DockPanel>
+                        <Button DockPanel.Dock="Right" Classes="collegamento" Foreground="{DynamicResource Errore}" Content="{x:Static r:Testi.AnnullaOperazione}"
+                                VerticalAlignment="Top" IsVisible="{Binding PuoAnnullare}"
+                                Command="{Binding $parent[UserControl].((vm:SchedaInterventoViewModel)DataContext).AnnullaOperazioneFgasCommand}" CommandParameter="{Binding}" />
+                        <StackPanel Spacing="2">
+                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" />
+                          <TextBlock Classes="secondario" FontSize="13" Text="{Binding Dettaglio}" TextWrapping="Wrap" />
+                          <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Path Classes="icona errore" Data="{StaticResource IconaAvviso}" Width="14" Height="14" IsVisible="{Binding TermineSuperato}" />
+                            <TextBlock FontSize="13" Text="{Binding Comunicazione}" TextWrapping="Wrap" />
+                          </StackPanel>
+                        </StackPanel>
+                      </DockPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
         </StackPanel>
 
         <StackPanel Grid.Column="2" Spacing="20">

@@ -1,0 +1,60 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestionale.Desktop.ViewModels"
+             xmlns:r="using:Gestionale.Desktop.Risorse"
+             x:Class="Gestionale.Desktop.Views.EditorCertificazioneView"
+             x:DataType="vm:EditorCertificazioneViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1" Padding="24,20">
+      <TextBlock Text="{Binding Titolo}" FontSize="20" FontWeight="Bold" />
+    </Border>
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Divisore}" BorderThickness="0,1,0,0" Padding="24,16">
+      <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+        <Button Classes="secondario" IsCancel="True" Content="{x:Static r:Testi.Annulla}" Command="{Binding AnnullaCommand}" />
+        <Button Classes="primario" IsDefault="True" Content="{x:Static r:Testi.Salva}" Command="{Binding SalvaCommand}" IsEnabled="{Binding !InCorso}" />
+      </StackPanel>
+    </Border>
+    <StackPanel Margin="24" Spacing="20">
+      <Border Classes="avvisoErrore" IsVisible="{Binding HaErrore}">
+        <DockPanel>
+          <Path Classes="icona" Data="{StaticResource IconaAvviso}" DockPanel.Dock="Left" Margin="0,0,12,0" VerticalAlignment="Top" />
+          <TextBlock Text="{Binding Errore}" TextWrapping="Wrap" />
+        </DockPanel>
+      </Border>
+      <StackPanel>
+        <TextBlock Classes="etichetta" Text="{x:Static r:Testi.TitolareCertificato}" />
+        <ComboBox ItemsSource="{Binding Titolari}" SelectedItem="{Binding Titolare}" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Static r:Testi.TitolareCertificato}" />
+      </StackPanel>
+      <Grid ColumnDefinitions="*,16,*">
+        <StackPanel Grid.Column="0">
+          <TextBlock Classes="etichetta" Text="{x:Static r:Testi.NumeroCertificatoEtichetta}" />
+          <TextBox Text="{Binding Numero}" AutomationProperties.Name="{x:Static r:Testi.NumeroCertificatoEtichetta}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Classes="etichetta">
+            <Run Text="{x:Static r:Testi.EnteCertificatore}" />
+            <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+          </TextBlock>
+          <TextBox Text="{Binding Ente}" AutomationProperties.Name="{x:Static r:Testi.EnteCertificatore}" />
+        </StackPanel>
+      </Grid>
+      <Grid ColumnDefinitions="*,16,*">
+        <StackPanel Grid.Column="0">
+          <TextBlock Classes="etichetta">
+            <Run Text="{x:Static r:Testi.RilasciatoIl}" />
+            <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+          </TextBlock>
+          <CalendarDatePicker SelectedDate="{Binding RilasciataIl}" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Static r:Testi.RilasciatoIl}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Classes="etichetta">
+            <Run Text="{x:Static r:Testi.ScadeIl}" />
+            <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+          </TextBlock>
+          <CalendarDatePicker SelectedDate="{Binding ScadeIl}" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Static r:Testi.ScadeIl}" />
+        </StackPanel>
+      </Grid>
+      <TextBlock Classes="secondario" FontSize="13" TextWrapping="Wrap" Text="{x:Static r:Testi.SpiegazioneScadenzaCertificato}" />
+    </StackPanel>
+  </DockPanel>
+</UserControl>

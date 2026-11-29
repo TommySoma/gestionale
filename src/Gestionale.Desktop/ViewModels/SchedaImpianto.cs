@@ -83,6 +83,18 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
 
     public bool SenzaDocumenti => Caricato && Documenti.Count == 0;
 
+    /// <summary>Apparecchiature F-Gas dei generatori, ognuna con il suo registro (ADR 0008).</summary>
+    public ObservableCollection<RigaApparecchiaturaFgas> Fgas { get; } = [];
+
+    public bool VedeFgas => shell.VedeFgas;
+
+    public bool SenzaFgas => Caricato && Fgas.Count == 0;
+
+    /// <summary>Si aggiunge un'apparecchiatura a un generatore attivo che non ne ha ancora una.</summary>
+    public bool PuoAggiungereFgas => shell.ScriveFgas && !Dismesso && GeneratoriSenzaFgas().Count > 0;
+
+    public bool ScriveFgas => shell.ScriveFgas;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HaAvviso))]
     public partial string? Avviso { get; set; }
@@ -191,6 +203,7 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
         await CaricaInterventiAsync();
         await CaricaDocumentiAsync();
         await CaricaRapportiAsync();
+        await CaricaFgasAsync();
 
         Caricato = true;
         OnPropertyChanged(nameof(SenzaGeneratori));
@@ -200,7 +213,69 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
         OnPropertyChanged(nameof(SenzaScadenze));
         OnPropertyChanged(nameof(SenzaRapporti));
         OnPropertyChanged(nameof(PuoCreareRapporti));
+        OnPropertyChanged(nameof(SenzaFgas));
+        OnPropertyChanged(nameof(PuoAggiungereFgas));
     }
+
+    private async Task CaricaFgasAsync()
+    {
+        Fgas.Clear();
+        if (!VedeFgas)
+        {
+            return;
+        }
+
+        var risposta = await shell.Api.ApparecchiatureFgasAsync(impiantoId);
+        foreach (var riga in FormatoFgas.Righe(risposta.Valore ?? [], FormatoInterventi.Oggi(shell.Orologio), shell.GestisceFgas))
+        {
+            Fgas.Add(riga);
+        }
+    }
+
+    private List<OpzioneGeneratore> GeneratoriSenzaFgas() =>
+        [.. (_impianto?.Generatori ?? [])
+            .Where(g => g.DismessoIl is null && Fgas.All(a => a.Dati.GeneratoreId != g.GeneratoreId))
+            .Select(g => new OpzioneGeneratore(g.GeneratoreId, string.Join(" ", new[] { g.TipoGeneratore, g.Marca, g.Modello, g.Matricola }.Where(v => v is not null))))];
+
+    [RelayCommand]
+    private Task AggiungiApparecchiaturaAsync() => ApriEditorFgasAsync(null);
+
+    [RelayCommand]
+    private Task ModificaApparecchiaturaAsync(RigaApparecchiaturaFgas riga) => ApriEditorFgasAsync(riga.Dati);
+
+    private async Task ApriEditorFgasAsync(ApparecchiaturaFgas? esistente)
+    {
+        var gas = await shell.Api.GasFluoruratiAsync();
+        if (gas.Valore is not { } elenco)
+        {
+            Errore = gas.Messaggio;
+            return;
+        }
+
+        shell.MostraDialogo(new EditorApparecchiaturaViewModel(shell, impiantoId, GeneratoriSenzaFgas(), elenco, esistente, () => _ = CaricaAsync()));
+    }
+
+    [RelayCommand]
+    private void EliminaApparecchiatura(RigaApparecchiaturaFgas riga) =>
+        shell.MostraDialogo(new ConfermaViewModel(
+            shell,
+            Testi.ConfermaEliminaApparecchiaturaTitolo,
+            string.Format(CultureInfo.CurrentCulture, Testi.ConfermaEliminaApparecchiatura, riga.Titolo),
+            Testi.Elimina,
+            async () =>
+            {
+                var risposta = await shell.Api.EliminaApparecchiaturaFgasAsync(impiantoId, riga.Dati.GeneratoreId, riga.Dati.Versione);
+                if (!risposta.Riuscita)
+                {
+                    return risposta.Messaggio;
+                }
+
+                await CaricaAsync();
+                return null;
+            }));
+
+    [RelayCommand]
+    private void AnnullaOperazioneFgas(RigaOperazioneFgas riga) => FormatoFgas.ChiediAnnullamento(shell, riga, () => _ = CaricaAsync());
 
     [RelayCommand]
     private Task IndietroAsync() => shell.ApriImpiantiAsync();
