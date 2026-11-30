@@ -427,7 +427,7 @@ L'MVP richiede circa 24 settimane a tempo parziale (da M0 a M6, con M4b aggiunta
 
 - **M1:** login con secondo fattore e ruoli funzionanti, con test automatici.
 - **M4:** un rapporto di controllo completo, con bollino e file di invio, generato e validato contro la specifica SIERT. Perimetro deciso il 26/11/2026: RCEE tipo 1 e 2, bollini e file di import; dichiarazione di conformità e registro F-Gas passano a M4b. Realizzato con le PR 25-29: schema e tracciato come dati, API, dati aziendali, bozza alla chiusura dell'intervento e schermate di rapporti, bollini e invii; il PDF del rapporto è rimandato.
-- **M4b:** clienti, sedi e impianti importati da CSV con anteprima degli errori; promemoria email delle scadenze inviati solo a chi ha il consenso e registrati; registro F-Gas e bozza della dichiarazione di conformità con le regole verificate sui testi ufficiali (Reg. UE 2024/573, DPR 146/2018, DM 37/08) e caricate come dati. Ordine: importazione, promemoria, F-Gas, dichiarazione (ADR 0007).
+- **M4b:** clienti, sedi e impianti importati da CSV con anteprima degli errori; promemoria email delle scadenze inviati solo a chi ha il consenso e registrati; registro F-Gas e bozza della dichiarazione di conformità con le regole verificate sui testi ufficiali (Reg. UE 2024/573, DPR 146/2018, DM 37/08) e caricate come dati. Ordine: importazione, promemoria, F-Gas, dichiarazione (ADR 0007). Realizzato con le PR 34-39 (27-30/11/2026); restano da verificare le composizioni delle miscele F-Gas (ISO 817) e, per la dichiarazione, le frasi del modello confrontate con la Gazzetta Ufficiale.
 - **M6:** installazione pulita su Windows e macOS contro un server di prova, ripristino da backup verificato, README e demo pronti.
 
 ## Rischi e decisioni aperte

@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
+             xmlns:s="using:Gestionale.Desktop.Servizi"
              xmlns:r="using:Gestionale.Desktop.Risorse"
              x:Class="Gestionale.Desktop.Views.DatiAziendaliView"
              x:DataType="vm:DatiAziendaliViewModel">
@@ -76,8 +77,84 @@
         </StackPanel>
       </Border>
 
+      <!-- Iscrizioni stampate sulla dichiarazione di conformità (DM 37/08, allegato I) -->
+      <Border Classes="scheda" Padding="20">
+        <StackPanel Spacing="16">
+          <StackPanel>
+            <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.IscrizioniImpresa}" />
+            <TextBlock Classes="secondario" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Text="{x:Static r:Testi.SpiegazioneIscrizioni}" />
+          </StackPanel>
+          <Grid ColumnDefinitions="2*,16,*">
+            <StackPanel Grid.Column="0">
+              <TextBlock Classes="etichetta" Text="{x:Static r:Testi.SettoreAttivita}" />
+              <TextBox Text="{Binding SettoreAttivita}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.SettoreAttivita}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Telefono}" />
+              <TextBox Text="{Binding Telefono}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.Telefono}" />
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,16,*">
+            <StackPanel Grid.Column="0">
+              <TextBlock Classes="etichetta" Text="{x:Static r:Testi.RegistroImpreseCciaa}" />
+              <TextBox Text="{Binding RegistroImpreseCciaa}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.RegistroImpreseCciaa}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Classes="etichetta" Text="{x:Static r:Testi.RegistroImpreseNumero}" />
+              <TextBox Text="{Binding RegistroImpreseNumero}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.RegistroImpreseNumero}" />
+            </StackPanel>
+          </Grid>
+          <Grid ColumnDefinitions="*,16,*">
+            <StackPanel Grid.Column="0">
+              <TextBlock Classes="etichetta" Text="{x:Static r:Testi.AlboArtigianiProvincia}" />
+              <TextBox Text="{Binding AlboArtigianiProvincia}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.AlboArtigianiProvincia}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Classes="etichetta" Text="{x:Static r:Testi.AlboArtigianiNumero}" />
+              <TextBox Text="{Binding AlboArtigianiNumero}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.AlboArtigianiNumero}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
       <Button Classes="primario" HorizontalAlignment="Right" Content="{x:Static r:Testi.Salva}"
               IsVisible="{Binding PuoModificare}" IsEnabled="{Binding !InCorso}" Command="{Binding SalvaCommand}" />
+
+      <!-- Certificato dei requisiti tecnico-professionali: si collega a ogni dichiarazione -->
+      <Border Classes="scheda" Padding="20">
+        <StackPanel Spacing="12">
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Classes="secondario" Content="{x:Static r:Testi.CaricaPdf}" Click="CaricaCertificatoRequisiti_Click"
+                    IsVisible="{Binding PuoModificare}" VerticalAlignment="Top" />
+            <StackPanel>
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.CertificatoRequisiti}" />
+              <TextBlock Classes="secondario" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Text="{x:Static r:Testi.SpiegazioneCertificatoRequisiti}" />
+            </StackPanel>
+          </DockPanel>
+          <Border Classes="avvisoErrore" IsVisible="{Binding HaErroreRequisiti}">
+            <TextBlock Text="{Binding ErroreRequisiti}" TextWrapping="Wrap" />
+          </Border>
+          <Border Classes="avvisoSuccesso" IsVisible="{Binding HaAvvisoRequisiti}">
+            <TextBlock Text="{Binding AvvisoRequisiti}" TextWrapping="Wrap" />
+          </Border>
+          <TextBlock Classes="secondario" FontSize="14" IsVisible="{Binding SenzaCertificatiRequisiti}" Text="{x:Static r:Testi.NessunCertificatoRequisiti}" />
+          <ItemsControl ItemsSource="{Binding CertificatiRequisiti}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="s:Documento">
+                <DockPanel Margin="0,4">
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="12">
+                    <Button Classes="collegamento" Content="{x:Static r:Testi.Apri}" Click="ApriCertificatoRequisiti_Click" />
+                    <Button Classes="collegamento" Content="{x:Static r:Testi.Elimina}" Foreground="{DynamicResource Errore}"
+                            IsVisible="{Binding $parent[UserControl].((vm:DatiAziendaliViewModel)DataContext).PuoModificare}"
+                            Command="{Binding $parent[UserControl].((vm:DatiAziendaliViewModel)DataContext).EliminaCertificatoRequisitiCommand}" CommandParameter="{Binding}" />
+                  </StackPanel>
+                  <TextBlock FontSize="14" Text="{Binding NomeOriginale}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
 
       <!-- Posta in uscita: il server che invia i promemoria ai clienti -->
       <Border Classes="scheda" Padding="20">

@@ -1,0 +1,296 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestionale.Desktop.ViewModels"
+             xmlns:s="using:Gestionale.Desktop.Servizi"
+             xmlns:r="using:Gestionale.Desktop.Risorse"
+             x:Class="Gestionale.Desktop.Views.SchedaDichiarazioneView"
+             x:DataType="vm:SchedaDichiarazioneViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="20">
+      <StackPanel Spacing="12">
+        <Button Classes="collegamento" HorizontalAlignment="Left" Content="{x:Static r:Testi.TornaAlleDichiarazioni}" Command="{Binding IndietroCommand}" />
+        <DockPanel>
+          <WrapPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" MaxWidth="720" HorizontalAlignment="Right">
+            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.SalvaBozza}" Command="{Binding SalvaCommand}"
+                    IsVisible="{Binding PuoModificare}" IsEnabled="{Binding !InCorso}" />
+            <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.EmettiDichiarazione}" Command="{Binding EmettiCommand}"
+                    IsVisible="{Binding PuoEmettere}" IsEnabled="{Binding !InCorso}" />
+            <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.CaricaCopiaFirmata}" Click="CaricaFirmata_Click"
+                    IsVisible="{Binding PuoCaricareFirmata}" IsEnabled="{Binding !InCorso}" />
+            <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.SegnaDeposito}" Command="{Binding SegnaDepositoCommand}"
+                    IsVisible="{Binding PuoDepositare}" />
+            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ScaricaPdf}" Click="ScaricaPdf_Click" />
+            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ApriImpianto}" Command="{Binding ApriImpiantoCommand}" />
+            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ApriIntervento}" Command="{Binding ApriInterventoCommand}" IsVisible="{Binding HaIntervento}" />
+            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.EliminaBozza}" Foreground="{DynamicResource Errore}"
+                    Command="{Binding EliminaCommand}" IsVisible="{Binding PuoEliminare}" />
+            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.AnnullaDichiarazione}" Foreground="{DynamicResource Errore}"
+                    Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" />
+          </WrapPanel>
+          <StackPanel Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Classes="titolo2" Text="{Binding Titolo}" />
+              <Border Classes="distintivo">
+                <TextBlock Text="{Binding Stato}" />
+              </Border>
+            </StackPanel>
+            <TextBlock FontSize="14" Text="{Binding Sottotitolo}" TextWrapping="Wrap" />
+          </StackPanel>
+        </DockPanel>
+
+        <Border Classes="avvisoErrore" IsVisible="{Binding HaErrore}">
+          <TextBlock Text="{Binding Errore}" TextWrapping="Wrap" />
+        </Border>
+        <Border Classes="avvisoSuccesso" IsVisible="{Binding HaAvviso}">
+          <TextBlock Text="{Binding Avviso}" TextWrapping="Wrap" />
+        </Border>
+        <Border Classes="avvisoAttenzione" IsVisible="{Binding DepositoVicino}">
+          <TextBlock Text="{Binding Deposito}" TextWrapping="Wrap" />
+        </Border>
+        <Border Classes="avvisoAttenzione" IsVisible="{Binding Annullamento, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <TextBlock Text="{Binding Annullamento}" TextWrapping="Wrap" />
+        </Border>
+        <Border Classes="avvisoErrore" IsVisible="{Binding HaErroriBloccanti}">
+          <StackPanel Spacing="4">
+            <TextBlock FontWeight="SemiBold" Text="{x:Static r:Testi.PrimaDiEmettere}" />
+            <ItemsControl ItemsSource="{Binding ErroriBloccanti}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <Border Classes="avvisoAttenzione" IsVisible="{Binding HaAvvisi}">
+          <StackPanel Spacing="4">
+            <TextBlock FontWeight="SemiBold" Text="{x:Static r:Testi.DaControllare}" />
+            <ItemsControl ItemsSource="{Binding Avvisi}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+        <Border Classes="avvisoSuccesso" IsVisible="{Binding PronteEmissione}">
+          <TextBlock Text="{x:Static r:Testi.DichiarazionePronta}" TextWrapping="Wrap" />
+        </Border>
+      </StackPanel>
+
+      <Grid ColumnDefinitions="2*,20,*">
+        <StackPanel Grid.Column="0" Spacing="20">
+          <!-- Impianto e lavori: art. 1 del DM 37/08, lettera e tipologia -->
+          <Border Classes="scheda" Padding="20">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.ImpiantoELavori}" />
+              <StackPanel>
+                <TextBlock Classes="secondario" FontSize="12" Text="{x:Static r:Testi.AmbitoDichiarazione}" />
+                <TextBlock FontSize="14" Text="{Binding Ambito}" TextWrapping="Wrap" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,16,*">
+                <StackPanel Grid.Column="0">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.TipologiaLavori}" />
+                  <ComboBox ItemsSource="{Binding Tipologie}" SelectedItem="{Binding Tipologia}" HorizontalAlignment="Stretch"
+                            IsEnabled="{Binding PuoModificare}" AutomationProperties.Name="{x:Static r:Testi.TipologiaLavori}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" IsVisible="{Binding ConSpecificaTipologia}">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.SpecificaTipologia}" />
+                  <TextBox Text="{Binding TipologiaSpecifica}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.SpecificaTipologia}" />
+                </StackPanel>
+              </Grid>
+              <StackPanel>
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.DescrizioneImpianto}" />
+                <TextBox Text="{Binding DescrizioneImpianto}" IsReadOnly="{Binding SolaLettura}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="60"
+                         AutomationProperties.Name="{x:Static r:Testi.DescrizioneImpianto}" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,16,*" IsVisible="{Binding AmbitoGas}">
+                <StackPanel Grid.Column="0">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.TipoGas}" />
+                  <ComboBox ItemsSource="{Binding TipiGas}" SelectedItem="{Binding TipoGas}" HorizontalAlignment="Stretch"
+                            IsEnabled="{Binding PuoModificare}" AutomationProperties.Name="{x:Static r:Testi.TipoGas}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.PotenzaImpegnabile}" />
+                  <TextBox Text="{Binding Potenza}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.PotenzaImpegnabile}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <!-- Luogo: committente e proprietario vengono dall'impianto -->
+          <Border Classes="scheda" Padding="20">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.LuogoDeiLavori}" />
+              <Grid ColumnDefinitions="*,16,*">
+                <StackPanel Grid.Column="0">
+                  <TextBlock Classes="secondario" FontSize="12" Text="{x:Static r:Testi.Committente}" />
+                  <TextBlock FontSize="14" Text="{Binding Committente}" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Classes="secondario" FontSize="12" Text="{x:Static r:Testi.Proprietario}" />
+                  <TextBlock FontSize="14" Text="{Binding Proprietario}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Grid>
+              <StackPanel>
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.IndirizzoProprietario}" />
+                <TextBox Text="{Binding ProprietarioIndirizzo}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.IndirizzoProprietario}" />
+              </StackPanel>
+              <Grid ColumnDefinitions="*,16,*,16,*">
+                <StackPanel Grid.Column="0">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Scala}" />
+                  <TextBox Text="{Binding Scala}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.Scala}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Piano}" />
+                  <TextBox Text="{Binding Piano}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.Piano}" />
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Interno}" />
+                  <TextBox Text="{Binding Interno}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.Interno}" />
+                </StackPanel>
+              </Grid>
+              <Grid ColumnDefinitions="*,16,*">
+                <StackPanel Grid.Column="0">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.UsoEdificio}" />
+                  <ComboBox ItemsSource="{Binding UsiEdificio}" SelectedItem="{Binding UsoEdificio}" HorizontalAlignment="Stretch"
+                            IsEnabled="{Binding PuoModificare}" AutomationProperties.Name="{x:Static r:Testi.UsoEdificio}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" IsVisible="{Binding ConSpecificaUso}">
+                  <TextBlock Classes="etichetta" Text="{x:Static r:Testi.SpecificaUso}" />
+                  <TextBox Text="{Binding UsoSpecifica}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.SpecificaUso}" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <!-- Cosa l'impresa dichiara: le voci del modello -->
+          <Border Classes="scheda" Padding="20">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.CosaSiDichiara}" />
+              <CheckBox IsChecked="{Binding RispettatoProgetto}" IsEnabled="{Binding PuoModificare}" Content="{x:Static r:Testi.RispettatoProgetto}" />
+              <StackPanel IsVisible="{Binding RispettatoProgetto}" Margin="28,0,0,0">
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.ProgettoRedattoDa}" />
+                <TextBox Text="{Binding ProgettoRedattoDa}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.ProgettoRedattoDa}" />
+              </StackPanel>
+              <CheckBox IsChecked="{Binding SeguitaNormaTecnica}" IsEnabled="{Binding PuoModificare}" Content="{x:Static r:Testi.SeguitaNormaTecnica}" />
+              <StackPanel IsVisible="{Binding SeguitaNormaTecnica}" Margin="28,0,0,0">
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.NormeTecniche}" />
+                <TextBox Text="{Binding NormeTecniche}" IsReadOnly="{Binding SolaLettura}" AutomationProperties.Name="{x:Static r:Testi.NormeTecniche}" />
+              </StackPanel>
+              <CheckBox IsChecked="{Binding MaterialiIdonei}" IsEnabled="{Binding PuoModificare}" Content="{x:Static r:Testi.MaterialiIdonei}" />
+              <CheckBox IsChecked="{Binding ControlloEsitoPositivo}" IsEnabled="{Binding PuoModificare}" Content="{x:Static r:Testi.ControlloEsitoPositivo}" />
+              <StackPanel>
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.RelazioneMateriali}" />
+                <TextBox Text="{Binding RelazioneMateriali}" IsReadOnly="{Binding SolaLettura}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="100"
+                         AutomationProperties.Name="{x:Static r:Testi.RelazioneMateriali}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- Allegati obbligatori (art. 7) e facoltativi -->
+          <Border Classes="scheda" Padding="20">
+            <StackPanel Spacing="12">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Classes="secondario" Content="{x:Static r:Testi.CaricaPdf}" Click="CaricaDocumento_Click"
+                        IsVisible="{Binding PuoModificare}" IsEnabled="{Binding !InCorso}" />
+                <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.Allegati}" VerticalAlignment="Center" />
+              </DockPanel>
+              <ItemsControl ItemsSource="{Binding Allegati}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RigaAllegatoDichiarazione">
+                    <Border BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1" Padding="0,10">
+                      <Grid ColumnDefinitions="Auto,*,16,260,Auto">
+                        <CheckBox Grid.Column="0" IsChecked="{Binding Presente}" VerticalAlignment="Top"
+                                  IsEnabled="{Binding $parent[UserControl].((vm:SchedaDichiarazioneViewModel)DataContext).PuoModificare}"
+                                  AutomationProperties.Name="{Binding DescrizioneTipo}" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                          <TextBlock FontSize="14" Text="{Binding DescrizioneTipo}" TextWrapping="Wrap" />
+                          <TextBlock Classes="secondario" FontSize="12" Text="{Binding Obbligo}" TextWrapping="Wrap" />
+                          <TextBox Text="{Binding Descrizione}" IsVisible="{Binding Facoltativo}" Margin="0,4,0,0"
+                                   PlaceholderText="{x:Static r:Testi.DescrizioneAllegato}"
+                                   IsReadOnly="{Binding $parent[UserControl].((vm:SchedaDichiarazioneViewModel)DataContext).SolaLettura}"
+                                   AutomationProperties.Name="{x:Static r:Testi.DescrizioneAllegato}" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="3" ItemsSource="{Binding Documenti}" SelectedItem="{Binding Documento}" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+                                  IsEnabled="{Binding $parent[UserControl].((vm:SchedaDichiarazioneViewModel)DataContext).PuoModificare}"
+                                  AutomationProperties.Name="{x:Static r:Testi.DocumentoCollegato}" />
+                        <Button Grid.Column="4" Classes="collegamento" Margin="8,0,0,0" VerticalAlignment="Top" Content="{x:Static r:Testi.Togli}"
+                                Command="{Binding $parent[UserControl].((vm:SchedaDichiarazioneViewModel)DataContext).TogliFacoltativoCommand}" CommandParameter="{Binding}">
+                          <Button.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                              <Binding Path="Facoltativo" />
+                              <Binding Path="$parent[UserControl].((vm:SchedaDichiarazioneViewModel)DataContext).PuoModificare" />
+                            </MultiBinding>
+                          </Button.IsVisible>
+                        </Button>
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button Classes="collegamento" HorizontalAlignment="Left" Content="{x:Static r:Testi.AggiungiAllegatoFacoltativo}"
+                      Command="{Binding AggiungiFacoltativoCommand}" IsVisible="{Binding PuoModificare}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Spacing="20">
+          <Border Classes="scheda" Padding="20">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.FineLavoriEFirme}" />
+              <StackPanel>
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.DataFineLavori}" />
+                <CalendarDatePicker SelectedDate="{Binding DataFineLavori}" IsEnabled="{Binding PuoModificare}" HorizontalAlignment="Stretch"
+                                    AutomationProperties.Name="{x:Static r:Testi.DataFineLavori}" />
+              </StackPanel>
+              <StackPanel IsVisible="{Binding PuoModificare}">
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Dichiarante}" />
+                <ComboBox ItemsSource="{Binding Dichiaranti}" SelectedItem="{Binding Dichiarante}" HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="{x:Static r:Testi.Dichiarante}" />
+              </StackPanel>
+              <StackPanel IsVisible="{Binding PuoModificare}">
+                <TextBlock Classes="etichetta" Text="{x:Static r:Testi.ResponsabileTecnico}" />
+                <ComboBox ItemsSource="{Binding Responsabili}" SelectedItem="{Binding ResponsabileTecnico}" HorizontalAlignment="Stretch"
+                          AutomationProperties.Name="{x:Static r:Testi.ResponsabileTecnico}" />
+              </StackPanel>
+              <CheckBox IsChecked="{Binding DepositoRichiesto}" IsEnabled="{Binding PuoModificare}" Content="{x:Static r:Testi.DepositoRichiesto}" />
+              <TextBlock FontSize="14" Text="{Binding Deposito}" TextWrapping="Wrap"
+                         IsVisible="{Binding Deposito, Converter={x:Static ObjectConverters.IsNotNull}}" />
+              <ItemsControl ItemsSource="{Binding Dati}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:CampoScheda">
+                    <StackPanel Margin="0,4">
+                      <TextBlock Classes="secondario" FontSize="12" Text="{Binding Etichetta}" />
+                      <TextBlock FontSize="14" Text="{Binding Valore}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="scheda" Padding="20">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.DocumentiDichiarazione}" />
+              <TextBlock Classes="secondario" FontSize="13" TextWrapping="Wrap" IsVisible="{Binding SenzaDocumenti}" Text="{x:Static r:Testi.NessunDocumentoDichiarazione}" />
+              <ItemsControl ItemsSource="{Binding Documenti}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="s:Documento">
+                    <DockPanel Margin="0,4">
+                      <Button DockPanel.Dock="Right" Classes="collegamento" Content="{x:Static r:Testi.Apri}" Click="ApriDocumento_Click" />
+                      <TextBlock FontSize="14" Text="{Binding NomeOriginale}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <TextBlock Classes="secondario" FontSize="13" TextWrapping="Wrap" Text="{x:Static r:Testi.DisclaimerDichiarazione}" />
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

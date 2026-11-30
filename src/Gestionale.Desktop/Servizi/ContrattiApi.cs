@@ -65,7 +65,13 @@ public sealed record Azienda(
     string? Provincia,
     string Regione,
     int? CodiceDittaSiert,
-    int Versione);
+    int Versione,
+    string? SettoreAttivita = null,
+    string? Telefono = null,
+    string? RegistroImpreseCciaa = null,
+    string? RegistroImpreseNumero = null,
+    string? AlboArtigianiProvincia = null,
+    string? AlboArtigianiNumero = null);
 
 public sealed record DatiAzienda(
     string RagioneSociale,
@@ -452,7 +458,8 @@ public sealed record Documento(
     int Versione);
 
 /// <summary>File da caricare: il client lo invia come modulo multipart, ricostruito a ogni tentativo.</summary>
-public sealed record ModuloFile(byte[] Dati, string Nome, string? Descrizione);
+/// <summary>Con la versione (per esempio la copia firmata di una dichiarazione) il modulo porta anche il campo versione.</summary>
+public sealed record ModuloFile(byte[] Dati, string Nome, string? Descrizione, int? Versione = null);
 
 /// <summary>Risposta di errore dell'API (RFC 9457): il campo detail è già un messaggio per l'utente.</summary>
 internal sealed record ProblemaApi(string? Title, string? Detail, int? Status);
@@ -699,3 +706,130 @@ public sealed record DatiOperazioneFgas(
     string? Note);
 
 public sealed record DatiCertificazione(Guid? UtenteId, string Numero, string? Ente, DateOnly? RilasciataIl, DateOnly? ScadeIl, int? Versione);
+
+// --- Dichiarazioni di conformità (DM 37/08, ADR 0009) -----------------------
+
+/// <summary>Una voce del decreto: ambito (lettera), tipologia, uso, gas o tipo di allegato.</summary>
+public sealed record VoceDichiarazione(
+    string Codice, string Descrizione, bool Gestito, bool RichiedeSpecifica, bool RichiedeProgetto, bool DepositoProposto, string? Obbligo, string? Fonte);
+
+public sealed record CatalogoDichiarazioni(
+    IReadOnlyList<VoceDichiarazione> Ambiti,
+    IReadOnlyList<VoceDichiarazione> Tipologie,
+    IReadOnlyList<VoceDichiarazione> UsiEdificio,
+    IReadOnlyList<VoceDichiarazione> TipiGas,
+    IReadOnlyList<VoceDichiarazione> TipiAllegato);
+
+public sealed record SintesiDichiarazione(
+    Guid DichiarazioneConformitaId,
+    int? Anno,
+    int? Numero,
+    Guid ImpiantoId,
+    Guid? InterventoId,
+    string Ambito,
+    string Tipologia,
+    string Stato,
+    string? Committente,
+    string Luogo,
+    DateOnly? DataFineLavori,
+    DateTime? EmessaIl,
+    bool DepositoRichiesto,
+    DateOnly? TermineDeposito,
+    DateOnly? DepositataIl,
+    int Versione);
+
+public sealed record AllegatoDichiarazione(
+    Guid DicoAllegatoId, string TipoAllegato, string DescrizioneTipo, string Obbligo, bool Presente, Guid? DocumentoId, string? NomeDocumento, string? Descrizione);
+
+public sealed record VoceVerifica(string Codice, bool Bloccante, string Messaggio);
+
+public sealed record Dichiarazione(
+    Guid DichiarazioneConformitaId,
+    int? Anno,
+    int? Numero,
+    Guid ImpiantoId,
+    Guid? InterventoId,
+    string Ambito,
+    string Tipologia,
+    string? TipologiaSpecifica,
+    string? DescrizioneImpianto,
+    string? TipoGas,
+    decimal? PotenzaImpegnabileKw,
+    Guid? CommittenteClienteId,
+    string? Committente,
+    Guid? ProprietarioClienteId,
+    string? Proprietario,
+    string? ProprietarioIndirizzo,
+    string Luogo,
+    string? Scala,
+    string? Piano,
+    string? Interno,
+    string? UsoEdificio,
+    string? UsoSpecifica,
+    bool RispettatoProgetto,
+    string? ProgettoRedattoDa,
+    bool SeguitaNormaTecnica,
+    string? NormeTecniche,
+    bool MaterialiIdonei,
+    bool ControlloEsitoPositivo,
+    string? RelazioneMateriali,
+    DateOnly? DataFineLavori,
+    Guid? DichiaranteUtenteId,
+    Guid? ResponsabileTecnicoId,
+    string Stato,
+    DateTime? EmessaIl,
+    Guid? DocumentoFirmatoId,
+    DateTime? FirmataIl,
+    bool DepositoRichiesto,
+    DateOnly? TermineDeposito,
+    DateOnly? DepositataIl,
+    string? ProtocolloDeposito,
+    DateTime? AnnullataIl,
+    string? MotivoAnnullamento,
+    int Versione,
+    IReadOnlyList<AllegatoDichiarazione> Allegati,
+    IReadOnlyList<VoceVerifica> Verifica);
+
+public sealed record DatiNuovaDichiarazione(Guid ImpiantoId, Guid? InterventoId, string Ambito, string Tipologia);
+
+public sealed record DatiDichiarazione(
+    string Tipologia,
+    string? TipologiaSpecifica,
+    string? DescrizioneImpianto,
+    string? TipoGas,
+    decimal? PotenzaImpegnabileKw,
+    Guid? CommittenteClienteId,
+    Guid? ProprietarioClienteId,
+    string? ProprietarioIndirizzo,
+    string? Scala,
+    string? Piano,
+    string? Interno,
+    string? UsoEdificio,
+    string? UsoSpecifica,
+    bool RispettatoProgetto,
+    string? ProgettoRedattoDa,
+    bool SeguitaNormaTecnica,
+    string? NormeTecniche,
+    bool MaterialiIdonei,
+    bool ControlloEsitoPositivo,
+    string? RelazioneMateriali,
+    DateOnly? DataFineLavori,
+    Guid? DichiaranteUtenteId,
+    Guid? ResponsabileTecnicoId,
+    bool DepositoRichiesto,
+    int Versione);
+
+public sealed record DatiAllegatoDichiarazione(string TipoAllegato, bool Presente, Guid? DocumentoId, string? Descrizione);
+
+public sealed record EsitoScritturaDichiarazione(Guid Id, int Versione, int? Numero);
+
+public sealed record DatiIscrizioni(
+    string? SettoreAttivita,
+    string? Telefono,
+    string? RegistroImpreseCciaa,
+    string? RegistroImpreseNumero,
+    string? AlboArtigianiProvincia,
+    string? AlboArtigianiNumero,
+    int Versione);
+
+public sealed record Firmatario(Guid UtenteId, string Nome, bool Titolare, bool ResponsabileTecnico);

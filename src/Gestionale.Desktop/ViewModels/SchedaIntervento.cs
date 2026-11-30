@@ -131,6 +131,12 @@ public partial class SchedaInterventoViewModel(ShellViewModel shell, Guid interv
         RapportoId = shell.VedeRapporti
             ? (await shell.Api.CercaRapportiAsync(null, false, null, interventoId, 1, 1)).Valore?.Elementi.FirstOrDefault()?.RapportoControlloId
             : null;
+        // La dichiarazione di conformità dei lavori: se ce n'è una valida si apre, altrimenti l'ufficio la crea a lavoro chiuso.
+        DichiarazioneId = shell.VedeDichiarazioni
+            ? (await shell.Api.DichiarazioniAsync(null, interventoId, null)).Valore?.FirstOrDefault(d => d.Stato != FormatoDichiarazioni.Annullata)?.DichiarazioneConformitaId
+            : null;
+        PuoCreareDichiarazione = DichiarazioneId is null && shell.CompilaDichiarazioni
+            && intervento.Stato == "completato" && intervento.Tipo != "sopralluogo";
         OnPropertyChanged(nameof(SenzaRighe));
         OnPropertyChanged(nameof(PuoScaricareRapportino));
         await CaricaFgasAsync(intervento);
@@ -228,6 +234,34 @@ public partial class SchedaInterventoViewModel(ShellViewModel shell, Guid interv
     public partial Guid? RapportoId { get; set; }
 
     public bool HaRapporto => RapportoId is not null;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HaDichiarazione))]
+    public partial Guid? DichiarazioneId { get; set; }
+
+    public bool HaDichiarazione => DichiarazioneId is not null;
+
+    [ObservableProperty]
+    public partial bool PuoCreareDichiarazione { get; set; }
+
+    [RelayCommand]
+    private Task ApriDichiarazioneAsync() => DichiarazioneId is { } id ? shell.ApriDichiarazioneAsync(id) : Task.CompletedTask;
+
+    [RelayCommand]
+    private async Task NuovaDichiarazioneAsync()
+    {
+        if (_intervento is not { } intervento)
+        {
+            return;
+        }
+
+        var catalogo = await shell.CatalogoDichiarazioniAsync();
+        if (catalogo.Valore is { } voci)
+        {
+            shell.MostraDialogo(new NuovaDichiarazioneViewModel(
+                shell, intervento.ImpiantoId, intervento.InterventoId, intervento.Tipo, voci, id => _ = shell.ApriDichiarazioneAsync(id)));
+        }
+    }
 
     [RelayCommand]
     private Task ApriRapportoAsync() => RapportoId is { } id ? shell.ApriRapportoAsync(id) : Task.CompletedTask;

@@ -2508,4 +2508,358 @@
   <data name="CaricaGas" xml:space="preserve">
     <value>Carica di gas</value>
   </data>
+  <data name="AggiungiAllegatoFacoltativo" xml:space="preserve">
+    <value>Aggiungi un allegato facoltativo</value>
+  </data>
+  <data name="AlboArtigianiNumero" xml:space="preserve">
+    <value>Numero all'albo delle imprese artigiane</value>
+  </data>
+  <data name="AlboArtigianiProvincia" xml:space="preserve">
+    <value>Albo delle imprese artigiane, provincia</value>
+  </data>
+  <data name="Allegati" xml:space="preserve">
+    <value>Allegati</value>
+  </data>
+  <data name="AllegatoFacoltativo" xml:space="preserve">
+    <value>Allegato facoltativo</value>
+  </data>
+  <data name="AmbitoDichiarazione" xml:space="preserve">
+    <value>Impianto (art. 1 del DM 37/08)</value>
+  </data>
+  <data name="AnnullaDichiarazione" xml:space="preserve">
+    <value>Annulla la dichiarazione</value>
+  </data>
+  <data name="AnnullataIlValore" xml:space="preserve">
+    <value>Annullata il {0}: {1}</value>
+  </data>
+  <data name="ApriDichiarazione" xml:space="preserve">
+    <value>Apri la dichiarazione</value>
+  </data>
+  <data name="CaricaCopiaFirmata" xml:space="preserve">
+    <value>Carica la copia firmata</value>
+  </data>
+  <data name="CaricaPdf" xml:space="preserve">
+    <value>Carica un PDF</value>
+  </data>
+  <data name="CertificatoRequisiti" xml:space="preserve">
+    <value>Certificato dei requisiti tecnico-professionali</value>
+  </data>
+  <data name="CertificatoRequisitiCaricato" xml:space="preserve">
+    <value>Certificato caricato: ora si può collegare alle dichiarazioni.</value>
+  </data>
+  <data name="ColCommittente" xml:space="preserve">
+    <value>Committente</value>
+  </data>
+  <data name="ColDeposito" xml:space="preserve">
+    <value>Deposito</value>
+  </data>
+  <data name="ColFineLavori" xml:space="preserve">
+    <value>Fine lavori</value>
+  </data>
+  <data name="ColLavori" xml:space="preserve">
+    <value>Lavori</value>
+  </data>
+  <data name="Committente" xml:space="preserve">
+    <value>Committente</value>
+  </data>
+  <data name="ConfermaEliminaCertificatoRequisiti" xml:space="preserve">
+    <value>Eliminare «{0}»? Se è allegato a una dichiarazione già emessa, il gestionale non lo elimina.</value>
+  </data>
+  <data name="ConteggioDichiarazioni" xml:space="preserve">
+    <value>{0} dichiarazioni</value>
+  </data>
+  <data name="ConteggioUnaDichiarazione" xml:space="preserve">
+    <value>1 dichiarazione</value>
+  </data>
+  <data name="ControlloEsitoPositivo" xml:space="preserve">
+    <value>Controllato l'impianto ai fini della sicurezza e della funzionalità, con esito positivo</value>
+  </data>
+  <data name="CopiaFirmataCaricata" xml:space="preserve">
+    <value>Copia firmata caricata: la dichiarazione non si modifica più.</value>
+  </data>
+  <data name="CosaSiDichiara" xml:space="preserve">
+    <value>Cosa si dichiara</value>
+  </data>
+  <data name="CreaDichiarazione" xml:space="preserve">
+    <value>Dichiarazione di conformità</value>
+  </data>
+  <data name="DaControllare" xml:space="preserve">
+    <value>Da controllare</value>
+  </data>
+  <data name="DataDeposito" xml:space="preserve">
+    <value>Data del deposito</value>
+  </data>
+  <data name="DataDepositoMancante" xml:space="preserve">
+    <value>Indica la data del deposito.</value>
+  </data>
+  <data name="DataFineLavori" xml:space="preserve">
+    <value>Data di fine lavori</value>
+  </data>
+  <data name="DepositataIlBreve" xml:space="preserve">
+    <value>Depositata il {0}</value>
+  </data>
+  <data name="DepositataIlValore" xml:space="preserve">
+    <value>Depositata allo sportello unico il {0}, protocollo {1}.</value>
+  </data>
+  <data name="DepositoEntroBreve" xml:space="preserve">
+    <value>Entro il {0}</value>
+  </data>
+  <data name="DepositoEntroValore" xml:space="preserve">
+    <value>Da depositare allo sportello unico per l'edilizia entro il {0} (art. 11 del DM 37/08).</value>
+  </data>
+  <data name="DepositoRichiesto" xml:space="preserve">
+    <value>Da depositare allo sportello unico per l'edilizia</value>
+  </data>
+  <data name="DepositoSegnato" xml:space="preserve">
+    <value>Deposito segnato.</value>
+  </data>
+  <data name="DescrizioneAllegato" xml:space="preserve">
+    <value>Descrizione dell'allegato</value>
+  </data>
+  <data name="DescrizioneImpianto" xml:space="preserve">
+    <value>Descrizione dell'impianto</value>
+  </data>
+  <data name="Dichiarante" xml:space="preserve">
+    <value>Dichiarante (titolare o legale rappresentante)</value>
+  </data>
+  <data name="DichiarazioneDaIntervento" xml:space="preserve">
+    <value>La bozza resta collegata a questo intervento e prende i dati dall'impianto.</value>
+  </data>
+  <data name="DichiarazioneEmessa" xml:space="preserve">
+    <value>Dichiarazione emessa: scarica il PDF, falla firmare e carica la copia firmata.</value>
+  </data>
+  <data name="DichiarazionePronta" xml:space="preserve">
+    <value>Nessun dato bloccante: la dichiarazione si può emettere.</value>
+  </data>
+  <data name="DichiarazioneSalvata" xml:space="preserve">
+    <value>Bozza salvata.</value>
+  </data>
+  <data name="DichiarazioneSenzaNumero" xml:space="preserve">
+    <value>Bozza</value>
+  </data>
+  <data name="DichiarazioniTitolo" xml:space="preserve">
+    <value>Dichiarazioni di conformità</value>
+  </data>
+  <data name="DisclaimerDichiarazione" xml:space="preserve">
+    <value>Il gestionale aiuta a compilare la dichiarazione secondo il modello del DM 37/08: la firma e la responsabilità restano all'impresa e al responsabile tecnico.</value>
+  </data>
+  <data name="DocumentiDichiarazione" xml:space="preserve">
+    <value>Documenti della dichiarazione</value>
+  </data>
+  <data name="Documento" xml:space="preserve">
+    <value>Documento</value>
+  </data>
+  <data name="DocumentoCollegato" xml:space="preserve">
+    <value>Documento collegato</value>
+  </data>
+  <data name="DocumentoDichiarazioneCaricato" xml:space="preserve">
+    <value>PDF caricato: ora si può collegare a un allegato.</value>
+  </data>
+  <data name="EliminaBozza" xml:space="preserve">
+    <value>Elimina la bozza</value>
+  </data>
+  <data name="EmessaIl" xml:space="preserve">
+    <value>Emessa il</value>
+  </data>
+  <data name="EmettiDichiarazione" xml:space="preserve">
+    <value>Emetti</value>
+  </data>
+  <data name="FiltroAnnullate" xml:space="preserve">
+    <value>Annullate</value>
+  </data>
+  <data name="FiltroDaDepositare" xml:space="preserve">
+    <value>Da depositare</value>
+  </data>
+  <data name="FiltroEmesse" xml:space="preserve">
+    <value>Emesse</value>
+  </data>
+  <data name="FiltroFirmate" xml:space="preserve">
+    <value>Firmate</value>
+  </data>
+  <data name="FiltroTutte" xml:space="preserve">
+    <value>Tutte</value>
+  </data>
+  <data name="FineLavoriEFirme" xml:space="preserve">
+    <value>Fine lavori e firme</value>
+  </data>
+  <data name="FineLavoriIl" xml:space="preserve">
+    <value>Fine lavori il {0}</value>
+  </data>
+  <data name="FirmataIl" xml:space="preserve">
+    <value>Copia firmata caricata il</value>
+  </data>
+  <data name="ImpiantoELavori" xml:space="preserve">
+    <value>Impianto e lavori</value>
+  </data>
+  <data name="IndirizzoProprietario" xml:space="preserve">
+    <value>Indirizzo del proprietario</value>
+  </data>
+  <data name="Interno" xml:space="preserve">
+    <value>Interno</value>
+  </data>
+  <data name="IscrizioniImpresa" xml:space="preserve">
+    <value>Iscrizioni dell'impresa</value>
+  </data>
+  <data name="LuogoDeiLavori" xml:space="preserve">
+    <value>Luogo dei lavori</value>
+  </data>
+  <data name="MaterialiIdonei" xml:space="preserve">
+    <value>Installati componenti e materiali costruiti a regola d'arte e adatti al luogo di installazione</value>
+  </data>
+  <data name="NavDichiarazioni" xml:space="preserve">
+    <value>Dichiarazioni</value>
+  </data>
+  <data name="NessunCertificatoRequisiti" xml:space="preserve">
+    <value>Nessun certificato caricato: serve per emettere le dichiarazioni.</value>
+  </data>
+  <data name="NessunDocumentoCollegato" xml:space="preserve">
+    <value>Nessun documento</value>
+  </data>
+  <data name="NessunDocumentoDichiarazione" xml:space="preserve">
+    <value>Nessun documento caricato per questa dichiarazione.</value>
+  </data>
+  <data name="NessunaDichiarazione" xml:space="preserve">
+    <value>Nessuna dichiarazione con questo filtro. Le bozze si creano dalla scheda impianto o da un intervento completato.</value>
+  </data>
+  <data name="NessunaDichiarazioneImpianto" xml:space="preserve">
+    <value>Nessuna dichiarazione di conformità per questo impianto.</value>
+  </data>
+  <data name="NormeTecniche" xml:space="preserve">
+    <value>Norme tecniche applicate</value>
+  </data>
+  <data name="NumeroDichiarazione" xml:space="preserve">
+    <value>n. {0}/{1}</value>
+  </data>
+  <data name="NuovaDichiarazione" xml:space="preserve">
+    <value>Nuova dichiarazione</value>
+  </data>
+  <data name="ObbligoFacoltativo" xml:space="preserve">
+    <value>Facoltativo</value>
+  </data>
+  <data name="ObbligoProgetto" xml:space="preserve">
+    <value>Obbligatorio per nuovo impianto, trasformazione e ampliamento</value>
+  </data>
+  <data name="ObbligoSeRicorre" xml:space="preserve">
+    <value>Obbligatorio se ricorre</value>
+  </data>
+  <data name="ObbligoSempre" xml:space="preserve">
+    <value>Obbligatorio</value>
+  </data>
+  <data name="PdfDichiarazioneSalvato" xml:space="preserve">
+    <value>PDF salvato in {0}.</value>
+  </data>
+  <data name="Piano" xml:space="preserve">
+    <value>Piano</value>
+  </data>
+  <data name="PotenzaImpegnabile" xml:space="preserve">
+    <value>Potenza impegnabile (kW)</value>
+  </data>
+  <data name="PrimaDiEmettere" xml:space="preserve">
+    <value>Prima di emettere</value>
+  </data>
+  <data name="ProgettoRedattoDa" xml:space="preserve">
+    <value>Progetto redatto da</value>
+  </data>
+  <data name="ProtocolloDeposito" xml:space="preserve">
+    <value>Protocollo</value>
+  </data>
+  <data name="RegistroImpreseCciaa" xml:space="preserve">
+    <value>Registro delle imprese, CCIAA di</value>
+  </data>
+  <data name="RegistroImpreseNumero" xml:space="preserve">
+    <value>Numero al registro delle imprese</value>
+  </data>
+  <data name="RelazioneMateriali" xml:space="preserve">
+    <value>Relazione con le tipologie dei materiali utilizzati</value>
+  </data>
+  <data name="ResponsabileTecnico" xml:space="preserve">
+    <value>Responsabile tecnico</value>
+  </data>
+  <data name="RispettatoProgetto" xml:space="preserve">
+    <value>Rispettato il progetto</value>
+  </data>
+  <data name="Scala" xml:space="preserve">
+    <value>Scala</value>
+  </data>
+  <data name="ScegliAmbitoDichiarazione" xml:space="preserve">
+    <value>Scegli l'impianto dell'art. 1 a cui si riferisce la dichiarazione.</value>
+  </data>
+  <data name="ScegliTipologiaLavori" xml:space="preserve">
+    <value>Scegli la tipologia dei lavori.</value>
+  </data>
+  <data name="SegnaDeposito" xml:space="preserve">
+    <value>Segna il deposito</value>
+  </data>
+  <data name="SeguitaNormaTecnica" xml:space="preserve">
+    <value>Seguita la normativa tecnica applicabile</value>
+  </data>
+  <data name="SettoreAttivita" xml:space="preserve">
+    <value>Settore di attività</value>
+  </data>
+  <data name="SpecificaTipologia" xml:space="preserve">
+    <value>Specifica della tipologia</value>
+  </data>
+  <data name="SpecificaUso" xml:space="preserve">
+    <value>Specifica dell'uso</value>
+  </data>
+  <data name="SpiegazioneAnnullaDichiarazione" xml:space="preserve">
+    <value>La dichiarazione resta nell'archivio come annullata, con il motivo. Per i lavori serve una nuova dichiarazione.</value>
+  </data>
+  <data name="SpiegazioneCertificatoRequisiti" xml:space="preserve">
+    <value>Il PDF del certificato si carica una volta e si collega a ogni dichiarazione come allegato obbligatorio.</value>
+  </data>
+  <data name="SpiegazioneDeposito" xml:space="preserve">
+    <value>La dichiarazione va depositata allo sportello unico per l'edilizia del comune entro 30 giorni dalla fine dei lavori.</value>
+  </data>
+  <data name="SpiegazioneEliminaDichiarazione" xml:space="preserve">
+    <value>La bozza non ha numero: eliminarla non lascia buchi nella numerazione. Non si può annullare.</value>
+  </data>
+  <data name="SpiegazioneIscrizioni" xml:space="preserve">
+    <value>Compaiono nell'intestazione della dichiarazione di conformità.</value>
+  </data>
+  <data name="SpiegazioneNuovaDichiarazione" xml:space="preserve">
+    <value>La bozza prende committente, luogo e responsabile tecnico dall'impianto; il numero si assegna all'emissione.</value>
+  </data>
+  <data name="StatoDicoAnnullata" xml:space="preserve">
+    <value>Annullata</value>
+  </data>
+  <data name="StatoDicoBozza" xml:space="preserve">
+    <value>Bozza</value>
+  </data>
+  <data name="StatoDicoEmessa" xml:space="preserve">
+    <value>Emessa</value>
+  </data>
+  <data name="StatoDicoFirmata" xml:space="preserve">
+    <value>Firmata</value>
+  </data>
+  <data name="TipoGas" xml:space="preserve">
+    <value>Tipo di gas distribuito</value>
+  </data>
+  <data name="TipologiaLavori" xml:space="preserve">
+    <value>Tipologia dei lavori</value>
+  </data>
+  <data name="TitoloAnnullaDichiarazione" xml:space="preserve">
+    <value>Annullare la dichiarazione?</value>
+  </data>
+  <data name="TitoloDichiarazione" xml:space="preserve">
+    <value>Dichiarazione di conformità {0}</value>
+  </data>
+  <data name="TitoloBozzaDichiarazione" xml:space="preserve">
+    <value>Bozza di dichiarazione di conformità</value>
+  </data>
+  <data name="TitoloEliminaCertificatoRequisiti" xml:space="preserve">
+    <value>Eliminare il certificato?</value>
+  </data>
+  <data name="TitoloEliminaDichiarazione" xml:space="preserve">
+    <value>Eliminare la bozza?</value>
+  </data>
+  <data name="Togli" xml:space="preserve">
+    <value>Togli</value>
+  </data>
+  <data name="TornaAlleDichiarazioni" xml:space="preserve">
+    <value>← Dichiarazioni</value>
+  </data>
+  <data name="UsoEdificio" xml:space="preserve">
+    <value>Uso dell'edificio</value>
+  </data>
 </root>

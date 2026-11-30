@@ -76,6 +76,7 @@ internal static class EndpointDichiarazioni
     {
         var dichiarazioni = api.MapGroup("/dichiarazioni");
         dichiarazioni.MapGet("/catalogo", CatalogoAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
+        dichiarazioni.MapGet("/firmatari", FirmatariAsync).RichiedePermesso(CodiciPermesso.DichiarazioniScrittura);
         dichiarazioni.MapGet("/", ElencoAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
         dichiarazioni.MapGet("/{dichiarazioneId:guid}", DichiarazioneAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
         dichiarazioni.MapGet("/{dichiarazioneId:guid}/pdf", PdfAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
@@ -111,6 +112,9 @@ internal static class EndpointDichiarazioni
             // L'API usa token Bearer, non cookie: il controllo antiforgery dei form non serve.
             .DisableAntiforgery()
             .WithMetadata(new RequestSizeLimitAttribute(LimiteRichiesta), new RequestFormLimitsAttribute { MultipartBodyLengthLimit = LimiteRichiesta });
+
+    private static async Task<IResult> FirmatariAsync(ClaimsPrincipal utente, ServizioDichiarazioni servizio, CancellationToken ct) =>
+        Results.Ok(await servizio.FirmatariAsync(Contesto(utente), ct));
 
     private static async Task<IResult> CatalogoAsync(ClaimsPrincipal utente, ServizioDichiarazioni servizio, CancellationToken ct) =>
         Results.Ok(await servizio.CatalogoAsync(Contesto(utente), ct));

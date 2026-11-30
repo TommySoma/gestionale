@@ -44,6 +44,10 @@
     <DataTemplate DataType="vm:EditorCertificazioneViewModel"><v:EditorCertificazioneView /></DataTemplate>
     <DataTemplate DataType="vm:AssegnaBollinoViewModel"><v:AssegnaBollinoView /></DataTemplate>
     <DataTemplate DataType="vm:NuovoRapportoViewModel"><v:NuovoRapportoView /></DataTemplate>
+    <DataTemplate DataType="vm:DichiarazioniViewModel"><v:DichiarazioniView /></DataTemplate>
+    <DataTemplate DataType="vm:SchedaDichiarazioneViewModel"><v:SchedaDichiarazioneView /></DataTemplate>
+    <DataTemplate DataType="vm:NuovaDichiarazioneViewModel"><v:NuovaDichiarazioneView /></DataTemplate>
+    <DataTemplate DataType="vm:DepositoDichiarazioneViewModel"><v:DepositoDichiarazioneView /></DataTemplate>
     <DataTemplate DataType="vm:BolliniViewModel"><v:BolliniView /></DataTemplate>
     <DataTemplate DataType="vm:RegistraBolliniViewModel"><v:RegistraBolliniView /></DataTemplate>
     <DataTemplate DataType="vm:InviiViewModel"><v:InviiView /></DataTemplate>

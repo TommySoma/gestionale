@@ -48,6 +48,26 @@ public partial class DatiAziendaliViewModel(ShellViewModel shell) : ViewModelBas
 
     public bool SenzaCodiceDitta => string.IsNullOrWhiteSpace(CodiceDitta);
 
+    // Iscrizioni dell'impresa stampate sulla dichiarazione di conformità (DM 37/08, allegato I).
+
+    [ObservableProperty]
+    public partial string SettoreAttivita { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string Telefono { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string RegistroImpreseCciaa { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string RegistroImpreseNumero { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string AlboArtigianiProvincia { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string AlboArtigianiNumero { get; set; } = "";
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HaErrore))]
     public partial string? Errore { get; set; }
@@ -72,6 +92,7 @@ public partial class DatiAziendaliViewModel(ShellViewModel shell) : ViewModelBas
         Mostra(azienda);
         await CaricaPostaAsync();
         await CaricaCertificatiAsync();
+        await CaricaCertificatiRequisitiAsync();
     }
 
     // --- Certificati F-Gas (ADR 0008) ---------------------------------------
@@ -154,6 +175,80 @@ public partial class DatiAziendaliViewModel(ShellViewModel shell) : ViewModelBas
                 return null;
             }));
 
+    // --- Certificato dei requisiti tecnico-professionali (DM 37/08, art. 7) ---
+
+    public System.Collections.ObjectModel.ObservableCollection<Documento> CertificatiRequisiti { get; } = [];
+
+    public bool SenzaCertificatiRequisiti => CertificatiRequisiti.Count == 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HaErroreRequisiti))]
+    public partial string? ErroreRequisiti { get; set; }
+
+    public bool HaErroreRequisiti => !string.IsNullOrEmpty(ErroreRequisiti);
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HaAvvisoRequisiti))]
+    public partial string? AvvisoRequisiti { get; set; }
+
+    public bool HaAvvisoRequisiti => !string.IsNullOrEmpty(AvvisoRequisiti);
+
+    private async Task CaricaCertificatiRequisitiAsync()
+    {
+        CertificatiRequisiti.Clear();
+        var risposta = await shell.Api.CertificatiRequisitiAsync();
+        ErroreRequisiti = risposta.Valore is null ? risposta.Messaggio : null;
+        foreach (var documento in risposta.Valore ?? [])
+        {
+            CertificatiRequisiti.Add(documento);
+        }
+
+        OnPropertyChanged(nameof(SenzaCertificatiRequisiti));
+    }
+
+    /// <summary>Il PDF del certificato: si carica una volta e si collega a ogni dichiarazione.</summary>
+    public async Task CaricaCertificatoRequisitiAsync(byte[] dati, string nome)
+    {
+        ErroreRequisiti = null;
+        AvvisoRequisiti = null;
+        var risposta = await shell.Api.CaricaCertificatoAsync(new ModuloFile(dati, nome, null));
+        await CaricaCertificatiRequisitiAsync();
+        ErroreRequisiti = risposta.Riuscita ? null : risposta.Messaggio;
+        AvvisoRequisiti = risposta.Riuscita ? Testi.CertificatoRequisitiCaricato : null;
+    }
+
+    public async Task<byte[]?> ContenutoCertificatoRequisitiAsync(Documento documento)
+    {
+        ArgumentNullException.ThrowIfNull(documento);
+
+        var risposta = await shell.Api.ContenutoCertificatoAsync(documento.DocumentoId);
+        ErroreRequisiti = risposta.Valore is null ? risposta.Messaggio : null;
+        return risposta.Valore;
+    }
+
+    public void SegnalaFileTroppoGrande(string nome) =>
+        ErroreRequisiti = string.Format(CultureInfo.CurrentCulture, Testi.DocumentoTroppoGrande, nome);
+
+    // Un certificato collegato a una dichiarazione emessa non si elimina: il server lo dice.
+    [RelayCommand]
+    private void EliminaCertificatoRequisiti(Documento documento) =>
+        shell.MostraDialogo(new ConfermaViewModel(
+            shell,
+            Testi.TitoloEliminaCertificatoRequisiti,
+            string.Format(CultureInfo.CurrentCulture, Testi.ConfermaEliminaCertificatoRequisiti, documento.NomeOriginale),
+            Testi.Elimina,
+            async () =>
+            {
+                var risposta = await shell.Api.EliminaCertificatoAsync(documento.DocumentoId, documento.Versione);
+                if (!risposta.Riuscita)
+                {
+                    return risposta.Messaggio;
+                }
+
+                await CaricaCertificatiRequisitiAsync();
+                return null;
+            }));
+
     [RelayCommand]
     private async Task SalvaAsync()
     {
@@ -176,13 +271,18 @@ public partial class DatiAziendaliViewModel(ShellViewModel shell) : ViewModelBas
             var risposta = await shell.Api.AggiornaAziendaAsync(new DatiAzienda(
                 RagioneSociale.Trim(), Vuoto(PartitaIva), Vuoto(CodiceFiscale), Vuoto(Indirizzo), Vuoto(Cap), Vuoto(Comune),
                 Vuoto(Provincia), codiceDitta, _versione));
-            if (!risposta.Riuscita)
+            if (risposta.Valore is not { } scritto)
             {
                 Errore = risposta.Messaggio;
                 return;
             }
 
+            // Le iscrizioni hanno un permesso e una validazione loro, sulla stessa versione dell'impresa.
+            var iscrizioni = await shell.Api.AggiornaIscrizioniAsync(new DatiIscrizioni(
+                Vuoto(SettoreAttivita), Vuoto(Telefono), Vuoto(RegistroImpreseCciaa), Vuoto(RegistroImpreseNumero),
+                Vuoto(AlboArtigianiProvincia), Vuoto(AlboArtigianiNumero), scritto.Versione));
             await CaricaAsync();
+            Errore = iscrizioni.Riuscita ? Errore : iscrizioni.Messaggio;
             Salvati = Errore is null;
         }
         finally
@@ -316,6 +416,12 @@ public partial class DatiAziendaliViewModel(ShellViewModel shell) : ViewModelBas
         Provincia = azienda.Provincia ?? "";
         Regione = CultureInfo.GetCultureInfo("it-IT").TextInfo.ToTitleCase(azienda.Regione);
         CodiceDitta = azienda.CodiceDittaSiert?.ToString(CultureInfo.InvariantCulture) ?? "";
+        SettoreAttivita = azienda.SettoreAttivita ?? "";
+        Telefono = azienda.Telefono ?? "";
+        RegistroImpreseCciaa = azienda.RegistroImpreseCciaa ?? "";
+        RegistroImpreseNumero = azienda.RegistroImpreseNumero ?? "";
+        AlboArtigianiProvincia = azienda.AlboArtigianiProvincia ?? "";
+        AlboArtigianiNumero = azienda.AlboArtigianiNumero ?? "";
     }
 
     private static string? Vuoto(string testo) => string.IsNullOrWhiteSpace(testo) ? null : testo.Trim();

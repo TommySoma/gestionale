@@ -45,6 +45,14 @@ public sealed class TestDichiarazioni(ApiFixture api) : IClassFixture<ApiFixture
         var catalogo = (await titolare.GetFromJsonAsync<CatalogoDichiarazioni>("/api/dichiarazioni/catalogo", Ct))!;
         Assert.Equal(["c", "e"], catalogo.Ambiti.Where(a => a.Gestito).Select(a => a.Codice));
 
+        // Chi può firmare: il titolare e il responsabile tecnico, non il tecnico.
+        var firmatari = (await titolare.GetFromJsonAsync<List<Firmatario>>("/api/dichiarazioni/firmatari", Ct))!;
+        var responsabileId = await UtenteAsync(responsabileEmail);
+        var tecnicoId = await UtenteAsync(tecnicoEmail);
+        Assert.Contains(firmatari, f => f.ResponsabileTecnico && f.UtenteId == responsabileId);
+        Assert.Contains(firmatari, f => f.Titolare);
+        Assert.DoesNotContain(firmatari, f => f.UtenteId == tecnicoId);
+
         // La bozza parte con il cliente dell'impianto come committente, elenca quello che manca e non si emette.
         var letta = await DichiarazioneAsync(titolare, bozza.Id);
         Assert.Contains(letta.Verifica, v => v.Codice == "uso_edificio" && v.Bloccante);
