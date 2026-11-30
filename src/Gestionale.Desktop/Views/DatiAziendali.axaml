@@ -133,6 +133,49 @@
           </StackPanel>
         </StackPanel>
       </Border>
+
+      <!-- Certificati F-Gas dell'impresa e dei tecnici (Reg. UE 2024/573, art. 10) -->
+      <Border Classes="scheda" IsVisible="{Binding VedeCertificati}">
+        <StackPanel>
+          <DockPanel Margin="20,12">
+            <Button DockPanel.Dock="Right" Classes="collegamento" Content="{x:Static r:Testi.AggiungiCertificato}" IsVisible="{Binding PuoModificare}" Command="{Binding AggiungiCertificatoCommand}" />
+            <StackPanel>
+              <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.CertificatiFgas}" />
+              <TextBlock Classes="secondario" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Text="{x:Static r:Testi.SpiegazioneCertificatiFgas}" />
+            </StackPanel>
+          </DockPanel>
+          <Border Height="1" Background="{DynamicResource Divisore}" />
+          <Border Classes="avvisoErrore" Margin="20,12,20,0" IsVisible="{Binding HaErroreCertificati}">
+            <TextBlock Text="{Binding ErroreCertificati}" TextWrapping="Wrap" />
+          </Border>
+          <TextBlock Classes="secondario" FontSize="14" Margin="20,16" IsVisible="{Binding SenzaCertificati}" Text="{x:Static r:Testi.NessunCertificato}" />
+          <ItemsControl ItemsSource="{Binding Certificati}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:RigaCertificazione">
+                <Border BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1" Padding="20,12">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+                                IsVisible="{Binding $parent[UserControl].((vm:DatiAziendaliViewModel)DataContext).PuoModificare}">
+                      <Button Classes="collegamento" Content="{x:Static r:Testi.Modifica}"
+                              Command="{Binding $parent[UserControl].((vm:DatiAziendaliViewModel)DataContext).ModificaCertificatoCommand}" CommandParameter="{Binding}" />
+                      <Button Classes="collegamento" Foreground="{DynamicResource Errore}" Content="{x:Static r:Testi.Elimina}"
+                              Command="{Binding $parent[UserControl].((vm:DatiAziendaliViewModel)DataContext).EliminaCertificatoCommand}" CommandParameter="{Binding}" />
+                    </StackPanel>
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{Binding Titolare}" FontSize="14" FontWeight="SemiBold" />
+                      <SelectableTextBlock Classes="secondario" FontSize="13" Text="{Binding Dettaglio}" />
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Path Classes="icona errore" Data="{StaticResource IconaAvviso}" Width="14" Height="14" IsVisible="{Binding Scaduto}" />
+                        <TextBlock FontSize="13" Text="{Binding Validita}" />
+                      </StackPanel>
+                    </StackPanel>
+                  </DockPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

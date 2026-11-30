@@ -37,6 +37,11 @@
     <DataTemplate DataType="vm:RapportiViewModel"><v:RapportiView /></DataTemplate>
     <DataTemplate DataType="vm:SchedaRapportoViewModel"><v:SchedaRapportoView /></DataTemplate>
     <DataTemplate DataType="vm:MotivoViewModel"><v:MotivoView /></DataTemplate>
+    <DataTemplate DataType="vm:ComunicazioniFgasViewModel"><v:ComunicazioniFgasView /></DataTemplate>
+    <DataTemplate DataType="vm:EditorApparecchiaturaViewModel"><v:EditorApparecchiaturaView /></DataTemplate>
+    <DataTemplate DataType="vm:OperazioneFgasViewModel"><v:OperazioneFgasView /></DataTemplate>
+    <DataTemplate DataType="vm:SegnaComunicataViewModel"><v:SegnaComunicataView /></DataTemplate>
+    <DataTemplate DataType="vm:EditorCertificazioneViewModel"><v:EditorCertificazioneView /></DataTemplate>
     <DataTemplate DataType="vm:AssegnaBollinoViewModel"><v:AssegnaBollinoView /></DataTemplate>
     <DataTemplate DataType="vm:NuovoRapportoViewModel"><v:NuovoRapportoView /></DataTemplate>
     <DataTemplate DataType="vm:BolliniViewModel"><v:BolliniView /></DataTemplate>

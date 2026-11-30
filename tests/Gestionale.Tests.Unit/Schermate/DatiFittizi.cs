@@ -57,6 +57,11 @@ internal static partial class DatiFittizi
             return AnteprimaImportazione();
         }
 
+        if (RispondiFgas(richiesta, percorso) is { } fgas)
+        {
+            return fgas;
+        }
+
         if (RispondiRcee(richiesta, percorso) is { } rcee)
         {
             return rcee;

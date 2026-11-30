@@ -584,3 +584,118 @@ public sealed record EsitoVersione(int Versione);
 
 public sealed record Promemoria(
     Guid ScadenzaId, string Cliente, string? Email, string? Esclusione, string? Motivo, string? Oggetto, string? Testo, bool Inviato, string? Errore);
+
+// --- Registro F-Gas (M4b, ADR 0008) ------------------------------------------
+
+public sealed record GasFluorurato(Guid GasId, string Codice, string Designazione, string Allegato, decimal Gwp, bool Miscela, bool DaVerificare);
+
+/// <summary>Gas e carica di un generatore; frequenza del controllo calcolata dal server (null se non è soggetta).</summary>
+public sealed record ApparecchiaturaFgas(
+    Guid ApparecchiaturaFgasId,
+    Guid GeneratoreId,
+    string Generatore,
+    Guid GasId,
+    string Gas,
+    string Allegato,
+    decimal Gwp,
+    bool GasDaVerificare,
+    decimal CaricaKg,
+    decimal? CaricaInstallazioneKg,
+    decimal Co2eTonnellate,
+    int? FrequenzaMesi,
+    bool ErmeticaEtichettata,
+    bool EdificioResidenziale,
+    bool SistemaRilevamento,
+    string? CodiceUnivoco,
+    string? FatturaNumero,
+    DateOnly? FatturaData,
+    int Versione,
+    IReadOnlyList<OperazioneFgas> Operazioni);
+
+public sealed record OperazioneFgas(
+    Guid InterventoFgasId,
+    Guid ApparecchiaturaFgasId,
+    Guid InterventoId,
+    string Tipo,
+    DateOnly EseguitoIl,
+    bool? PerditaRilevata,
+    decimal GasAggiuntoKg,
+    decimal GasRecuperatoKg,
+    bool GasRiciclato,
+    string? ImpiantoRiciclaggio,
+    string? CertificatoRiciclaggio,
+    string? MisureSmaltimento,
+    Guid TecnicoUtenteId,
+    string Tecnico,
+    string CertificatoTecnico,
+    string? CertificatoImpresa,
+    string? Note,
+    DateOnly TermineComunicazione,
+    DateOnly? ComunicatoIl,
+    DateTime? AnnullatoIl,
+    string? MotivoAnnullamento,
+    int Versione);
+
+/// <summary>Un'operazione con i dati che la Banca dati FGAS chiede (DPR 146/2018, art. 16).</summary>
+public sealed record ComunicazioneFgas(
+    Guid InterventoFgasId,
+    int Versione,
+    string Tipo,
+    DateOnly EseguitoIl,
+    DateOnly TermineComunicazione,
+    DateOnly? ComunicatoIl,
+    Guid ImpiantoId,
+    string Operatore,
+    string? CodiceFiscale,
+    string? PartitaIva,
+    string Luogo,
+    string Tipologia,
+    string? CodiceUnivoco,
+    string? Matricola,
+    DateOnly? InstallatoIl,
+    string? FatturaNumero,
+    DateOnly? FatturaData,
+    string Gas,
+    decimal CaricaKg,
+    decimal GasAggiuntoKg,
+    decimal GasRecuperatoKg,
+    string? ImpiantoRiciclaggio,
+    string? CertificatoRiciclaggio,
+    string? MisureSmaltimento,
+    string CertificatoTecnico,
+    string? CertificatoImpresa,
+    string Tecnico,
+    string? Note);
+
+/// <summary>Certificato F-Gas: senza utente è quello dell'impresa.</summary>
+public sealed record Certificazione(
+    Guid CertificazioneId, Guid? UtenteId, string? Utente, string Tipo, string Numero, string? Ente, DateOnly? RilasciataIl, DateOnly? ScadeIl, int Versione);
+
+public sealed record DatiApparecchiatura(
+    Guid? GasId,
+    decimal? CaricaKg,
+    decimal? CaricaInstallazioneKg,
+    bool ErmeticaEtichettata,
+    bool EdificioResidenziale,
+    bool SistemaRilevamento,
+    string? CodiceUnivoco,
+    string? FatturaNumero,
+    DateOnly? FatturaData,
+    int? Versione);
+
+public sealed record DatiOperazioneFgas(
+    Guid ApparecchiaturaId,
+    Guid InterventoId,
+    string Tipo,
+    DateOnly? EseguitoIl,
+    bool? PerditaRilevata,
+    decimal? GasAggiuntoKg,
+    decimal? GasRecuperatoKg,
+    bool GasRiciclato,
+    string? ImpiantoRiciclaggio,
+    string? CertificatoRiciclaggio,
+    string? MisureSmaltimento,
+    Guid? TecnicoUtenteId,
+    string? Note);
+
+public sealed record DatiCertificazione(Guid? UtenteId, string Numero, string? Ente, DateOnly? RilasciataIl, DateOnly? ScadeIl, int? Versione);

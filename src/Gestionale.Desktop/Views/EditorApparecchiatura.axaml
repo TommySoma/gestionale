@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestionale.Desktop.ViewModels"
+             xmlns:r="using:Gestionale.Desktop.Risorse"
+             x:Class="Gestionale.Desktop.Views.EditorApparecchiaturaView"
+             x:DataType="vm:EditorApparecchiaturaViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1" Padding="24,20">
+      <TextBlock Text="{Binding Titolo}" FontSize="20" FontWeight="Bold" />
+    </Border>
+    <Border DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Divisore}" BorderThickness="0,1,0,0" Padding="24,16">
+      <StackPanel Orientation="Horizontal" Spacing="12" HorizontalAlignment="Right">
+        <Button Classes="secondario" IsCancel="True" Content="{x:Static r:Testi.Annulla}" Command="{Binding AnnullaCommand}" />
+        <Button Classes="primario" IsDefault="True" Content="{x:Static r:Testi.Salva}" Command="{Binding SalvaCommand}" IsEnabled="{Binding !InCorso}" />
+      </StackPanel>
+    </Border>
+    <ScrollViewer>
+      <StackPanel Margin="24" Spacing="20">
+        <Border Classes="avvisoErrore" IsVisible="{Binding HaErrore}">
+          <DockPanel>
+            <Path Classes="icona" Data="{StaticResource IconaAvviso}" DockPanel.Dock="Left" Margin="0,0,12,0" VerticalAlignment="Top" />
+            <TextBlock Text="{Binding Errore}" TextWrapping="Wrap" />
+          </DockPanel>
+        </Border>
+        <StackPanel>
+          <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Generatore}" />
+          <ComboBox ItemsSource="{Binding Generatori}" SelectedItem="{Binding Generatore}" IsEnabled="{Binding Nuova}" HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="{x:Static r:Testi.Generatore}" />
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="etichetta" Text="{x:Static r:Testi.GasFluorurato}" />
+          <ComboBox ItemsSource="{Binding Gas}" SelectedItem="{Binding GasScelto}" PlaceholderText="{x:Static r:Testi.ScegliGas}" HorizontalAlignment="Stretch"
+                    AutomationProperties.Name="{x:Static r:Testi.GasFluorurato}" />
+        </StackPanel>
+        <Grid ColumnDefinitions="*,16,*">
+          <StackPanel Grid.Column="0">
+            <TextBlock Classes="etichetta" Text="{x:Static r:Testi.CaricaKg}" />
+            <TextBox Text="{Binding CaricaKg}" AutomationProperties.Name="{x:Static r:Testi.CaricaKg}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Classes="etichetta">
+              <Run Text="{x:Static r:Testi.CaricaInstallazioneKg}" />
+              <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+            </TextBlock>
+            <TextBox Text="{Binding CaricaInstallazioneKg}" AutomationProperties.Name="{x:Static r:Testi.CaricaInstallazioneKg}" />
+          </StackPanel>
+        </Grid>
+        <StackPanel Spacing="8">
+          <CheckBox IsChecked="{Binding ErmeticaEtichettata}" Content="{x:Static r:Testi.ErmeticaEtichettataDomanda}" />
+          <CheckBox IsChecked="{Binding EdificioResidenziale}" Content="{x:Static r:Testi.EdificioResidenzialeDomanda}" />
+          <CheckBox IsChecked="{Binding SistemaRilevamento}" Content="{x:Static r:Testi.SistemaRilevamentoDomanda}" />
+          <TextBlock Classes="secondario" FontSize="13" TextWrapping="Wrap" Text="{x:Static r:Testi.SpiegazioneSoglieFgas}" />
+        </StackPanel>
+        <StackPanel>
+          <TextBlock Classes="etichetta">
+            <Run Text="{x:Static r:Testi.CodiceUnivoco}" />
+            <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+          </TextBlock>
+          <TextBox Text="{Binding CodiceUnivoco}" AutomationProperties.Name="{x:Static r:Testi.CodiceUnivoco}" />
+        </StackPanel>
+        <Grid ColumnDefinitions="*,16,*">
+          <StackPanel Grid.Column="0">
+            <TextBlock Classes="etichetta">
+              <Run Text="{x:Static r:Testi.FatturaNumero}" />
+              <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+            </TextBlock>
+            <TextBox Text="{Binding FatturaNumero}" AutomationProperties.Name="{x:Static r:Testi.FatturaNumero}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2">
+            <TextBlock Classes="etichetta">
+              <Run Text="{x:Static r:Testi.FatturaData}" />
+              <Run Text="{x:Static r:Testi.Facoltativo}" FontWeight="Normal" Foreground="{DynamicResource TestoSecondario}" />
+            </TextBlock>
+            <CalendarDatePicker SelectedDate="{Binding FatturaData}" HorizontalAlignment="Stretch" AutomationProperties.Name="{x:Static r:Testi.FatturaData}" />
+          </StackPanel>
+        </Grid>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

@@ -2181,4 +2181,331 @@
   <data name="TipoScadenzaControlloPerdite" xml:space="preserve">
     <value>Controllo delle perdite F-Gas</value>
   </data>
+  <data name="NavBancaDatiFgas" xml:space="preserve">
+    <value>Banca dati F-Gas</value>
+  </data>
+  <data name="RegistroFgas" xml:space="preserve">
+    <value>Registro F-Gas</value>
+  </data>
+  <data name="AggiungiApparecchiatura" xml:space="preserve">
+    <value>Aggiungi apparecchiatura</value>
+  </data>
+  <data name="NessunaApparecchiaturaFgas" xml:space="preserve">
+    <value>Nessun generatore con gas fluorurati. Per un climatizzatore o una pompa di calore aggiungi il gas e la carica: il programma calcola la CO₂ equivalente e la frequenza del controllo delle perdite.</value>
+  </data>
+  <data name="NessunaOperazioneFgas" xml:space="preserve">
+    <value>Nessuna operazione nel registro.</value>
+  </data>
+  <data name="NessunaOperazioneFgasIntervento" xml:space="preserve">
+    <value>Nessuna operazione F-Gas registrata con questo intervento.</value>
+  </data>
+  <data name="AvvisoGasDaVerificare" xml:space="preserve">
+    <value>Composizione della miscela da verificare sulla norma ISO 817: GWP e CO₂ equivalente sono provvisori.</value>
+  </data>
+  <data name="QuantitaKg" xml:space="preserve">
+    <value>{0} kg</value>
+  </data>
+  <data name="Co2eTonnellate" xml:space="preserve">
+    <value>{0} t CO₂ eq.</value>
+  </data>
+  <data name="GwpValore" xml:space="preserve">
+    <value>GWP {0}</value>
+  </data>
+  <data name="DaVerificare" xml:space="preserve">
+    <value>da verificare</value>
+  </data>
+  <data name="ControlloPerditeOgni" xml:space="preserve">
+    <value>Controllo delle perdite ogni {0} mesi</value>
+  </data>
+  <data name="NonSoggettaControlloPerdite" xml:space="preserve">
+    <value>Non soggetta al controllo periodico delle perdite</value>
+  </data>
+  <data name="ErmeticaEtichettata" xml:space="preserve">
+    <value>ermeticamente sigillata</value>
+  </data>
+  <data name="ConSistemaRilevamento" xml:space="preserve">
+    <value>con rilevamento delle perdite</value>
+  </data>
+  <data name="CodiceUnivocoValore" xml:space="preserve">
+    <value>codice {0}</value>
+  </data>
+  <data name="OperazioneFgas_installazione" xml:space="preserve">
+    <value>Installazione</value>
+  </data>
+  <data name="OperazioneFgas_controllo_perdite" xml:space="preserve">
+    <value>Controllo delle perdite</value>
+  </data>
+  <data name="OperazioneFgas_manutenzione" xml:space="preserve">
+    <value>Manutenzione</value>
+  </data>
+  <data name="OperazioneFgas_riparazione" xml:space="preserve">
+    <value>Riparazione</value>
+  </data>
+  <data name="OperazioneFgas_recupero" xml:space="preserve">
+    <value>Recupero del gas</value>
+  </data>
+  <data name="OperazioneFgas_smantellamento" xml:space="preserve">
+    <value>Smantellamento</value>
+  </data>
+  <data name="NessunaPerdita" xml:space="preserve">
+    <value>Nessuna perdita</value>
+  </data>
+  <data name="PerditaRilevata" xml:space="preserve">
+    <value>Perdita rilevata</value>
+  </data>
+  <data name="GasAggiuntoValore" xml:space="preserve">
+    <value>aggiunti {0}</value>
+  </data>
+  <data name="GasRecuperatoValore" xml:space="preserve">
+    <value>recuperati {0}</value>
+  </data>
+  <data name="GasRiciclatoValore" xml:space="preserve">
+    <value>gas riciclato da {0}</value>
+  </data>
+  <data name="TecnicoCertificato" xml:space="preserve">
+    <value>{0} (certificato {1})</value>
+  </data>
+  <data name="OperazioneAnnullata" xml:space="preserve">
+    <value>Annullata: {0}</value>
+  </data>
+  <data name="ComunicataIl" xml:space="preserve">
+    <value>Comunicata alla Banca dati il {0}</value>
+  </data>
+  <data name="DaComunicareEntro" xml:space="preserve">
+    <value>Da comunicare alla Banca dati entro il {0}</value>
+  </data>
+  <data name="TermineComunicazioneSuperato" xml:space="preserve">
+    <value>Termine per la Banca dati superato il {0}</value>
+  </data>
+  <data name="AnnullaOperazione" xml:space="preserve">
+    <value>Annulla operazione</value>
+  </data>
+  <data name="TitoloAnnullaOperazioneFgas" xml:space="preserve">
+    <value>Annulla l'operazione F-Gas</value>
+  </data>
+  <data name="SpiegazioneAnnullaOperazioneFgas" xml:space="preserve">
+    <value>«{0}» resta nel registro come annullata, con il motivo. Si annullano solo le operazioni non ancora comunicate alla Banca dati.</value>
+  </data>
+  <data name="ConfermaEliminaApparecchiaturaTitolo" xml:space="preserve">
+    <value>Togliere l'apparecchiatura?</value>
+  </data>
+  <data name="ConfermaEliminaApparecchiatura" xml:space="preserve">
+    <value>«{0}» non ha operazioni nel registro e si può togliere. Il generatore resta sull'impianto.</value>
+  </data>
+  <data name="TitoloNuovaApparecchiatura" xml:space="preserve">
+    <value>Nuova apparecchiatura F-Gas</value>
+  </data>
+  <data name="TitoloModificaApparecchiatura" xml:space="preserve">
+    <value>Modifica l'apparecchiatura F-Gas</value>
+  </data>
+  <data name="GasFluorurato" xml:space="preserve">
+    <value>Gas fluorurato</value>
+  </data>
+  <data name="ScegliGas" xml:space="preserve">
+    <value>Scegli il gas</value>
+  </data>
+  <data name="CaricaKg" xml:space="preserve">
+    <value>Carica (kg)</value>
+  </data>
+  <data name="CaricaInstallazioneKg" xml:space="preserve">
+    <value>Di cui aggiunti all'installazione (kg)</value>
+  </data>
+  <data name="ErmeticaEtichettataDomanda" xml:space="preserve">
+    <value>Ermeticamente sigillata ed etichettata come tale</value>
+  </data>
+  <data name="EdificioResidenzialeDomanda" xml:space="preserve">
+    <value>Installata in un edificio residenziale</value>
+  </data>
+  <data name="SistemaRilevamentoDomanda" xml:space="preserve">
+    <value>Con sistema di rilevamento delle perdite</value>
+  </data>
+  <data name="SpiegazioneSoglieFgas" xml:space="preserve">
+    <value>Soglie, frequenze ed esenzioni sono quelle del Reg. (UE) 2024/573, artt. 5 e 6: il programma le applica a questi dati.</value>
+  </data>
+  <data name="CodiceUnivoco" xml:space="preserve">
+    <value>Codice univoco della Banca dati</value>
+  </data>
+  <data name="FatturaNumero" xml:space="preserve">
+    <value>Numero della fattura di vendita</value>
+  </data>
+  <data name="FatturaData" xml:space="preserve">
+    <value>Data della fattura</value>
+  </data>
+  <data name="ScegliGeneratoreFgas" xml:space="preserve">
+    <value>Scegli il generatore: tutti quelli attivi hanno già un'apparecchiatura F-Gas.</value>
+  </data>
+  <data name="QuantitaNonNumerica" xml:space="preserve">
+    <value>Scrivi le quantità in kg come numero, per esempio 1,25.</value>
+  </data>
+  <data name="RegistraOperazioneFgas" xml:space="preserve">
+    <value>Registra operazione F-Gas</value>
+  </data>
+  <data name="TitoloRegistraOperazioneFgas" xml:space="preserve">
+    <value>Operazione F-Gas</value>
+  </data>
+  <data name="Registra" xml:space="preserve">
+    <value>Registra</value>
+  </data>
+  <data name="Apparecchiatura" xml:space="preserve">
+    <value>Apparecchiatura</value>
+  </data>
+  <data name="TipoOperazione" xml:space="preserve">
+    <value>Operazione</value>
+  </data>
+  <data name="EseguitoIl" xml:space="preserve">
+    <value>Eseguita il</value>
+  </data>
+  <data name="EsitoControlloPerdite" xml:space="preserve">
+    <value>Esito del controllo</value>
+  </data>
+  <data name="SpiegazionePerdita" xml:space="preserve">
+    <value>La perdita va riparata senza indebito ritardo; dopo la riparazione l'apparecchiatura si ricontrolla dopo almeno 24 ore di funzionamento ed entro un mese (Reg. UE 2024/573, art. 4).</value>
+  </data>
+  <data name="GasAggiuntoKg" xml:space="preserve">
+    <value>Gas aggiunto (kg)</value>
+  </data>
+  <data name="GasRecuperatoKg" xml:space="preserve">
+    <value>Gas recuperato (kg)</value>
+  </data>
+  <data name="GasRiciclatoDomanda" xml:space="preserve">
+    <value>Il gas aggiunto è riciclato o rigenerato</value>
+  </data>
+  <data name="ImpiantoRiciclaggio" xml:space="preserve">
+    <value>Impianto di riciclaggio o rigenerazione</value>
+  </data>
+  <data name="CertificatoRiciclaggio" xml:space="preserve">
+    <value>Numero di certificato dell'impianto</value>
+  </data>
+  <data name="MisureSmaltimento" xml:space="preserve">
+    <value>Misure per il recupero e lo smaltimento del gas</value>
+  </data>
+  <data name="TecnicoCertificatoEtichetta" xml:space="preserve">
+    <value>Tecnico certificato che ha eseguito</value>
+  </data>
+  <data name="TecnicoChiRegistra" xml:space="preserve">
+    <value>Chi registra</value>
+  </data>
+  <data name="AvvisoTermineBancaDati" xml:space="preserve">
+    <value>L'operazione va inserita nella Banca dati FGAS entro 30 giorni (DPR 146/2018, art. 16): la trovi nella pagina Banca dati F-Gas con i dati da ricopiare.</value>
+  </data>
+  <data name="ScegliApparecchiatura" xml:space="preserve">
+    <value>Scegli l'apparecchiatura su cui hai lavorato.</value>
+  </data>
+  <data name="BancaDatiFgasTitolo" xml:space="preserve">
+    <value>Banca dati F-Gas</value>
+  </data>
+  <data name="SpiegazioneBancaDatiFgas" xml:space="preserve">
+    <value>Ogni installazione, controllo, manutenzione, riparazione e smantellamento va comunicato alla Banca dati FGAS entro 30 giorni, qualunque sia la quantità di gas. La Banca dati non ha un'API pubblica: ricopia i dati sul portale, poi segna l'operazione come comunicata.</value>
+  </data>
+  <data name="MostraAncheComunicate" xml:space="preserve">
+    <value>Mostra anche le già comunicate</value>
+  </data>
+  <data name="RiepilogoComunicazioniFgas" xml:space="preserve">
+    <value>Da comunicare: {0} · con il termine superato: {1}</value>
+  </data>
+  <data name="NessunaComunicazioneDaFare" xml:space="preserve">
+    <value>Nessuna operazione da comunicare alla Banca dati.</value>
+  </data>
+  <data name="SegnaComunicata" xml:space="preserve">
+    <value>Segna come comunicata</value>
+  </data>
+  <data name="TitoloSegnaComunicata" xml:space="preserve">
+    <value>Operazione comunicata alla Banca dati</value>
+  </data>
+  <data name="SpiegazioneSegnaComunicata" xml:space="preserve">
+    <value>Segnala solo dopo averla inserita sul portale della Banca dati FGAS. Da quel momento l'operazione non si modifica né si annulla.</value>
+  </data>
+  <data name="ComunicatoIl" xml:space="preserve">
+    <value>Comunicata il</value>
+  </data>
+  <data name="ScegliDataComunicazione" xml:space="preserve">
+    <value>Scegli il giorno in cui l'hai inserita sul portale.</value>
+  </data>
+  <data name="Operatore" xml:space="preserve">
+    <value>Operatore</value>
+  </data>
+  <data name="Luogo" xml:space="preserve">
+    <value>Luogo dell'apparecchiatura</value>
+  </data>
+  <data name="Tipologia" xml:space="preserve">
+    <value>Tipologia</value>
+  </data>
+  <data name="GasAggiunto" xml:space="preserve">
+    <value>Gas aggiunto</value>
+  </data>
+  <data name="GasRecuperato" xml:space="preserve">
+    <value>Gas recuperato</value>
+  </data>
+  <data name="CertificatoTecnico" xml:space="preserve">
+    <value>Certificato del tecnico</value>
+  </data>
+  <data name="CertificatoImpresa" xml:space="preserve">
+    <value>Certificato dell'impresa</value>
+  </data>
+  <data name="Fattura" xml:space="preserve">
+    <value>Fattura di vendita</value>
+  </data>
+  <data name="CertificatiFgas" xml:space="preserve">
+    <value>Certificati F-Gas</value>
+  </data>
+  <data name="SpiegazioneCertificatiFgas" xml:space="preserve">
+    <value>Il numero del certificato si copia su ogni operazione del registro. Un tecnico senza certificato in corso non si assegna a interventi su impianti con apparecchiature F-Gas.</value>
+  </data>
+  <data name="AggiungiCertificato" xml:space="preserve">
+    <value>Aggiungi certificato</value>
+  </data>
+  <data name="NessunCertificato" xml:space="preserve">
+    <value>Nessun certificato F-Gas registrato.</value>
+  </data>
+  <data name="CertificatoDellImpresa" xml:space="preserve">
+    <value>Impresa</value>
+  </data>
+  <data name="NumeroCertificato" xml:space="preserve">
+    <value>N. {0}</value>
+  </data>
+  <data name="RilasciatoIlValore" xml:space="preserve">
+    <value>rilasciato il {0}</value>
+  </data>
+  <data name="CertificatoValidoFinoAl" xml:space="preserve">
+    <value>Valido fino al {0}</value>
+  </data>
+  <data name="CertificatoScadutoIl" xml:space="preserve">
+    <value>Scaduto il {0}</value>
+  </data>
+  <data name="CertificatoSenzaScadenza" xml:space="preserve">
+    <value>Senza scadenza indicata</value>
+  </data>
+  <data name="ConfermaEliminaCertificatoTitolo" xml:space="preserve">
+    <value>Eliminare il certificato?</value>
+  </data>
+  <data name="ConfermaEliminaCertificato" xml:space="preserve">
+    <value>Il certificato n. {0} di {1} sparisce dall'elenco. Le operazioni già registrate tengono il numero copiato allora.</value>
+  </data>
+  <data name="TitoloNuovoCertificato" xml:space="preserve">
+    <value>Nuovo certificato F-Gas</value>
+  </data>
+  <data name="TitoloModificaCertificato" xml:space="preserve">
+    <value>Modifica il certificato F-Gas</value>
+  </data>
+  <data name="TitolareCertificato" xml:space="preserve">
+    <value>Di chi è</value>
+  </data>
+  <data name="NumeroCertificatoEtichetta" xml:space="preserve">
+    <value>Numero del certificato</value>
+  </data>
+  <data name="EnteCertificatore" xml:space="preserve">
+    <value>Organismo di certificazione</value>
+  </data>
+  <data name="RilasciatoIl" xml:space="preserve">
+    <value>Rilasciato il</value>
+  </data>
+  <data name="ScadeIl" xml:space="preserve">
+    <value>Scade il</value>
+  </data>
+  <data name="SpiegazioneScadenzaCertificato" xml:space="preserve">
+    <value>Senza la data di scadenza il certificato vale come in corso: indicala se il certificato ne ha una.</value>
+  </data>
+  <data name="CaricaGas" xml:space="preserve">
+    <value>Carica di gas</value>
+  </data>
 </root>
