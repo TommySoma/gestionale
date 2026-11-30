@@ -254,7 +254,8 @@ public sealed class RepositoryClienti(Database.Database db) : IRepositoryClienti
         Esegui(contesto, (c, t) => c.QuerySingleAsync<Azienda>(Comando(
             """
             SELECT azienda_id, ragione_sociale, partita_iva, codice_fiscale, indirizzo, cap, comune, provincia, regione,
-                   codice_ditta_siert, versione
+                   codice_ditta_siert, settore_attivita, telefono, registro_imprese_cciaa, registro_imprese_numero,
+                   albo_artigiani_provincia, albo_artigiani_numero, versione
             FROM sec.aziende
             WHERE azienda_id = @aziendaId
             """,
@@ -267,6 +268,20 @@ public sealed class RepositoryClienti(Database.Database db) : IRepositoryClienti
             SET ragione_sociale = @RagioneSociale, partita_iva = @PartitaIva, codice_fiscale = @CodiceFiscale,
                 indirizzo = @Indirizzo, cap = @Cap, comune = @Comune, provincia = @Provincia,
                 codice_ditta_siert = @CodiceDittaSiert, modificato_da = @utenteId
+            WHERE azienda_id = @aziendaId AND versione = @versione
+            RETURNING azienda_id AS id, versione
+            """,
+            new DynamicParameters(dati).Con(new { aziendaId = contesto.AziendaId, versione, utenteId = contesto.UtenteId }), t, ct)),
+            (_, _, _) => Task.FromResult(true), ct);
+
+    public Task<EsitoScrittura> AggiornaIscrizioniAsync(Contesto contesto, int versione, DatiIscrizioni dati, CancellationToken ct) =>
+        Scrivi(contesto, (c, t) => c.QuerySingleOrDefaultAsync<RigaScritta>(Comando(
+            """
+            UPDATE sec.aziende
+            SET settore_attivita = @SettoreAttivita, telefono = @Telefono,
+                registro_imprese_cciaa = @RegistroImpreseCciaa, registro_imprese_numero = @RegistroImpreseNumero,
+                albo_artigiani_provincia = @AlboArtigianiProvincia, albo_artigiani_numero = @AlboArtigianiNumero,
+                modificato_da = @utenteId
             WHERE azienda_id = @aziendaId AND versione = @versione
             RETURNING azienda_id AS id, versione
             """,

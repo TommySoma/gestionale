@@ -243,4 +243,154 @@
   <data name="PromemoriaControlloPerdite" xml:space="preserve">
     <value>il controllo delle perdite di gas fluorurati</value>
   </data>
+  <data name="DicoTitolo" xml:space="preserve">
+    <value>Dichiarazione di conformità dell'impianto alla regola dell'arte</value>
+  </data>
+  <data name="DicoModello" xml:space="preserve">
+    <value>Modello dell'allegato I del DM 37/08, come sostituito dal DM 19/05/2010 (impresa installatrice)</value>
+  </data>
+  <data name="DicoNumero" xml:space="preserve">
+    <value>n. {0}/{1}</value>
+  </data>
+  <data name="DicoBozza" xml:space="preserve">
+    <value>Bozza</value>
+  </data>
+  <data name="DicoAvvisoBozza" xml:space="preserve">
+    <value>Bozza: non è ancora emessa, non ha numero e non va firmata.</value>
+  </data>
+  <data name="DicoAvvisoAnnullata" xml:space="preserve">
+    <value>Dichiarazione annullata: {0}</value>
+  </data>
+  <data name="DicoSezioneImpresa" xml:space="preserve">
+    <value>Impresa installatrice</value>
+  </data>
+  <data name="DicoDichiarante" xml:space="preserve">
+    <value>Il sottoscritto, titolare o legale rappresentante</value>
+  </data>
+  <data name="DicoImpresa" xml:space="preserve">
+    <value>Dell'impresa (ragione sociale)</value>
+  </data>
+  <data name="DicoSettore" xml:space="preserve">
+    <value>Operante nel settore</value>
+  </data>
+  <data name="DicoSede" xml:space="preserve">
+    <value>Con sede in</value>
+  </data>
+  <data name="DicoTelefono" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="DicoPartitaIva" xml:space="preserve">
+    <value>Partita IVA</value>
+  </data>
+  <data name="DicoRegistroImprese" xml:space="preserve">
+    <value>iscritta nel registro delle imprese (DPR 581/1995) della Camera di commercio di {0}, n. {1}</value>
+  </data>
+  <data name="DicoAlboArtigiani" xml:space="preserve">
+    <value>iscritta all'albo provinciale delle imprese artigiane (L. 443/1985) di {0}, n. {1}</value>
+  </data>
+  <data name="DicoSezioneImpianto" xml:space="preserve">
+    <value>Impianto</value>
+  </data>
+  <data name="DicoAmbito" xml:space="preserve">
+    <value>Impianto dell'art. 1, comma 2, lettera</value>
+  </data>
+  <data name="DicoDescrizioneImpianto" xml:space="preserve">
+    <value>Esecutrice dell'impianto (descrizione schematica)</value>
+  </data>
+  <data name="DicoIntesoCome" xml:space="preserve">
+    <value>Inteso come:</value>
+  </data>
+  <data name="DicoAltroSpecifica" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="DicoTipoGas" xml:space="preserve">
+    <value>Tipo di gas</value>
+  </data>
+  <data name="DicoPotenza" xml:space="preserve">
+    <value>Potenza massima impegnabile</value>
+  </data>
+  <data name="DicoFineLavori" xml:space="preserve">
+    <value>Fine dei lavori</value>
+  </data>
+  <data name="DicoSezioneLuogo" xml:space="preserve">
+    <value>Committente, luogo e proprietà</value>
+  </data>
+  <data name="DicoCommittente" xml:space="preserve">
+    <value>Commissionato da</value>
+  </data>
+  <data name="DicoLuogo" xml:space="preserve">
+    <value>Installato nei locali siti in</value>
+  </data>
+  <data name="DicoScalaPianoInterno" xml:space="preserve">
+    <value>Scala, piano, interno</value>
+  </data>
+  <data name="DicoProprietario" xml:space="preserve">
+    <value>Di proprietà di</value>
+  </data>
+  <data name="DicoIndirizzoProprietario" xml:space="preserve">
+    <value>Indirizzo del proprietario</value>
+  </data>
+  <data name="DicoUsoEdificio" xml:space="preserve">
+    <value>Edificio adibito ad uso:</value>
+  </data>
+  <data name="DicoSezioneDichiara" xml:space="preserve">
+    <value>Dichiarazione</value>
+  </data>
+  <data name="DicoDichiara" xml:space="preserve">
+    <value>DICHIARA, sotto la propria personale responsabilità, che l'impianto è stato realizzato in modo conforme alla regola dell'arte, secondo quanto previsto dall'art. 6, tenuto conto delle condizioni di esercizio e degli usi a cui è destinato l'edificio, avendo in particolare:</value>
+  </data>
+  <data name="DicoRispettatoProgetto" xml:space="preserve">
+    <value>rispettato il progetto redatto ai sensi dell'art. 5 da: {0}</value>
+  </data>
+  <data name="DicoSeguitaNorma" xml:space="preserve">
+    <value>seguito la norma tecnica applicabile: {0}</value>
+  </data>
+  <data name="DicoMaterialiIdonei" xml:space="preserve">
+    <value>installato componenti e materiali adatti al luogo di installazione (artt. 5 e 6)</value>
+  </data>
+  <data name="DicoControllo" xml:space="preserve">
+    <value>controllato l'impianto ai fini della sicurezza e della funzionalità con esito positivo</value>
+  </data>
+  <data name="DicoSezioneAllegati" xml:space="preserve">
+    <value>Allegati</value>
+  </data>
+  <data name="DicoAllegatiObbligatori" xml:space="preserve">
+    <value>Allegati obbligatori:</value>
+  </data>
+  <data name="DicoAllegatiFacoltativi" xml:space="preserve">
+    <value>Allegati facoltativi:</value>
+  </data>
+  <data name="DicoNessunFacoltativo" xml:space="preserve">
+    <value>nessuno</value>
+  </data>
+  <data name="DicoDeclina" xml:space="preserve">
+    <value>DECLINA ogni responsabilità per sinistri a persone o a cose derivanti da manomissione dell'impianto da parte di terzi ovvero da carenze di manutenzione o riparazione.</value>
+  </data>
+  <data name="DicoData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="DicoNonEmessa" xml:space="preserve">
+    <value>da emettere</value>
+  </data>
+  <data name="DicoFirmaResponsabile" xml:space="preserve">
+    <value>Il responsabile tecnico: {0}</value>
+  </data>
+  <data name="DicoFirmaDichiarante" xml:space="preserve">
+    <value>Il dichiarante: {0} (timbro e firma)</value>
+  </data>
+  <data name="DicoAvvertenze" xml:space="preserve">
+    <value>Avvertenze per il committente</value>
+  </data>
+  <data name="DicoAvvertenzeTesto" xml:space="preserve">
+    <value>Responsabilità del committente o del proprietario (art. 8 del DM 37/08): per un nuovo allacciamento il committente consegna al distributore copia della dichiarazione, senza gli allegati obbligatori, entro 30 giorni dall'allacciamento.</value>
+  </data>
+  <data name="DicoRelazioneMateriali" xml:space="preserve">
+    <value>Relazione con le tipologie dei materiali utilizzati</value>
+  </data>
+  <data name="DicoRelazioneDi" xml:space="preserve">
+    <value>Allegata alla dichiarazione {0}</value>
+  </data>
+  <data name="DicoNonIndicato" xml:space="preserve">
+    <value>non indicato</value>
+  </data>
 </root>

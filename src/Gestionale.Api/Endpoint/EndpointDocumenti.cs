@@ -77,6 +77,7 @@ internal static class EndpointDocumenti
                 EsitoDocumento.Eliminato => Results.NoContent(),
                 EsitoDocumento.VersioneSuperata => Problemi.Conflitto(Messaggi.VersioneSuperata),
                 EsitoDocumento.Vietato => Problemi.Vietato(Messaggi.EliminazioneDocumentoVietata),
+                EsitoDocumento.InDichiarazione => Problemi.Conflitto(Messaggi.DocumentoInDichiarazione),
                 _ => NonTrovato(),
             };
 

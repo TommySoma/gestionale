@@ -340,8 +340,8 @@ Realizzato in M3 (migrazione 0008, decisioni del 25/11/2026):
 | `tracciati_campi` | Sistema, versione, modello, posizione, numero della guida, nome, tipo, lunghezza, obbligatorietà, valori ammessi, formato, origine del valore | Tracciato SIERT v3.0 come dati: 67 colonne per modello, il campo 46 manca nella guida |
 | `invii_catasto` | Regione, sistema, tipo, modello, versione del tracciato, nome e contenuto del file, SHA-256, stato (preparato, caricato, elaborato, annullato), ricevuta | Il file inviato non cambia dopo la creazione |
 | `invii_rapporti` | Invio, rapporto, riga, versione del rapporto, esito (in attesa, importato, importato in bozza, scartato), causa | Un rapporto sta in un solo invio vivo: i reinvii non creano doppioni |
-| `dichiarazioni_conformita` | Numero progressivo, impianto, intervento, dichiarante, responsabile tecnico, tipologia, stato, documento PDF | Numerazione per azienda e anno; immutabile dopo la firma |
-| `dico_allegati` | Tipo di allegato, presente sì o no, documento collegato | Elenco degli allegati obbligatori da confermare sul testo del DM 37/08 |
+| `dichiarazioni_conformita` | Numero progressivo, impianto, intervento, dichiarante, responsabile tecnico, ambito, tipologia, stato, PDF firmato, deposito allo sportello unico | Numero per azienda e anno all'emissione; immutabile dopo l'emissione (migrazione 0016, ADR 0009) |
+| `dico_allegati` | Tipo di allegato, presente sì o no, documento collegato | Allegati del modello del DM 19/05/2010 come dati (`norma.dico_tipi_allegato`), verificati il 29/11/2026 |
 | `apparecchiature_fgas` | Generatore, gas, GWP, carica in kg, CO₂ equivalente, ermeticamente sigillata, rilevatore di perdite | CO₂ equivalente = carica × GWP / 1000, in tonnellate, colonna calcolata |
 | `interventi_fgas` | Apparecchiatura, intervento, tipo (installazione, controllo perdite, manutenzione, riparazione, recupero, smantellamento), gas aggiunto e recuperato, perdite, operatore certificato, protocollo | Alimenta il registro e la comunicazione alla banca dati F-Gas |
 | `certificazioni` | Persona o impresa, tipo, numero, ente, scadenza | Impedisce di assegnare interventi F-Gas a chi non ha una certificazione in corso di validità |
@@ -399,7 +399,7 @@ La logica transazionale vive in funzioni, chiamate da Dapper; ognuna ha test pgT
 ### Da validare prima di scrivere le migrazioni
 
 - Tracciato SIERT: trovato il 26/11/2026 (guida v3.0, ADR 0006); da chiarire con il team SIERT il campo 46 mancante, la riga di intestazione, un valore ammesso con un probabile refuso, la potenza confrontata con la fascia del bollino.
-- Elenco degli allegati obbligatori della dichiarazione di conformità.
+- Elenco degli allegati obbligatori della dichiarazione di conformità: verificato il 29/11/2026 sul DM 19/05/2010 (ADR 0009).
 - Dimensione del vettore di embedding del modello scelto.
 - Un solo tecnico per intervento oppure una squadra: per l'MVP il tecnico è uno, con possibile tabella dei collaboratori in seguito.
 - Partizionamento di `audit_log`: rimandato finché i volumi non lo richiedono.

@@ -175,7 +175,7 @@ public sealed class TestServizioDocumenti
             return Task.FromResult(new Documento { DocumentoId = documento.DocumentoId, NomeOriginale = documento.NomeOriginale, Versione = 1 });
         }
 
-        public Task<bool?> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct) =>
+        public Task<EsitoDocumento> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct) =>
             throw new InvalidOperationException("Il servizio non doveva eliminare.");
     }
 

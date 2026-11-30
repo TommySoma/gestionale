@@ -29,6 +29,7 @@ EndpointRapporti.Mappa(api);
 EndpointImportazione.Mappa(api);
 EndpointPromemoria.Mappa(api);
 EndpointFgas.Mappa(api);
+EndpointDichiarazioni.Mappa(api);
 
 app.Run();
 

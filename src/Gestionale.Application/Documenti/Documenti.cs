@@ -62,8 +62,8 @@ public interface IRepositoryDocumenti
 
     Task<Documento> CreaAsync(Contesto contesto, NuovoDocumento documento, CancellationToken ct);
 
-    /// <summary>Eliminazione logica; false se non esiste o la versione non coincide.</summary>
-    Task<bool?> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct);
+    /// <summary>Eliminazione logica, se il documento non fa parte di una dichiarazione di conformità emessa.</summary>
+    Task<EsitoDocumento> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct);
 }
 
 public abstract record EsitoDocumento
@@ -80,6 +80,9 @@ public abstract record EsitoDocumento
     public sealed record Vietato : EsitoDocumento;
 
     public sealed record Eliminato : EsitoDocumento;
+
+    /// <summary>Copia firmata o allegato di una dichiarazione di conformità emessa: si conserva.</summary>
+    public sealed record InDichiarazione : EsitoDocumento;
 }
 
 /// <summary>
@@ -112,8 +115,7 @@ public sealed class ServizioDocumenti(IRepositoryDocumenti repository, IArchivio
     {
         ArgumentNullException.ThrowIfNull(contesto);
 
-        var descrizionePulita = string.IsNullOrWhiteSpace(descrizione) ? null : descrizione.Trim();
-        if (descrizionePulita?.Length > RegoleDocumenti.LunghezzaMassimaDescrizione)
+        if (!string.IsNullOrWhiteSpace(descrizione) && descrizione.Trim().Length > RegoleDocumenti.LunghezzaMassimaDescrizione)
         {
             return new EsitoDocumento.NonValido(ErroreDocumento.DescrizioneTroppoLunga);
         }
@@ -123,14 +125,44 @@ public sealed class ServizioDocumenti(IRepositoryDocumenti repository, IArchivio
             return new EsitoDocumento.NonTrovato();
         }
 
+        return await SalvaAsync(contesto, EntitaImpianto, impiantoId, categoria: null, nome, descrizione, contenuto, ct);
+    }
+
+    /// <summary>Documenti di un'entità diversa dall'impianto (azienda, dichiarazione); chi chiama ne ha già controllato l'accesso.</summary>
+    public Task<IReadOnlyList<Documento>> ElencoAsync(Contesto contesto, string entita, Guid entitaId, CancellationToken ct) =>
+        repository.ElencoAsync(contesto, entita, entitaId, ct);
+
+    public async Task<ContenutoDocumento?> ContenutoAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, CancellationToken ct) =>
+        await repository.DocumentoAsync(contesto, entita, entitaId, documentoId, ct) is { } trovato
+            ? new ContenutoDocumento(archivio.Apri(trovato.Percorso), trovato.Documento.TipoMime, trovato.Documento.NomeOriginale)
+            : null;
+
+    /// <summary>Carica un PDF su un'entità con la categoria indicata; chi chiama ne ha già controllato l'accesso.</summary>
+    public Task<EsitoDocumento> CaricaPdfAsync(
+        Contesto contesto, string entita, Guid entitaId, string categoria, string? nome, string? descrizione, Stream contenuto, CancellationToken ct) =>
+        string.IsNullOrWhiteSpace(descrizione) || descrizione.Trim().Length <= RegoleDocumenti.LunghezzaMassimaDescrizione
+            ? SalvaAsync(contesto, entita, entitaId, categoria, nome, descrizione, contenuto, ct)
+            : Task.FromResult<EsitoDocumento>(new EsitoDocumento.NonValido(ErroreDocumento.DescrizioneTroppoLunga));
+
+    /// <summary>Eliminazione logica di un documento di un'entità diversa dall'impianto.</summary>
+    public Task<EsitoDocumento> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct) =>
+        repository.EliminaAsync(contesto, entita, entitaId, documentoId, versione, ct);
+
+    // Con una categoria indicata il file deve essere un PDF; senza, la categoria viene dal tipo (foto o documento).
+    private async Task<EsitoDocumento> SalvaAsync(
+        Contesto contesto, string entita, Guid entitaId, string? categoria, string? nome, string? descrizione, Stream contenuto, CancellationToken ct)
+    {
+        var descrizionePulita = string.IsNullOrWhiteSpace(descrizione) ? null : descrizione.Trim();
         var documentoId = Guid.CreateVersion7();
         if (await archivio.SalvaAsync(contesto.AziendaId, documentoId, contenuto, RegoleDocumenti.DimensioneMassima, ct) is not { } file)
         {
             return new EsitoDocumento.NonValido(ErroreDocumento.FileTroppoGrande);
         }
 
+        var riconosciuto = RegoleDocumenti.TipoDaFirma(file.Inizio);
         var errore = file.Dimensione == 0 ? ErroreDocumento.FileVuoto
-            : RegoleDocumenti.TipoDaFirma(file.Inizio) is null ? ErroreDocumento.TipoNonAmmesso
+            : riconosciuto is null ? ErroreDocumento.TipoNonAmmesso
+            : categoria is not null && riconosciuto != RegoleDocumenti.Pdf ? ErroreDocumento.SoloPdf
             : (ErroreDocumento?)null;
         if (errore is { } e)
         {
@@ -138,11 +170,11 @@ public sealed class ServizioDocumenti(IRepositoryDocumenti repository, IArchivio
             return new EsitoDocumento.NonValido(e);
         }
 
-        var tipo = RegoleDocumenti.TipoDaFirma(file.Inizio)!;
+        var tipo = riconosciuto!;
         try
         {
             var documento = await repository.CreaAsync(contesto, new NuovoDocumento(
-                documentoId, EntitaImpianto, impiantoId, RegoleDocumenti.Categoria(tipo), RegoleDocumenti.NomeSicuro(nome, tipo), tipo,
+                documentoId, entita, entitaId, categoria ?? RegoleDocumenti.Categoria(tipo), RegoleDocumenti.NomeSicuro(nome, tipo), tipo,
                 file.Dimensione, file.Sha256, file.Percorso, descrizionePulita), ct);
             return new EsitoDocumento.Caricato(documento);
         }
@@ -162,12 +194,7 @@ public sealed class ServizioDocumenti(IRepositoryDocumenti repository, IArchivio
             return new EsitoDocumento.Vietato();
         }
 
-        return await repository.EliminaAsync(contesto, EntitaImpianto, impiantoId, documentoId, versione, ct) switch
-        {
-            null => new EsitoDocumento.NonTrovato(),
-            false => new EsitoDocumento.VersioneSuperata(),
-            true => new EsitoDocumento.Eliminato(),
-        };
+        return await repository.EliminaAsync(contesto, EntitaImpianto, impiantoId, documentoId, versione, ct);
     }
 
     // Con l'ambito "propri" l'impianto deve avere un intervento dell'utente; in ogni caso deve essere visibile.

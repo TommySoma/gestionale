@@ -816,4 +816,79 @@
   <data name="MotivoAnnullamentoFgasMancante" xml:space="preserve">
     <value>scrivi il motivo dell'annullamento (al massimo 500 caratteri)</value>
   </data>
+  <data name="DatiDichiarazioneNonValidi" xml:space="preserve">
+    <value>Dati della dichiarazione non validi: {0}</value>
+  </data>
+  <data name="DichiarazioneConErrori" xml:space="preserve">
+    <value>La dichiarazione non si può emettere: {0}</value>
+  </data>
+  <data name="DichiarazioneNonTrovata" xml:space="preserve">
+    <value>Dichiarazione, documento o impianto non trovato.</value>
+  </data>
+  <data name="DichiarazioneStatoNonConsentito" xml:space="preserve">
+    <value>La dichiarazione non è nello stato giusto per questa operazione: dopo l'emissione si modifica solo con firma, deposito o annullamento.</value>
+  </data>
+  <data name="DichiarazioneSoloUfficio" xml:space="preserve">
+    <value>Compilare, emettere e annullare le dichiarazioni spetta all'ufficio, su tutta l'azienda.</value>
+  </data>
+  <data name="DocumentoInDichiarazione" xml:space="preserve">
+    <value>Il documento fa parte di una dichiarazione di conformità già emessa: si conserva e non si elimina.</value>
+  </data>
+  <data name="DichiarazioneImpiantoMancante" xml:space="preserve">
+    <value>scegli l'impianto</value>
+  </data>
+  <data name="DichiarazioneAmbitoNonValido" xml:space="preserve">
+    <value>per ora si gestiscono solo le lettere c (impianti termici) ed e (impianti gas) dell'art. 1 del DM 37/08</value>
+  </data>
+  <data name="DichiarazioneTipologiaNonValida" xml:space="preserve">
+    <value>scegli una tipologia dei lavori in vigore; con "altro" scrivi quale</value>
+  </data>
+  <data name="DichiarazioneTipoGasNonValido" xml:space="preserve">
+    <value>scegli un tipo di gas in vigore</value>
+  </data>
+  <data name="DichiarazioneUsoEdificioNonValido" xml:space="preserve">
+    <value>scegli un uso dell'edificio in vigore; con "altri usi" scrivi quale</value>
+  </data>
+  <data name="DichiarazioneTestoTroppoLungo" xml:space="preserve">
+    <value>un testo è troppo lungo (al massimo 500 caratteri, 10000 per la relazione sui materiali)</value>
+  </data>
+  <data name="DichiarazionePotenzaNonValida" xml:space="preserve">
+    <value>la potenza impegnabile deve essere un numero maggiore di zero, in kW</value>
+  </data>
+  <data name="DichiarazioneDataFineLavoriFutura" xml:space="preserve">
+    <value>la data di fine lavori non può essere nel futuro</value>
+  </data>
+  <data name="DichiarazioneTipoAllegatoNonValido" xml:space="preserve">
+    <value>scegli un tipo di allegato in vigore</value>
+  </data>
+  <data name="DichiarazioneAllegatoDuplicato" xml:space="preserve">
+    <value>ogni tipo di allegato compare una volta sola, tranne i facoltativi</value>
+  </data>
+  <data name="DichiarazioneDescrizioneAllegatoNonValida" xml:space="preserve">
+    <value>solo gli allegati facoltativi hanno una descrizione, e la devono avere</value>
+  </data>
+  <data name="DichiarazioneDocumentoAllegatoNonValido" xml:space="preserve">
+    <value>il documento allegato deve essere un PDF dell'impianto o della dichiarazione; per il certificato dei requisiti, quello dei dati aziendali</value>
+  </data>
+  <data name="DichiarazioneInterventoNonValido" xml:space="preserve">
+    <value>l'intervento deve essere completato, sullo stesso impianto e non un sopralluogo</value>
+  </data>
+  <data name="DichiarazioneSoggettoNonValido" xml:space="preserve">
+    <value>committente, proprietario, dichiarante o responsabile tecnico non trovato</value>
+  </data>
+  <data name="DichiarazioneMotivoAnnullamentoMancante" xml:space="preserve">
+    <value>scrivi il motivo dell'annullamento (al massimo 500 caratteri)</value>
+  </data>
+  <data name="DichiarazioneDataDepositoNonValida" xml:space="preserve">
+    <value>la data del deposito non può essere nel futuro e il protocollo ha al massimo 100 caratteri</value>
+  </data>
+  <data name="IscrizioneIncompleta" xml:space="preserve">
+    <value>per il registro delle imprese e l'albo delle imprese artigiane servono sia la provincia sia il numero</value>
+  </data>
+  <data name="IscrizioneTroppoLunga" xml:space="preserve">
+    <value>un dato delle iscrizioni è troppo lungo (al massimo 200 caratteri)</value>
+  </data>
+  <data name="DocumentoSoloPdf" xml:space="preserve">
+    <value>Qui si carica solo un PDF.</value>
+  </data>
 </root>
