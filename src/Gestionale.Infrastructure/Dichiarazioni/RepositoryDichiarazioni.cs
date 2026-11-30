@@ -127,6 +127,71 @@ public sealed class RepositoryDichiarazioni(Database.Database db) : IRepositoryD
             return dichiarazione;
         }, ct);
 
+    public Task<StampaDichiarazione?> StampaAsync(Contesto contesto, Guid dichiarazioneId, Guid? soloTecnico, CancellationToken ct) =>
+        Esegui(contesto, async (c, t) =>
+        {
+            const string Nome = "CASE WHEN cl.tipo = 'privato' THEN btrim(cl.cognome || ' ' || cl.nome) ELSE cl.denominazione END";
+            var stampa = await c.QuerySingleOrDefaultAsync<StampaDichiarazione>(Comando(
+                $"""
+                SELECT d.anno, d.numero, d.stato, (d.dati_emissione ->> 'data')::date AS data_emissione, d.motivo_annullamento,
+                       a.lettera AS ambito, a.descrizione AS descrizione_ambito, t.codice AS tipologia, d.tipologia_specifica,
+                       d.descrizione_impianto,
+                       (SELECT g.descrizione FROM norma.dico_tipi_gas g WHERE g.dico_tipo_gas_id = d.dico_tipo_gas_id) AS tipo_gas,
+                       d.potenza_impegnabile_kw,
+                       {Bloccato("impresa,ragione_sociale", "az.ragione_sociale")} AS ragione_sociale,
+                       {Bloccato("impresa,settore", "az.settore_attivita")} AS settore_attivita,
+                       {Bloccato("impresa,indirizzo", "az.indirizzo")} AS indirizzo_impresa,
+                       {Bloccato("impresa,cap", "az.cap")} AS cap_impresa,
+                       {Bloccato("impresa,comune", "az.comune")} AS comune_impresa,
+                       {Bloccato("impresa,provincia", "az.provincia")} AS provincia_impresa,
+                       {Bloccato("impresa,telefono", "az.telefono")} AS telefono_impresa,
+                       {Bloccato("impresa,partita_iva", "az.partita_iva")} AS partita_iva,
+                       {Bloccato("impresa,registro_imprese_cciaa", "az.registro_imprese_cciaa")} AS registro_imprese_cciaa,
+                       {Bloccato("impresa,registro_imprese_numero", "az.registro_imprese_numero")} AS registro_imprese_numero,
+                       {Bloccato("impresa,albo_artigiani_provincia", "az.albo_artigiani_provincia")} AS albo_artigiani_provincia,
+                       {Bloccato("impresa,albo_artigiani_numero", "az.albo_artigiani_numero")} AS albo_artigiani_numero,
+                       {Bloccato("committente", $"(SELECT {Nome} FROM anagrafica.clienti cl WHERE cl.cliente_id = d.committente_cliente_id)")} AS committente,
+                       {Bloccato("proprietario,nome", $"(SELECT {Nome} FROM anagrafica.clienti cl WHERE cl.cliente_id = d.proprietario_cliente_id)")} AS proprietario,
+                       {Bloccato("proprietario,indirizzo", "d.proprietario_indirizzo")} AS proprietario_indirizzo,
+                       {Bloccato("luogo,indirizzo", "s.indirizzo")} AS indirizzo_luogo,
+                       {Bloccato("luogo,civico", "s.civico")} AS civico_luogo,
+                       {Bloccato("luogo,cap", "s.cap")} AS cap_luogo,
+                       {Bloccato("luogo,comune", "s.comune")} AS comune_luogo,
+                       {Bloccato("luogo,provincia", "s.provincia")} AS provincia_luogo,
+                       d.scala, d.piano, d.interno,
+                       (SELECT u.descrizione FROM norma.dico_usi_edificio u WHERE u.dico_uso_edificio_id = d.dico_uso_edificio_id) AS uso_edificio,
+                       d.uso_specifica, d.rispettato_progetto, d.progetto_redatto_da, d.seguita_norma_tecnica, d.norme_tecniche,
+                       d.materiali_idonei, d.controllo_esito_positivo, d.relazione_materiali, d.data_fine_lavori,
+                       {Bloccato("dichiarante", "(SELECT btrim(u.nome || ' ' || u.cognome) FROM sec.utenti u WHERE u.utente_id = d.dichiarante_utente_id)")} AS dichiarante,
+                       {Bloccato("responsabile_tecnico", "(SELECT btrim(u.nome || ' ' || u.cognome) FROM sec.utenti u WHERE u.utente_id = d.responsabile_tecnico_id)")} AS responsabile_tecnico
+                {Unioni}
+                JOIN sec.aziende az ON az.azienda_id = d.azienda_id
+                WHERE d.dichiarazione_conformita_id = @dichiarazioneId AND {Visibile}
+                """,
+                new { dichiarazioneId, soloTecnico }, t, ct));
+            if (stampa is null)
+            {
+                return null;
+            }
+
+            stampa.Allegati = [.. await c.QueryAsync<AllegatoDichiarazione>(Comando(
+                """
+                SELECT x.dico_allegato_id, ta.codice AS tipo_allegato, ta.descrizione AS descrizione_tipo, ta.obbligo, x.presente,
+                       x.documento_id, doc.nome_originale AS nome_documento, x.descrizione
+                FROM norma.dico_allegati x
+                JOIN norma.dico_tipi_allegato ta ON ta.dico_tipo_allegato_id = x.dico_tipo_allegato_id
+                LEFT JOIN documenti.documenti doc ON doc.documento_id = x.documento_id
+                WHERE x.dichiarazione_conformita_id = @dichiarazioneId
+                ORDER BY ta.ordine, x.creato_il, x.dico_allegato_id
+                """,
+                new { dichiarazioneId }, t, ct))];
+            return stampa;
+        }, ct);
+
+    // Dopo l'emissione vale la copia in dati_emissione (anche quando un dato manca); in bozza il dato corrente.
+    private static string Bloccato(string percorso, string corrente) =>
+        "CASE WHEN d.dati_emissione IS NULL THEN " + corrente + " ELSE d.dati_emissione #>> '{" + percorso + "}' END";
+
     public Task<EsitoDichiarazione> CreaAsync(Contesto contesto, DatiNuovaDichiarazione dati, CancellationToken ct) =>
         Scrivi(contesto, ErroreDichiarazione.InterventoNonValido, async (c, t) =>
         {

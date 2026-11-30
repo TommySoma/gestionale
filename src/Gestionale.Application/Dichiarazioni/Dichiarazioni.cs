@@ -203,6 +203,118 @@ public sealed class Dichiarazione
 
 public sealed record FiltroDichiarazioni(Guid? ImpiantoId, Guid? InterventoId, string? Stato);
 
+/// <summary>
+/// Quello che serve per stampare il modello (allegato I del DM 19/05/2010). Dopo
+/// l'emissione impresa, soggetti e luogo vengono dai dati bloccati all'emissione;
+/// in bozza da quelli correnti.
+/// </summary>
+public sealed class StampaDichiarazione
+{
+    public int? Anno { get; init; }
+
+    public int? Numero { get; init; }
+
+    public string Stato { get; init; } = "";
+
+    public DateOnly? DataEmissione { get; init; }
+
+    public string? MotivoAnnullamento { get; init; }
+
+    public string Ambito { get; init; } = "";
+
+    public string DescrizioneAmbito { get; init; } = "";
+
+    public string Tipologia { get; init; } = "";
+
+    public string? TipologiaSpecifica { get; init; }
+
+    public string? DescrizioneImpianto { get; init; }
+
+    public string? TipoGas { get; init; }
+
+    public decimal? PotenzaImpegnabileKw { get; init; }
+
+    public string RagioneSociale { get; init; } = "";
+
+    public string? SettoreAttivita { get; init; }
+
+    public string? IndirizzoImpresa { get; init; }
+
+    public string? CapImpresa { get; init; }
+
+    public string? ComuneImpresa { get; init; }
+
+    public string? ProvinciaImpresa { get; init; }
+
+    public string? TelefonoImpresa { get; init; }
+
+    public string? PartitaIva { get; init; }
+
+    public string? RegistroImpreseCciaa { get; init; }
+
+    public string? RegistroImpreseNumero { get; init; }
+
+    public string? AlboArtigianiProvincia { get; init; }
+
+    public string? AlboArtigianiNumero { get; init; }
+
+    public string? Committente { get; init; }
+
+    public string? Proprietario { get; init; }
+
+    public string? ProprietarioIndirizzo { get; init; }
+
+    public string IndirizzoLuogo { get; init; } = "";
+
+    public string? CivicoLuogo { get; init; }
+
+    public string? CapLuogo { get; init; }
+
+    public string ComuneLuogo { get; init; } = "";
+
+    public string? ProvinciaLuogo { get; init; }
+
+    public string? Scala { get; init; }
+
+    public string? Piano { get; init; }
+
+    public string? Interno { get; init; }
+
+    public string? UsoEdificio { get; init; }
+
+    public string? UsoSpecifica { get; init; }
+
+    public bool RispettatoProgetto { get; init; }
+
+    public string? ProgettoRedattoDa { get; init; }
+
+    public bool SeguitaNormaTecnica { get; init; }
+
+    public string? NormeTecniche { get; init; }
+
+    public bool MaterialiIdonei { get; init; }
+
+    public bool ControlloEsitoPositivo { get; init; }
+
+    public string? RelazioneMateriali { get; init; }
+
+    public DateOnly? DataFineLavori { get; init; }
+
+    public string? Dichiarante { get; init; }
+
+    public string? ResponsabileTecnico { get; init; }
+
+    public IReadOnlyList<AllegatoDichiarazione> Allegati { get; set; } = [];
+}
+
+/// <summary>Produce il PDF della dichiarazione sul modello del decreto (ADR 0005, ADR 0009).</summary>
+public interface IGeneratoreDichiarazione
+{
+    byte[] Genera(StampaDichiarazione dichiarazione, CatalogoDichiarazioni catalogo);
+}
+
+public sealed record PdfDichiarazione(byte[] Pdf, string NomeFile);
+
 public abstract record EsitoDichiarazione
 {
     public sealed record Riuscita(Guid Id, int Versione, int? Numero = null) : EsitoDichiarazione;
@@ -232,6 +344,9 @@ public interface IRepositoryDichiarazioni
     /// <summary>Null se non esiste o, con soloTecnico, non è di un suo intervento.</summary>
     Task<Dichiarazione?> DichiarazioneAsync(Contesto contesto, Guid dichiarazioneId, Guid? soloTecnico, CancellationToken ct);
 
+    /// <summary>I dati da stampare; null come per DichiarazioneAsync.</summary>
+    Task<StampaDichiarazione?> StampaAsync(Contesto contesto, Guid dichiarazioneId, Guid? soloTecnico, CancellationToken ct);
+
     Task<EsitoDichiarazione> CreaAsync(Contesto contesto, DatiNuovaDichiarazione dati, CancellationToken ct);
 
     Task<EsitoDichiarazione> AggiornaAsync(Contesto contesto, Guid dichiarazioneId, int versione, DatiDichiarazione dati, CancellationToken ct);
@@ -254,7 +369,8 @@ public interface IRepositoryDichiarazioni
 /// emissione con numero, copia firmata caricata, deposito allo sportello unico e
 /// annullamento. Con l'ambito "propri" il Tecnico legge quelle dei suoi interventi.
 /// </summary>
-public sealed class ServizioDichiarazioni(IRepositoryDichiarazioni repository, ServizioDocumenti documenti, TimeProvider orologio)
+public sealed class ServizioDichiarazioni(
+    IRepositoryDichiarazioni repository, ServizioDocumenti documenti, IGeneratoreDichiarazione generatore, TimeProvider orologio)
 {
     public const string EntitaDichiarazione = "dichiarazione_conformita";
     public const string CategoriaFirmata = "dichiarazione_firmata";
@@ -271,6 +387,20 @@ public sealed class ServizioDichiarazioni(IRepositoryDichiarazioni repository, S
 
     public Task<Dichiarazione?> DichiarazioneAsync(Contesto contesto, AmbitoPermesso ambito, Guid dichiarazioneId, CancellationToken ct) =>
         repository.DichiarazioneAsync(contesto, dichiarazioneId, SoloTecnico(contesto, ambito), ct);
+
+    /// <summary>Il PDF da firmare (o, in bozza, da rileggere): null se la dichiarazione non c'è o non si vede.</summary>
+    public async Task<PdfDichiarazione?> PdfAsync(Contesto contesto, AmbitoPermesso ambito, Guid dichiarazioneId, CancellationToken ct)
+    {
+        if (await repository.StampaAsync(contesto, dichiarazioneId, SoloTecnico(contesto, ambito), ct) is not { } stampa)
+        {
+            return null;
+        }
+
+        var nome = stampa.Numero is { } numero
+            ? $"dichiarazione-di-conformita-{stampa.Anno}-{numero:D4}.pdf"
+            : "bozza-di-dichiarazione-di-conformita.pdf";
+        return new PdfDichiarazione(generatore.Genera(stampa, await repository.CatalogoAsync(contesto, ct)), nome);
+    }
 
     public async Task<EsitoDichiarazione> CreaAsync(Contesto contesto, DatiNuovaDichiarazione dati, CancellationToken ct)
     {

@@ -94,6 +94,7 @@ internal static class ConfigurazioneServizi
         servizi.AddSingleton<ServizioListino>();
         servizi.AddSingleton<IRepositoryPreventivi, RepositoryPreventivi>();
         servizi.AddSingleton<IGeneratorePreventivo, GeneratorePreventivo>();
+        servizi.AddSingleton<IGeneratoreDichiarazione, GeneratoreDichiarazione>();
         servizi.AddSingleton<ServizioPreventivi>();
         servizi.AddSingleton<IRepositoryRapporti, RepositoryRapporti>();
         servizi.AddSingleton<ServizioRapporti>();

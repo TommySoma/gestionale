@@ -78,6 +78,7 @@ internal static class EndpointDichiarazioni
         dichiarazioni.MapGet("/catalogo", CatalogoAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
         dichiarazioni.MapGet("/", ElencoAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
         dichiarazioni.MapGet("/{dichiarazioneId:guid}", DichiarazioneAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
+        dichiarazioni.MapGet("/{dichiarazioneId:guid}/pdf", PdfAsync).RichiedePermesso(CodiciPermesso.DichiarazioniLettura);
         dichiarazioni.MapPost("/", CreaAsync).RichiedePermesso(CodiciPermesso.DichiarazioniScrittura);
         dichiarazioni.MapPut("/{dichiarazioneId:guid}", AggiornaAsync).RichiedePermesso(CodiciPermesso.DichiarazioniScrittura);
         dichiarazioni.MapPut("/{dichiarazioneId:guid}/allegati", AllegatiAsync).RichiedePermesso(CodiciPermesso.DichiarazioniScrittura);
@@ -122,6 +123,11 @@ internal static class EndpointDichiarazioni
     private static async Task<IResult> DichiarazioneAsync(Guid dichiarazioneId, ClaimsPrincipal utente, ServizioDichiarazioni servizio, CancellationToken ct) =>
         await servizio.DichiarazioneAsync(Contesto(utente), Ambito(utente, CodiciPermesso.DichiarazioniLettura), dichiarazioneId, ct) is { } dichiarazione
             ? Results.Ok(dichiarazione)
+            : NonTrovata();
+
+    private static async Task<IResult> PdfAsync(Guid dichiarazioneId, ClaimsPrincipal utente, ServizioDichiarazioni servizio, CancellationToken ct) =>
+        await servizio.PdfAsync(Contesto(utente), Ambito(utente, CodiciPermesso.DichiarazioniLettura), dichiarazioneId, ct) is { } pdf
+            ? Results.File(pdf.Pdf, "application/pdf", pdf.NomeFile)
             : NonTrovata();
 
     private static async Task<IResult> CreaAsync(RichiestaNuovaDichiarazione r, ClaimsPrincipal utente, ServizioDichiarazioni servizio, CancellationToken ct) =>

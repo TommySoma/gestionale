@@ -52,6 +52,7 @@ public sealed class TestDichiarazioni(ApiFixture api) : IClassFixture<ApiFixture
         var bloccata = await titolare.PostAsJsonAsync($"/api/dichiarazioni/{bozza.Id}/emissione", new { versione = letta.Versione }, Ct);
         Assert.Equal(HttpStatusCode.BadRequest, bloccata.StatusCode);
         Assert.Contains("uso dell", await bloccata.Content.ReadAsStringAsync(Ct), StringComparison.Ordinal);
+        Assert.Equal("bozza-di-dichiarazione-di-conformita.pdf", (await titolare.GetAsync($"/api/dichiarazioni/{bozza.Id}/pdf", Ct)).Content.Headers.ContentDisposition?.FileName);
 
         // Dati dell'impresa: sede, partita IVA, iscrizione e certificato dei requisiti.
         var azienda = (await titolare.GetFromJsonAsync<Azienda>("/api/azienda", Ct))!;
@@ -143,6 +144,9 @@ public sealed class TestDichiarazioni(ApiFixture api) : IClassFixture<ApiFixture
         letta = await DichiarazioneAsync(titolare, bozza.Id);
         Assert.Equal(("emessa", Oggi.Year), (letta.Stato, letta.Anno));
         Assert.NotNull(letta.DatiEmissione);
+        var pdf = await titolare.GetAsync($"/api/dichiarazioni/{bozza.Id}/pdf", Ct);
+        Assert.Equal("application/pdf", pdf.Content.Headers.ContentType?.MediaType);
+        Assert.Equal($"dichiarazione-di-conformita-{Oggi.Year}-0001.pdf", pdf.Content.Headers.ContentDisposition?.FileName);
         Assert.Equal(HttpStatusCode.Conflict, (await titolare.PutAsJsonAsync($"/api/dichiarazioni/{bozza.Id}",
             dati with { versione = emessa.Versione }, Ct)).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await titolare.DeleteAsync($"/api/dichiarazioni/{bozza.Id}?versione={emessa.Versione}", Ct)).StatusCode);
@@ -212,6 +216,7 @@ public sealed class TestDichiarazioni(ApiFixture api) : IClassFixture<ApiFixture
 
         using var altro = api.Client(await api.TokenAsync(altroEmail, PasswordProva));
         Assert.Equal(HttpStatusCode.NotFound, (await altro.GetAsync($"/api/dichiarazioni/{bozza.Id}", Ct)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await altro.GetAsync($"/api/dichiarazioni/{bozza.Id}/pdf", Ct)).StatusCode);
         Assert.Empty((await altro.GetFromJsonAsync<List<SintesiDichiarazione>>("/api/dichiarazioni", Ct))!);
     }
 
