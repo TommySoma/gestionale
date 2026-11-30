@@ -134,7 +134,12 @@ public sealed class Dichiarazione
 
     public Guid? CommittenteClienteId { get; init; }
 
+    /// <summary>Nome del committente: il Tecnico non legge i clienti, la scheda lo mostra da qui.</summary>
+    public string? Committente { get; init; }
+
     public Guid? ProprietarioClienteId { get; init; }
+
+    public string? Proprietario { get; init; }
 
     public string? ProprietarioIndirizzo { get; init; }
 
@@ -202,6 +207,18 @@ public sealed class Dichiarazione
 }
 
 public sealed record FiltroDichiarazioni(Guid? ImpiantoId, Guid? InterventoId, string? Stato);
+
+/// <summary>Chi può firmare: il dichiarante è un Titolare, il responsabile tecnico ha quel ruolo.</summary>
+public sealed class Firmatario
+{
+    public Guid UtenteId { get; init; }
+
+    public string Nome { get; init; } = "";
+
+    public bool Titolare { get; init; }
+
+    public bool ResponsabileTecnico { get; init; }
+}
 
 /// <summary>
 /// Quello che serve per stampare il modello (allegato I del DM 19/05/2010). Dopo
@@ -339,6 +356,8 @@ public interface IRepositoryDichiarazioni
 {
     Task<CatalogoDichiarazioni> CatalogoAsync(Contesto contesto, CancellationToken ct);
 
+    Task<IReadOnlyList<Firmatario>> FirmatariAsync(Contesto contesto, CancellationToken ct);
+
     Task<IReadOnlyList<SintesiDichiarazione>> ElencoAsync(Contesto contesto, FiltroDichiarazioni filtro, Guid? soloTecnico, CancellationToken ct);
 
     /// <summary>Null se non esiste o, con soloTecnico, non è di un suo intervento.</summary>
@@ -381,6 +400,8 @@ public sealed class ServizioDichiarazioni(
     private static readonly TimeZoneInfo s_fuso = TimeZoneInfo.FindSystemTimeZoneById("Europe/Rome");
 
     public Task<CatalogoDichiarazioni> CatalogoAsync(Contesto contesto, CancellationToken ct) => repository.CatalogoAsync(contesto, ct);
+
+    public Task<IReadOnlyList<Firmatario>> FirmatariAsync(Contesto contesto, CancellationToken ct) => repository.FirmatariAsync(contesto, ct);
 
     public Task<IReadOnlyList<SintesiDichiarazione>> ElencoAsync(Contesto contesto, AmbitoPermesso ambito, FiltroDichiarazioni filtro, CancellationToken ct) =>
         repository.ElencoAsync(contesto, filtro, SoloTecnico(contesto, ambito), ct);

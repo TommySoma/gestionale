@@ -55,6 +55,19 @@ public sealed class RepositoryDichiarazioni(Database.Database db) : IRepositoryD
                 $"SELECT codice, descrizione, obbligo, fonte FROM norma.dico_tipi_allegato WHERE {Validita} ORDER BY ordine", ct),
         }, ct);
 
+    public Task<IReadOnlyList<Firmatario>> FirmatariAsync(Contesto contesto, CancellationToken ct) =>
+        Esegui<IReadOnlyList<Firmatario>>(contesto, async (c, t) => [.. await c.QueryAsync<Firmatario>(Comando(
+            """
+            SELECT u.utente_id, btrim(u.nome || ' ' || u.cognome) AS nome,
+                   norma.ha_ruolo(u.utente_id, 'titolare') AS titolare,
+                   norma.ha_ruolo(u.utente_id, 'responsabile_tecnico') AS responsabile_tecnico
+            FROM sec.utenti u
+            WHERE u.stato = 'attivo'
+              AND (norma.ha_ruolo(u.utente_id, 'titolare') OR norma.ha_ruolo(u.utente_id, 'responsabile_tecnico'))
+            ORDER BY u.cognome, u.nome, u.utente_id
+            """,
+            null, t, ct))], ct);
+
     public Task<IReadOnlyList<SintesiDichiarazione>> ElencoAsync(Contesto contesto, FiltroDichiarazioni filtro, Guid? soloTecnico, CancellationToken ct) =>
         Esegui<IReadOnlyList<SintesiDichiarazione>>(contesto, async (c, t) => [.. await c.QueryAsync<SintesiDichiarazione>(Comando(
             $"""
@@ -80,6 +93,10 @@ public sealed class RepositoryDichiarazioni(Database.Database db) : IRepositoryD
                        d.tipologia_specifica, d.descrizione_impianto,
                        (SELECT g.codice FROM norma.dico_tipi_gas g WHERE g.dico_tipo_gas_id = d.dico_tipo_gas_id) AS tipo_gas,
                        d.potenza_impegnabile_kw, d.committente_cliente_id, d.proprietario_cliente_id, d.proprietario_indirizzo,
+                       (SELECT CASE WHEN cl.tipo = 'privato' THEN btrim(cl.cognome || ' ' || cl.nome) ELSE cl.denominazione END
+                        FROM anagrafica.clienti cl WHERE cl.cliente_id = d.committente_cliente_id) AS committente,
+                       (SELECT CASE WHEN cl.tipo = 'privato' THEN btrim(cl.cognome || ' ' || cl.nome) ELSE cl.denominazione END
+                        FROM anagrafica.clienti cl WHERE cl.cliente_id = d.proprietario_cliente_id) AS proprietario,
                        {Luogo} AS luogo, d.scala, d.piano, d.interno,
                        (SELECT u.codice FROM norma.dico_usi_edificio u WHERE u.dico_uso_edificio_id = d.dico_uso_edificio_id) AS uso_edificio,
                        d.uso_specifica, d.rispettato_progetto, d.progetto_redatto_da, d.seguita_norma_tecnica, d.norme_tecniche,
