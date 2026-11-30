@@ -2,7 +2,7 @@
 
 Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installano e manutengono caldaie, climatizzatori e pompe di calore. Trasforma gli obblighi normativi in scadenze e documenti già pronti.
 
-> **Stato:** milestone M0-M4 completate (27/11/2026) e M4b completata (30/11/2026): accessi con secondo fattore, anagrafiche, impianti, interventi, scadenze, preventivi, compliance Toscana (rapporti di controllo, bollini, file di import per il SIERT), importazione da CSV, promemoria email, registro F-Gas e dichiarazione di conformità. Prossima milestone: M5, chatbot base. Il piano completo è in [docs/piano-di-sviluppo.md](docs/piano-di-sviluppo.md).
+> **Stato:** milestone M0-M4 completate (27/11/2026) e M4b completata (30/11/2026): accessi con secondo fattore, anagrafiche, impianti, interventi, scadenze, preventivi, compliance Toscana (rapporti di controllo, bollini, file di import per il SIERT), importazione da CSV, promemoria email, registro F-Gas e dichiarazione di conformità. Prossima milestone: M6, rilascio dell'MVP con demo; il chatbot è passato alla Fase 2 ([ADR 0010](docs/adr/0010-rilascio-prima-del-chatbot.md)). Il piano completo è in [docs/piano-di-sviluppo.md](docs/piano-di-sviluppo.md).
 
 ## Funzioni
 
@@ -15,7 +15,7 @@ Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installa
 - **Compliance Toscana:** rapporti di controllo RCEE tipo 1 e 2 compilati su un modulo costruito dal tracciato SIERT v3.0 e validati contro di esso; registro dei bollini e assegnazione al rapporto; convalida e firma; file di import massivo per il portale SIERT ed esiti del report. La bozza del rapporto nasce anche chiudendo una manutenzione con il controllo di efficienza. Scelte e domande aperte nell'[ADR 0006](docs/adr/0006-rapporti-controllo-e-tracciato-siert.md).
 - **Importazione e promemoria:** clienti, sedi e impianti da CSV con anteprima; promemoria email delle scadenze ai clienti che hanno dato il consenso.
 - **Normativa nazionale:** registro F-Gas con controlli delle perdite e dati per la Banca dati FGAS (ADR 0008); dichiarazione di conformità del DM 37/08 con allegati, numerazione, copia firmata e deposito (ADR 0009).
-- **Non ancora presenti:** PDF del rapporto di controllo, catasto lombardo (CURIT), chatbot. L'invio al SIERT è assistito: il file si carica a mano sul portale, perché non è nota un'API pubblica.
+- **Non ancora presenti:** PDF del rapporto di controllo, catasto lombardo (CURIT), chatbot (in Fase 2). L'invio al SIERT è assistito: il file si carica a mano sul portale, perché non è nota un'API pubblica.
 
 Tipi di impianto, tipi di generatore, combustibili e regole di cadenza contengono per ora solo **voci di prova** con valori fittizi, da sostituire con quelli dei testi ufficiali.
 

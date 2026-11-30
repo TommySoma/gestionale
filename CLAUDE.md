@@ -18,7 +18,7 @@ M0 completata e unita il 22/11/2026. M1 completata e unita il 23/11/2026: autent
 
 - **M4b, prima del chatbot (PR 34-39, ADR 0007):** importazione di clienti, sedi e impianti da CSV, con anteprima che fa il lavoro e lo annulla (tutto o niente); promemoria email a mano dalle scadenze con MailKit e Mailpit in sviluppo (migrazione 0014); registro F-Gas con gas e soglie del Reg. UE 2024/573 come dati, certificati con blocco dei tecnici non certificati, scadenza `controllo_perdite` e dati per la Banca dati FGAS (migrazione 0015, ADR 0008); dichiarazione di conformità del DM 37/08, lettere c ed e, con allegati (relazione materiali e certificato dei requisiti bloccano sempre, progetto o schema per nuovo impianto, trasformazione e ampliamento), numero all'emissione, PDF, copia firmata che la rende immutabile e deposito allo sportello unico (migrazione 0016, ADR 0009). Iscrizioni e certificato dei requisiti nei dati aziendali; firmatari scelti tra titolare e responsabili tecnici.
 
-Prossimo passo: M5, chatbot base (vedi "Chatbot AI locale" nel piano). Prima di iniziare va scritto un ADR su modello Ollama, funzioni consentite e viste `v_chatbot_*`. Restano da verificare: frasi "DICHIARA" e "DECLINA" e avvertenze del PDF della dichiarazione sul modello in Gazzetta Ufficiale; composizioni delle miscele F-Gas (ISO 817). Da riprendere dalla guida SIERT v3.0: i nomi dei codici 16-23 del trattamento dell'acqua, che il client mostra come "Codice N". Proposta grafica: https://claude.ai/artifact/VU9RMVAS2a8shTESLADN5v Chi sviluppa lavora su Windows 11; la verifica su macOS passa dai runner di GitHub Actions.
+Prossimo passo: M6, rilascio dell'MVP (ADR 0010): installer Velopack per Windows e macOS, backup con ripristino verificato, demo pubblica con un'azienda fittizia e demo locale con un solo comando, README e guida di installazione. Il chatbot (M5) è passato alla Fase 2, con un ADR iniziale su modello, fornitori e viste `v_chatbot_*`. Restano da verificare: frasi "DICHIARA" e "DECLINA" e avvertenze del PDF della dichiarazione sul modello in Gazzetta Ufficiale; composizioni delle miscele F-Gas (ISO 817). Da riprendere dalla guida SIERT v3.0: i nomi dei codici 16-23 del trattamento dell'acqua, che il client mostra come "Codice N". Proposta grafica: https://claude.ai/artifact/VU9RMVAS2a8shTESLADN5v Chi sviluppa lavora su Windows 11; la verifica su macOS passa dai runner di GitHub Actions.
 
 ## Decisioni già prese (non riaprirle senza un motivo)
 
@@ -30,6 +30,7 @@ Prossimo passo: M5, chatbot base (vedi "Chatbot AI locale" nel piano). Prima di 
 - **Licenza MIT.** Se un giorno si vende, si ristruttura: non preoccuparti di questo ora.
 - **Dipendenze:** controlla la licenza prima di aggiungerne una. Evita librerie passate a licenza commerciale (ad esempio MediatR e AutoMapper). PDF con SkiaSharp (MIT), non QuestPDF né PDFsharp: vedi ADR 0005.
 - **Dati di test sempre fittizi.** Mai dati reali di clienti nel repository.
+- **AI (ADR 0010):** il chatbot è in Fase 2, dopo il rilascio. Il fornitore si sceglie nella configurazione con `Microsoft.Extensions.AI`: Ollama in locale, predefinito, oppure un servizio in cloud attivato in modo esplicito dal Titolare. L'AI è disattivata finché non la si accende.
 - **Ancora aperto:** PWA di Fase 2 (Blazor WebAssembly oppure React con TypeScript), da decidere a M7 con un ADR. Convenzione dei nomi nel codice C#: proposta di usare le entità di dominio in italiano come le tabelle (Impianto, Intervento, RapportoControllo) e i suffissi tecnici in inglese; da confermare in M0.
 
 ## Struttura del repository (proposta, da creare in M0)
@@ -80,7 +81,7 @@ Il software è un supporto alla compilazione: la firma e la responsabilità rest
 
 ## Come lavorare
 
-- Procedi per milestone (M0-M6, poi Fase 2 e 3), una alla volta, rispettando i criteri di uscita del piano.
+- Procedi per milestone (M0-M4b, poi M6; in Fase 2 M5 e il resto, poi Fase 3), una alla volta, rispettando i criteri di uscita del piano.
 - Se cambia una decisione, aggiorna il piano e scrivi un ADR in `docs/adr/`.
 - Prima di scrivere codice di dominio, controlla lo schema del database nel piano.
 - Commit piccoli, pull request, CI verde. Nessun merge con test rossi.
