@@ -71,7 +71,88 @@ public partial class DatiAziendaliViewModel(ShellViewModel shell) : ViewModelBas
 
         Mostra(azienda);
         await CaricaPostaAsync();
+        await CaricaCertificatiAsync();
     }
+
+    // --- Certificati F-Gas (ADR 0008) ---------------------------------------
+
+    public System.Collections.ObjectModel.ObservableCollection<RigaCertificazione> Certificati { get; } = [];
+
+    public bool VedeCertificati => shell.VedeFgas;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SenzaCertificati))]
+    public partial bool CertificatiCaricati { get; set; }
+
+    public bool SenzaCertificati => CertificatiCaricati && Certificati.Count == 0;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HaErroreCertificati))]
+    public partial string? ErroreCertificati { get; set; }
+
+    public bool HaErroreCertificati => !string.IsNullOrEmpty(ErroreCertificati);
+
+    private async Task CaricaCertificatiAsync()
+    {
+        Certificati.Clear();
+        if (!VedeCertificati)
+        {
+            return;
+        }
+
+        var risposta = await shell.Api.CertificazioniAsync();
+        ErroreCertificati = risposta.Valore is null ? risposta.Messaggio : null;
+        var oggi = FormatoInterventi.Oggi(shell.Orologio);
+        // Prima quello dell'impresa, poi i tecnici in ordine di nome.
+        foreach (var c in (risposta.Valore ?? []).OrderBy(c => c.UtenteId is not null).ThenBy(c => c.Utente, StringComparer.CurrentCulture))
+        {
+            var scaduto = c.ScadeIl is { } scade && scade < oggi;
+            var validita = c.ScadeIl is { } data
+                ? string.Format(CultureInfo.CurrentCulture, scaduto ? Testi.CertificatoScadutoIl : Testi.CertificatoValidoFinoAl, FormatoImpianti.Data(data))
+                : Testi.CertificatoSenzaScadenza;
+            var dettaglio = string.Join(" · ", new[]
+            {
+                string.Format(CultureInfo.CurrentCulture, Testi.NumeroCertificato, c.Numero),
+                c.Ente,
+                c.RilasciataIl is { } rilascio ? string.Format(CultureInfo.CurrentCulture, Testi.RilasciatoIlValore, FormatoImpianti.Data(rilascio)) : null,
+            }.Where(v => v is not null));
+            Certificati.Add(new RigaCertificazione(c, c.UtenteId is null ? Testi.CertificatoDellImpresa : c.Utente ?? Testi.NonIndicato, dettaglio, validita, scaduto));
+        }
+
+        CertificatiCaricati = true;
+        OnPropertyChanged(nameof(SenzaCertificati));
+    }
+
+    [RelayCommand]
+    private Task AggiungiCertificatoAsync() => ApriCertificatoAsync(null);
+
+    [RelayCommand]
+    private Task ModificaCertificatoAsync(RigaCertificazione riga) => ApriCertificatoAsync(riga.Dati);
+
+    private async Task ApriCertificatoAsync(Certificazione? esistente)
+    {
+        var tecnici = await shell.TecniciPerDialogoAsync();
+        shell.MostraDialogo(new EditorCertificazioneViewModel(shell, tecnici, esistente, () => _ = CaricaCertificatiAsync()));
+    }
+
+    [RelayCommand]
+    private void EliminaCertificato(RigaCertificazione riga) =>
+        shell.MostraDialogo(new ConfermaViewModel(
+            shell,
+            Testi.ConfermaEliminaCertificatoTitolo,
+            string.Format(CultureInfo.CurrentCulture, Testi.ConfermaEliminaCertificato, riga.Dati.Numero, riga.Titolare),
+            Testi.Elimina,
+            async () =>
+            {
+                var risposta = await shell.Api.EliminaCertificazioneAsync(riga.Dati.CertificazioneId, riga.Dati.Versione);
+                if (!risposta.Riuscita)
+                {
+                    return risposta.Messaggio;
+                }
+
+                await CaricaCertificatiAsync();
+                return null;
+            }));
 
     [RelayCommand]
     private async Task SalvaAsync()

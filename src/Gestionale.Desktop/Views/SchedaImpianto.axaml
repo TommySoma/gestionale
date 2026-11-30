@@ -89,6 +89,71 @@
             </StackPanel>
           </Border>
 
+          <!-- F-Gas: apparecchiature dei generatori e registro (Reg. UE 2024/573, art. 7) -->
+          <Border Classes="scheda" IsVisible="{Binding VedeFgas}">
+            <StackPanel>
+              <DockPanel Margin="20,12">
+                <Button DockPanel.Dock="Right" Classes="collegamento" Content="{x:Static r:Testi.AggiungiApparecchiatura}" IsVisible="{Binding PuoAggiungereFgas}" Command="{Binding AggiungiApparecchiaturaCommand}" />
+                <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.RegistroFgas}" VerticalAlignment="Center" />
+              </DockPanel>
+              <Border Height="1" Background="{DynamicResource Divisore}" />
+              <TextBlock Classes="secondario" FontSize="14" Margin="20,16" TextWrapping="Wrap" IsVisible="{Binding SenzaFgas}" Text="{x:Static r:Testi.NessunaApparecchiaturaFgas}" />
+              <ItemsControl ItemsSource="{Binding Fgas}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:RigaApparecchiaturaFgas">
+                    <Border BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1" Padding="20,14">
+                      <StackPanel Spacing="8">
+                        <DockPanel>
+                          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="4" VerticalAlignment="Top">
+                            <Button Classes="collegamento" Content="{x:Static r:Testi.Modifica}"
+                                    IsVisible="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).ScriveFgas}"
+                                    Command="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).ModificaApparecchiaturaCommand}" CommandParameter="{Binding}" />
+                            <Button Classes="collegamento" Foreground="{DynamicResource Errore}" Content="{x:Static r:Testi.Elimina}" IsVisible="{Binding PuoEliminare}"
+                                    Command="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).EliminaApparecchiaturaCommand}" CommandParameter="{Binding}" />
+                          </StackPanel>
+                          <StackPanel Spacing="4">
+                            <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" />
+                            <SelectableTextBlock Classes="secondario" FontSize="14" Text="{Binding Dettaglio}" TextWrapping="Wrap" />
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                              <Path Classes="icona" Data="{StaticResource IconaInfo}" Width="14" Height="14" VerticalAlignment="Center" />
+                              <TextBlock FontSize="13" Text="{Binding Controllo}" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding GasDaVerificare}">
+                              <Path Classes="icona attenzione" Data="{StaticResource IconaAvviso}" Width="14" Height="14" />
+                              <TextBlock Text="{x:Static r:Testi.AvvisoGasDaVerificare}" FontSize="13" Foreground="{DynamicResource Attenzione}" TextWrapping="Wrap" />
+                            </StackPanel>
+                          </StackPanel>
+                        </DockPanel>
+                        <TextBlock Classes="secondario" FontSize="13" IsVisible="{Binding SenzaOperazioni}" Text="{x:Static r:Testi.NessunaOperazioneFgas}" />
+                        <ItemsControl ItemsSource="{Binding Operazioni}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RigaOperazioneFgas">
+                              <Border Background="{DynamicResource Sfondo}" CornerRadius="6" Padding="12,8" Margin="0,0,0,6">
+                                <DockPanel>
+                                  <Button DockPanel.Dock="Right" Classes="collegamento" Foreground="{DynamicResource Errore}" Content="{x:Static r:Testi.AnnullaOperazione}"
+                                          VerticalAlignment="Top" IsVisible="{Binding PuoAnnullare}"
+                                          Command="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).AnnullaOperazioneFgasCommand}" CommandParameter="{Binding}" />
+                                  <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Titolo}" FontSize="13" FontWeight="SemiBold" />
+                                    <TextBlock Classes="secondario" FontSize="13" Text="{Binding Dettaglio}" TextWrapping="Wrap" />
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                      <Path Classes="icona errore" Data="{StaticResource IconaAvviso}" Width="14" Height="14" IsVisible="{Binding TermineSuperato}" />
+                                      <TextBlock FontSize="13" Text="{Binding Comunicazione}" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                  </StackPanel>
+                                </DockPanel>
+                              </Border>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
           <!-- Foto e documenti -->
           <Border Classes="scheda" IsVisible="{Binding VedeDocumenti}">
             <StackPanel>

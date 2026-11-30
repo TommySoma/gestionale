@@ -13,13 +13,13 @@ Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installa
 - **Scadenze:** manutenzione dalla periodicità dell'impianto e controllo di efficienza dalle regole di cadenza, lista da richiamare con i richiami; pagina Oggi come pagina iniziale.
 - **Preventivi:** listino con storico dei prezzi, preventivi numerati all'emissione con PDF, intervento generato da un preventivo accettato.
 - **Compliance Toscana:** rapporti di controllo RCEE tipo 1 e 2 compilati su un modulo costruito dal tracciato SIERT v3.0 e validati contro di esso; registro dei bollini e assegnazione al rapporto; convalida e firma; file di import massivo per il portale SIERT ed esiti del report. La bozza del rapporto nasce anche chiudendo una manutenzione con il controllo di efficienza. Scelte e domande aperte nell'[ADR 0006](docs/adr/0006-rapporti-controllo-e-tracciato-siert.md).
-- **Non ancora presenti:** dichiarazione di conformità, registro F-Gas, PDF del rapporto di controllo, catasto lombardo (CURIT), chatbot. L'invio al SIERT è assistito: il file si carica a mano sul portale, perché non è nota un'API pubblica.
+- **Non ancora presenti:** dichiarazione di conformità, PDF del rapporto di controllo, catasto lombardo (CURIT), chatbot. L'invio al SIERT è assistito: il file si carica a mano sul portale, perché non è nota un'API pubblica.
 
 Tipi di impianto, tipi di generatore, combustibili e regole di cadenza contengono per ora solo **voci di prova** con valori fittizi, da sostituire con quelli dei testi ufficiali.
 
 ## Avvertenza
 
-Il software è un **supporto alla compilazione** e non sostituisce la verifica normativa né la responsabilità di chi firma. I documenti generati (rapporti di controllo, file di invio al catasto e, nelle prossime milestone, dichiarazioni di conformità e registri F-Gas) vanno controllati dall'utente sui testi ufficiali prima della firma e dell'invio. Le regole regionali e nazionali incluse sono ricavate da documenti pubblici e **non sono validate sul campo**. Il software è fornito "così com'è", senza garanzie (vedi [LICENSE](LICENSE)).
+Il software è un **supporto alla compilazione** e non sostituisce la verifica normativa né la responsabilità di chi firma. I documenti generati (rapporti di controllo, file di invio al catasto, registri F-Gas e, nella prossima PR, dichiarazioni di conformità) vanno controllati dall'utente sui testi ufficiali prima della firma e dell'invio. Le regole regionali e nazionali incluse sono ricavate da documenti pubblici e **non sono validate sul campo**. Il software è fornito "così com'è", senza garanzie (vedi [LICENSE](LICENSE)).
 
 Tutti i dati presenti nel repository sono **fittizi**.
 
@@ -167,7 +167,9 @@ I promemoria delle scadenze partono a mano (ADR 0007). Nella lista Scadenze si s
 
 ## Registro F-Gas
 
-Apparecchiature con gas fluorurati, controlli delle perdite e comunicazioni alla Banca dati FGAS (ADR 0008, Reg. UE 2024/573 e DPR 146/2018). Per ora solo dall'API: le schermate arrivano nella prossima PR.
+Apparecchiature con gas fluorurati, controlli delle perdite e comunicazioni alla Banca dati FGAS (ADR 0008, Reg. UE 2024/573 e DPR 146/2018).
+
+- **Schermate:** nella scheda impianto la sezione "Registro F-Gas" con le apparecchiature dei generatori, la frequenza del controllo e le operazioni; nella scheda intervento "Registra operazione F-Gas"; la pagina "Banca dati F-Gas" con i dati da ricopiare sul portale e "Segna come comunicata"; i certificati nei dati aziendali. Il Tecnico registra a proprio nome sui suoi interventi e non vede la pagina della Banca dati.
 
 - **Apparecchiatura:** gas e carica di un generatore (`PUT /api/impianti/{id}/generatori/{generatoreId}/fgas`), con ermetica ed etichettata, edificio residenziale, sistema di rilevamento, codice univoco e fattura. Il database calcola la CO2 equivalente e se, e ogni quanto, va controllata: soglie, frequenze ed esenzioni sono dati con la loro fonte.
 - **Gas:** quelli puri con il GWP del regolamento, verificati; le miscele comuni (R410A, R407C, R404A) con il GWP calcolato dalla composizione, che resta da verificare sulla norma ISO 817.
