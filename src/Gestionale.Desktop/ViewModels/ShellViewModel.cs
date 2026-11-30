@@ -270,6 +270,49 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
         BolliniAttivo = area == nameof(BolliniAttivo);
         InviiAttivo = area == nameof(InviiAttivo);
         FgasAttivo = area == nameof(FgasAttivo);
+        DichiarazioniAttivo = area == nameof(DichiarazioniAttivo);
+    }
+
+    public bool VedeDichiarazioni => Profilo.Ha("dichiarazioni_conformita.lettura");
+
+    /// <summary>Compilare, allegare e segnare il deposito spetta all'ufficio: il Tecnico legge soltanto.</summary>
+    public bool CompilaDichiarazioni => Profilo.Permessi.Any(p => p.Codice == "dichiarazioni_conformita.scrittura" && p.Ambito == "tutti");
+
+    public bool FirmaDichiarazioni => Profilo.Ha("dichiarazioni_conformita.firma");
+
+    [ObservableProperty]
+    public partial bool DichiarazioniAttivo { get; set; }
+
+    [RelayCommand]
+    public async Task ApriDichiarazioniAsync()
+    {
+        Evidenzia(nameof(DichiarazioniAttivo));
+        var dichiarazioni = new DichiarazioniViewModel(this);
+        Contenuto = dichiarazioni;
+        await dichiarazioni.CaricaAsync();
+    }
+
+    public async Task ApriDichiarazioneAsync(Guid dichiarazioneId)
+    {
+        Evidenzia(nameof(DichiarazioniAttivo));
+        var scheda = new SchedaDichiarazioneViewModel(this, dichiarazioneId);
+        Contenuto = scheda;
+        await scheda.CaricaAsync();
+    }
+
+    private CatalogoDichiarazioni? _catalogoDichiarazioni;
+
+    /// <summary>Il catalogo del DM 37/08 cambia solo con una migrazione: si legge una volta per sessione.</summary>
+    public async Task<Risposta<CatalogoDichiarazioni>> CatalogoDichiarazioniAsync()
+    {
+        if (_catalogoDichiarazioni is { } catalogo)
+        {
+            return new Risposta<CatalogoDichiarazioni>(System.Net.HttpStatusCode.OK, catalogo, null);
+        }
+
+        var risposta = await Api.CatalogoDichiarazioniAsync();
+        _catalogoDichiarazioni = risposta.Valore;
+        return risposta;
     }
 
     private VociImpianti? _vociImpianti;

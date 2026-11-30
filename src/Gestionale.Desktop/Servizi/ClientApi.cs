@@ -591,6 +591,93 @@ public sealed class ClientApi : IDisposable
     public Task<Risposta<object>> EliminaDocumentoAsync(Guid impiantoId, Guid documentoId, int versione, CancellationToken ct = default) =>
         AutenticataAsync<object>(HttpMethod.Delete, $"api/impianti/{impiantoId}/documenti/{documentoId}?versione={versione}", null, ct);
 
+    // --- Dichiarazioni di conformità --------------------------------------
+
+    public Task<Risposta<CatalogoDichiarazioni>> CatalogoDichiarazioniAsync(CancellationToken ct = default) =>
+        AutenticataAsync<CatalogoDichiarazioni>(HttpMethod.Get, "api/dichiarazioni/catalogo", null, ct);
+
+    public Task<Risposta<IReadOnlyList<Firmatario>>> FirmatariAsync(CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<Firmatario>>(HttpMethod.Get, "api/dichiarazioni/firmatari", null, ct);
+
+    public Task<Risposta<IReadOnlyList<SintesiDichiarazione>>> DichiarazioniAsync(Guid? impiantoId, Guid? interventoId, string? stato, CancellationToken ct = default)
+    {
+        var filtri = new List<string>();
+        if (impiantoId is { } impianto)
+        {
+            filtri.Add($"impiantoId={impianto}");
+        }
+
+        if (interventoId is { } intervento)
+        {
+            filtri.Add($"interventoId={intervento}");
+        }
+
+        if (stato is not null)
+        {
+            filtri.Add($"stato={Uri.EscapeDataString(stato)}");
+        }
+
+        var query = filtri.Count == 0 ? "" : "?" + string.Join("&", filtri);
+        return AutenticataAsync<IReadOnlyList<SintesiDichiarazione>>(HttpMethod.Get, $"api/dichiarazioni{query}", null, ct);
+    }
+
+    public Task<Risposta<Dichiarazione>> DichiarazioneAsync(Guid dichiarazioneId, CancellationToken ct = default) =>
+        AutenticataAsync<Dichiarazione>(HttpMethod.Get, $"api/dichiarazioni/{dichiarazioneId}", null, ct);
+
+    public Task<Risposta<byte[]>> PdfDichiarazioneAsync(Guid dichiarazioneId, CancellationToken ct = default) =>
+        AutenticataAsync<byte[]>(HttpMethod.Get, $"api/dichiarazioni/{dichiarazioneId}/pdf", null, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> CreaDichiarazioneAsync(DatiNuovaDichiarazione dati, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Post, "api/dichiarazioni", dati, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> AggiornaDichiarazioneAsync(Guid dichiarazioneId, DatiDichiarazione dati, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Put, $"api/dichiarazioni/{dichiarazioneId}", dati, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> SalvaAllegatiDichiarazioneAsync(
+        Guid dichiarazioneId, int versione, IReadOnlyList<DatiAllegatoDichiarazione> allegati, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Put, $"api/dichiarazioni/{dichiarazioneId}/allegati", new { versione, allegati }, ct);
+
+    public Task<Risposta<object>> EliminaDichiarazioneAsync(Guid dichiarazioneId, int versione, CancellationToken ct = default) =>
+        AutenticataAsync<object>(HttpMethod.Delete, $"api/dichiarazioni/{dichiarazioneId}?versione={versione}", null, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> EmettiDichiarazioneAsync(Guid dichiarazioneId, int versione, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Post, $"api/dichiarazioni/{dichiarazioneId}/emissione", new { versione }, ct);
+
+    /// <summary>Copia firmata (PDF) con la versione letta: la dichiarazione passa a firmata.</summary>
+    public Task<Risposta<EsitoScritturaDichiarazione>> FirmaDichiarazioneAsync(Guid dichiarazioneId, ModuloFile file, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Post, $"api/dichiarazioni/{dichiarazioneId}/firma", file, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> DepositoDichiarazioneAsync(
+        Guid dichiarazioneId, int versione, DateOnly depositataIl, string? protocollo, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Post, $"api/dichiarazioni/{dichiarazioneId}/deposito", new { versione, depositataIl, protocollo }, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> AnnullaDichiarazioneAsync(Guid dichiarazioneId, int versione, string motivo, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Post, $"api/dichiarazioni/{dichiarazioneId}/annullamento", new { versione, motivo }, ct);
+
+    public Task<Risposta<IReadOnlyList<Documento>>> DocumentiDichiarazioneAsync(Guid dichiarazioneId, CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<Documento>>(HttpMethod.Get, $"api/dichiarazioni/{dichiarazioneId}/documenti", null, ct);
+
+    public Task<Risposta<byte[]>> ContenutoDocumentoDichiarazioneAsync(Guid dichiarazioneId, Guid documentoId, CancellationToken ct = default) =>
+        AutenticataAsync<byte[]>(HttpMethod.Get, $"api/dichiarazioni/{dichiarazioneId}/documenti/{documentoId}/contenuto", null, ct);
+
+    public Task<Risposta<EsitoScritturaDichiarazione>> CaricaDocumentoDichiarazioneAsync(Guid dichiarazioneId, ModuloFile file, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScritturaDichiarazione>(HttpMethod.Post, $"api/dichiarazioni/{dichiarazioneId}/documenti", file, ct);
+
+    public Task<Risposta<EsitoScrittura>> AggiornaIscrizioniAsync(DatiIscrizioni dati, CancellationToken ct = default) =>
+        AutenticataAsync<EsitoScrittura>(HttpMethod.Put, "api/azienda/iscrizioni", dati, ct);
+
+    public Task<Risposta<IReadOnlyList<Documento>>> CertificatiRequisitiAsync(CancellationToken ct = default) =>
+        AutenticataAsync<IReadOnlyList<Documento>>(HttpMethod.Get, "api/azienda/certificati-requisiti", null, ct);
+
+    public Task<Risposta<byte[]>> ContenutoCertificatoAsync(Guid documentoId, CancellationToken ct = default) =>
+        AutenticataAsync<byte[]>(HttpMethod.Get, $"api/azienda/certificati-requisiti/{documentoId}/contenuto", null, ct);
+
+    public Task<Risposta<Documento>> CaricaCertificatoAsync(ModuloFile file, CancellationToken ct = default) =>
+        AutenticataAsync<Documento>(HttpMethod.Post, "api/azienda/certificati-requisiti", file, ct);
+
+    public Task<Risposta<object>> EliminaCertificatoAsync(Guid documentoId, int versione, CancellationToken ct = default) =>
+        AutenticataAsync<object>(HttpMethod.Delete, $"api/azienda/certificati-requisiti/{documentoId}?versione={versione}", null, ct);
+
     public void Dispose()
     {
         _http?.Dispose();
@@ -697,6 +784,11 @@ public sealed class ClientApi : IDisposable
             if (file.Descrizione is { } descrizione)
             {
                 modulo.Add(new StringContent(descrizione), "descrizione");
+            }
+
+            if (file.Versione is { } versione)
+            {
+                modulo.Add(new StringContent(versione.ToString(System.Globalization.CultureInfo.InvariantCulture)), "versione");
             }
 
             richiesta.Content = modulo;

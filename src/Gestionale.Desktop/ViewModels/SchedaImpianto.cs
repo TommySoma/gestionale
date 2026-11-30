@@ -72,6 +72,15 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
 
     public bool SenzaRapporti => Caricato && Rapporti.Count == 0;
 
+    /// <summary>Dichiarazioni di conformità dell'impianto (DM 37/08), dalla più recente.</summary>
+    public ObservableCollection<RigaStoricoIntervento> Dichiarazioni { get; } = [];
+
+    public bool VedeDichiarazioni => shell.VedeDichiarazioni;
+
+    public bool PuoCreareDichiarazioni => shell.CompilaDichiarazioni;
+
+    public bool SenzaDichiarazioni => Caricato && Dichiarazioni.Count == 0;
+
     public ObservableCollection<RigaDocumento> Documenti { get; } = [];
 
     public bool VedeDocumenti => shell.Profilo.Ha("documenti.lettura");
@@ -203,6 +212,7 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
         await CaricaInterventiAsync();
         await CaricaDocumentiAsync();
         await CaricaRapportiAsync();
+        await CaricaDichiarazioniAsync();
         await CaricaFgasAsync();
 
         Caricato = true;
@@ -213,6 +223,7 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
         OnPropertyChanged(nameof(SenzaScadenze));
         OnPropertyChanged(nameof(SenzaRapporti));
         OnPropertyChanged(nameof(PuoCreareRapporti));
+        OnPropertyChanged(nameof(SenzaDichiarazioni));
         OnPropertyChanged(nameof(SenzaFgas));
         OnPropertyChanged(nameof(PuoAggiungereFgas));
     }
@@ -398,6 +409,40 @@ public partial class SchedaImpiantoViewModel(ShellViewModel shell, Guid impianto
         {
             shell.MostraDialogo(new NuovoRapportoViewModel(
                 shell, impiantoId, [.. impianto.Generatori.Where(g => g.DismessoIl is null)], id => _ = shell.ApriRapportoAsync(id)));
+        }
+    }
+
+    private async Task CaricaDichiarazioniAsync()
+    {
+        Dichiarazioni.Clear();
+        if (!VedeDichiarazioni)
+        {
+            return;
+        }
+
+        var risposta = await shell.Api.DichiarazioniAsync(impiantoId, null, null);
+        foreach (var d in risposta.Valore ?? [])
+        {
+            Dichiarazioni.Add(new RigaStoricoIntervento(
+                d.DichiarazioneConformitaId,
+                FormatoDichiarazioni.Numero(d.Numero, d.Anno),
+                d.DataFineLavori is { } fine
+                    ? string.Format(CultureInfo.CurrentCulture, Testi.FineLavoriIl, FormatoImpianti.Data(fine))
+                    : d.Tipologia.Replace('_', ' '),
+                FormatoDichiarazioni.Stato(d.Stato)));
+        }
+    }
+
+    [RelayCommand]
+    private Task ApriDichiarazioneAsync(Guid dichiarazioneId) => shell.ApriDichiarazioneAsync(dichiarazioneId);
+
+    [RelayCommand]
+    private async Task NuovaDichiarazioneAsync()
+    {
+        var catalogo = await shell.CatalogoDichiarazioniAsync();
+        if (catalogo.Valore is { } voci)
+        {
+            shell.MostraDialogo(new NuovaDichiarazioneViewModel(shell, impiantoId, null, null, voci, id => _ = shell.ApriDichiarazioneAsync(id)));
         }
     }
 

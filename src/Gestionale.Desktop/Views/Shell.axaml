@@ -34,6 +34,8 @@
                   Content="{x:Static r:Testi.NavInvii}" Command="{Binding ApriInviiCommand}" />
           <Button Classes="voceMenu" Classes.attiva="{Binding FgasAttivo}" IsVisible="{Binding VedeComunicazioniFgas}"
                   Content="{x:Static r:Testi.NavBancaDatiFgas}" Command="{Binding ApriComunicazioniFgasCommand}" />
+          <Button Classes="voceMenu" Classes.attiva="{Binding DichiarazioniAttivo}" IsVisible="{Binding VedeDichiarazioni}"
+                  Content="{x:Static r:Testi.NavDichiarazioni}" Command="{Binding ApriDichiarazioniCommand}" />
           <Button Classes="voceMenu" Classes.attiva="{Binding AziendaAttivo}" IsVisible="{Binding VedeAzienda}"
                   Content="{x:Static r:Testi.NavDatiAziendali}" Command="{Binding ApriDatiAziendaliCommand}" />
         </StackPanel>
