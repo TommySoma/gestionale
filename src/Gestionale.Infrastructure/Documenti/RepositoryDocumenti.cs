@@ -70,8 +70,8 @@ public sealed class RepositoryDocumenti(Database.Database db) : IRepositoryDocum
                 new { id = documento.DocumentoId }, t, ct));
         }, ct);
 
-    public Task<bool?> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct) =>
-        Esegui(contesto, async (c, t) =>
+    public Task<EsitoDocumento> EliminaAsync(Contesto contesto, string entita, Guid entitaId, Guid documentoId, int versione, CancellationToken ct) =>
+        Esegui<EsitoDocumento>(contesto, async (c, t) =>
         {
             var attuale = await c.QuerySingleOrDefaultAsync<int?>(Comando(
                 """
@@ -82,12 +82,26 @@ public sealed class RepositoryDocumenti(Database.Database db) : IRepositoryDocum
                 new { documentoId, entita, entitaId }, t, ct));
             if (attuale is null)
             {
-                return (bool?)null;
+                return new EsitoDocumento.NonTrovato();
             }
 
             if (attuale != versione)
             {
-                return false;
+                return new EsitoDocumento.VersioneSuperata();
+            }
+
+            // Lo stesso controllo del trigger documenti.blocca_modifica_file, per rispondere senza errore.
+            var inDichiarazione = await c.ExecuteScalarAsync<bool>(Comando(
+                """
+                SELECT EXISTS (SELECT 1 FROM norma.dichiarazioni_conformita WHERE documento_firmato_id = @documentoId)
+                    OR EXISTS (SELECT 1 FROM norma.dico_allegati a
+                               JOIN norma.dichiarazioni_conformita d ON d.dichiarazione_conformita_id = a.dichiarazione_conformita_id
+                               WHERE a.documento_id = @documentoId AND d.stato <> 'bozza')
+                """,
+                new { documentoId }, t, ct));
+            if (inDichiarazione)
+            {
+                return new EsitoDocumento.InDichiarazione();
             }
 
             await c.ExecuteAsync(Comando(
@@ -97,7 +111,7 @@ public sealed class RepositoryDocumenti(Database.Database db) : IRepositoryDocum
                 WHERE documento_id = @documentoId
                 """,
                 new { documentoId, utenteId = contesto.UtenteId }, t, ct));
-            return true;
+            return new EsitoDocumento.Eliminato();
         }, ct);
 
     private Task<T> Esegui<T>(Contesto contesto, Func<NpgsqlConnection, NpgsqlTransaction, Task<T>> lavoro, CancellationToken ct) =>

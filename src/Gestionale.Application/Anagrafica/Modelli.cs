@@ -170,5 +170,17 @@ public sealed class Azienda
 
     public int? CodiceDittaSiert { get; init; }
 
+    public string? SettoreAttivita { get; init; }
+
+    public string? Telefono { get; init; }
+
+    public string? RegistroImpreseCciaa { get; init; }
+
+    public string? RegistroImpreseNumero { get; init; }
+
+    public string? AlboArtigianiProvincia { get; init; }
+
+    public string? AlboArtigianiNumero { get; init; }
+
     public int Versione { get; init; }
 }

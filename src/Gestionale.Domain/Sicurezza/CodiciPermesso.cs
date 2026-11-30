@@ -30,6 +30,9 @@ public static class CodiciPermesso
     public const string AziendaScrittura = "azienda.scrittura";
     public const string FgasLettura = "fgas.lettura";
     public const string FgasScrittura = "fgas.scrittura";
+    public const string DichiarazioniLettura = "dichiarazioni_conformita.lettura";
+    public const string DichiarazioniScrittura = "dichiarazioni_conformita.scrittura";
+    public const string DichiarazioniFirma = "dichiarazioni_conformita.firma";
 }
 
 /// <summary>Estensione di un permesso: su tutto o solo sulle attività assegnate all'utente.</summary>

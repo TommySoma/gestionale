@@ -7,6 +7,7 @@ public enum ErroreDocumento
     FileTroppoGrande,
     TipoNonAmmesso,
     DescrizioneTroppoLunga,
+    SoloPdf,
 }
 
 /// <summary>

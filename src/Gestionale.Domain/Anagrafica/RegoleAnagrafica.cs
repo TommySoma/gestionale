@@ -25,6 +25,8 @@ public enum ErroreAnagrafica
     FonteConsensoNonValida,
     PartitaIvaInUso,
     ContattoPrincipaleGiaPresente,
+    IscrizioneIncompleta,
+    IscrizioneTroppoLunga,
 }
 
 public static class TipiCliente
@@ -81,6 +83,15 @@ public sealed record DatiAzienda(
     string? Comune,
     string? Provincia,
     int? CodiceDittaSiert);
+
+/// <summary>Iscrizioni e recapiti dell'impresa stampati sulla dichiarazione di conformità (ADR 0009).</summary>
+public sealed record DatiIscrizioni(
+    string? SettoreAttivita,
+    string? Telefono,
+    string? RegistroImpreseCciaa,
+    string? RegistroImpreseNumero,
+    string? AlboArtigianiProvincia,
+    string? AlboArtigianiNumero);
 
 /// <summary>
 /// Normalizzazione e validazione dei dati anagrafici. Le stesse regole di
@@ -250,6 +261,41 @@ public static partial class RegoleAnagrafica
         if (normalizzati.CodiceDittaSiert is <= 0)
         {
             errori.Add(ErroreAnagrafica.CodiceDittaNonValido);
+        }
+
+        return (normalizzati, errori);
+    }
+
+    public const int LunghezzaMassimaIscrizione = 200;
+
+    /// <summary>Ogni iscrizione ha ente e numero insieme, o nessuno dei due.</summary>
+    public static (DatiIscrizioni Dati, IReadOnlyList<ErroreAnagrafica> Errori) Valida(DatiIscrizioni dati)
+    {
+        ArgumentNullException.ThrowIfNull(dati);
+
+        var normalizzati = new DatiIscrizioni(
+            Pulisci(dati.SettoreAttivita),
+            Pulisci(dati.Telefono),
+            Pulisci(dati.RegistroImpreseCciaa),
+            Pulisci(dati.RegistroImpreseNumero),
+            Pulisci(dati.AlboArtigianiProvincia),
+            Pulisci(dati.AlboArtigianiNumero));
+
+        var errori = new List<ErroreAnagrafica>();
+        if ((normalizzati.RegistroImpreseCciaa is null) != (normalizzati.RegistroImpreseNumero is null)
+            || (normalizzati.AlboArtigianiProvincia is null) != (normalizzati.AlboArtigianiNumero is null))
+        {
+            errori.Add(ErroreAnagrafica.IscrizioneIncompleta);
+        }
+
+        string?[] campi =
+        [
+            normalizzati.SettoreAttivita, normalizzati.Telefono, normalizzati.RegistroImpreseCciaa, normalizzati.RegistroImpreseNumero,
+            normalizzati.AlboArtigianiProvincia, normalizzati.AlboArtigianiNumero,
+        ];
+        if (campi.Any(c => c?.Length > LunghezzaMassimaIscrizione))
+        {
+            errori.Add(ErroreAnagrafica.IscrizioneTroppoLunga);
         }
 
         return (normalizzati, errori);

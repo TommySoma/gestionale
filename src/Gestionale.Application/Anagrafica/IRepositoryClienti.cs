@@ -38,4 +38,6 @@ public interface IRepositoryClienti
     Task<Azienda> AziendaAsync(Contesto contesto, CancellationToken ct);
 
     Task<EsitoScrittura> AggiornaAziendaAsync(Contesto contesto, int versione, DatiAzienda dati, CancellationToken ct);
+
+    Task<EsitoScrittura> AggiornaIscrizioniAsync(Contesto contesto, int versione, DatiIscrizioni dati, CancellationToken ct);
 }
