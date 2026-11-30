@@ -2,7 +2,7 @@
 
 Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installano e manutengono caldaie, climatizzatori e pompe di calore. Trasforma gli obblighi normativi in scadenze e documenti già pronti.
 
-> **Stato:** milestone M0-M4 completate (27/11/2026): accessi con secondo fattore, anagrafiche, impianti, interventi, scadenze, preventivi e compliance Toscana (rapporti di controllo, bollini, file di import per il SIERT). Prossima milestone: M5, chatbot base. Il piano completo è in [docs/piano-di-sviluppo.md](docs/piano-di-sviluppo.md).
+> **Stato:** milestone M0-M4 completate (27/11/2026) e M4b completata (30/11/2026): accessi con secondo fattore, anagrafiche, impianti, interventi, scadenze, preventivi, compliance Toscana (rapporti di controllo, bollini, file di import per il SIERT), importazione da CSV, promemoria email, registro F-Gas e dichiarazione di conformità. Prossima milestone: M5, chatbot base. Il piano completo è in [docs/piano-di-sviluppo.md](docs/piano-di-sviluppo.md).
 
 ## Funzioni
 
@@ -13,13 +13,15 @@ Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installa
 - **Scadenze:** manutenzione dalla periodicità dell'impianto e controllo di efficienza dalle regole di cadenza, lista da richiamare con i richiami; pagina Oggi come pagina iniziale.
 - **Preventivi:** listino con storico dei prezzi, preventivi numerati all'emissione con PDF, intervento generato da un preventivo accettato.
 - **Compliance Toscana:** rapporti di controllo RCEE tipo 1 e 2 compilati su un modulo costruito dal tracciato SIERT v3.0 e validati contro di esso; registro dei bollini e assegnazione al rapporto; convalida e firma; file di import massivo per il portale SIERT ed esiti del report. La bozza del rapporto nasce anche chiudendo una manutenzione con il controllo di efficienza. Scelte e domande aperte nell'[ADR 0006](docs/adr/0006-rapporti-controllo-e-tracciato-siert.md).
-- **Non ancora presenti:** dichiarazione di conformità, PDF del rapporto di controllo, catasto lombardo (CURIT), chatbot. L'invio al SIERT è assistito: il file si carica a mano sul portale, perché non è nota un'API pubblica.
+- **Importazione e promemoria:** clienti, sedi e impianti da CSV con anteprima; promemoria email delle scadenze ai clienti che hanno dato il consenso.
+- **Normativa nazionale:** registro F-Gas con controlli delle perdite e dati per la Banca dati FGAS (ADR 0008); dichiarazione di conformità del DM 37/08 con allegati, numerazione, copia firmata e deposito (ADR 0009).
+- **Non ancora presenti:** PDF del rapporto di controllo, catasto lombardo (CURIT), chatbot. L'invio al SIERT è assistito: il file si carica a mano sul portale, perché non è nota un'API pubblica.
 
 Tipi di impianto, tipi di generatore, combustibili e regole di cadenza contengono per ora solo **voci di prova** con valori fittizi, da sostituire con quelli dei testi ufficiali.
 
 ## Avvertenza
 
-Il software è un **supporto alla compilazione** e non sostituisce la verifica normativa né la responsabilità di chi firma. I documenti generati (rapporti di controllo, file di invio al catasto, registri F-Gas e, nella prossima PR, dichiarazioni di conformità) vanno controllati dall'utente sui testi ufficiali prima della firma e dell'invio. Le regole regionali e nazionali incluse sono ricavate da documenti pubblici e **non sono validate sul campo**. Il software è fornito "così com'è", senza garanzie (vedi [LICENSE](LICENSE)).
+Il software è un **supporto alla compilazione** e non sostituisce la verifica normativa né la responsabilità di chi firma. I documenti generati (rapporti di controllo, file di invio al catasto, registri F-Gas, dichiarazioni di conformità) vanno controllati dall'utente sui testi ufficiali prima della firma e dell'invio. Le regole regionali e nazionali incluse sono ricavate da documenti pubblici e **non sono validate sul campo**. Il software è fornito "così com'è", senza garanzie (vedi [LICENSE](LICENSE)).
 
 Tutti i dati presenti nel repository sono **fittizi**.
 
@@ -178,6 +180,23 @@ Apparecchiature con gas fluorurati, controlli delle perdite e comunicazioni alla
 - **Certificati:** `GET/POST/PUT/DELETE /api/fgas/certificazioni`, gestiti dal Titolare. Un tecnico senza certificato in corso non si assegna a manutenzioni, riparazioni o installazioni di un impianto con apparecchiature F-Gas, e non registra operazioni.
 - **Banca dati FGAS:** `GET /api/fgas/comunicazioni` dà, per ogni operazione da comunicare, i dati dell'art. 16 del DPR 146/2018 e il termine dei 30 giorni. Dopo l'inserimento sul portale, `POST /api/fgas/operazioni/{id}/comunicazione` la segna come comunicata, e da allora non si modifica più.
 
+## Dichiarazione di conformità
+
+Dichiarazione di conformità dell'impianto alla regola dell'arte, sul modello dell'allegato I del DM 37/08 (sostituito dal DM 19/05/2010). Scelte e fonti nell'[ADR 0009](docs/adr/0009-dichiarazione-di-conformita.md).
+
+- **Perimetro:** impianti delle lettere c (riscaldamento e climatizzazione) ed e (gas) dell'art. 1. Le altre lettere sono nel catalogo ma non si usano.
+- **Bozza:** nasce da un intervento completato o dalla scheda impianto, con committente, luogo e dati dell'impianto già compilati. La verifica del server distingue quello che blocca l'emissione da quello che va solo controllato.
+- **Allegati:** elenco con presente sì/no e un PDF collegato. Bloccano sempre l'emissione la relazione con le tipologie dei materiali e il certificato dei requisiti tecnico-professionali. Progetto oppure schema bloccano per nuovo impianto, trasformazione e ampliamento. Il resto produce solo avvisi. Il certificato si carica una volta nei dati aziendali.
+- **Emissione e firma:** all'emissione la dichiarazione prende il numero, per azienda e anno, senza buchi, e i dati stampati si fermano. Il PDF si scarica e si firma fuori dal gestionale. Quando si carica la copia firmata la dichiarazione non si modifica più; si può solo annullare, con un motivo.
+- **Deposito:** quando serve il deposito allo sportello unico per l'edilizia (art. 11), il gestionale mostra il termine dei 30 giorni dalla fine dei lavori. "Segna il deposito" registra data e protocollo.
+- **API:**
+  - `/api/dichiarazioni`: catalogo, firmatari, elenco, dettaglio, PDF, creazione, modifica, allegati, emissione, firma, deposito, annullamento e documenti;
+  - `/api/azienda/iscrizioni` e `/api/azienda/certificati-requisiti` per l'intestazione e il certificato.
+- **Permessi:**
+  - compilano Titolare e Responsabile tecnico, che sono anche gli unici a emettere, firmare e annullare;
+  - l'Amministrativo e la Sola lettura consultano;
+  - il Tecnico vede solo le dichiarazioni dei propri interventi.
+
 ## Client desktop
 
 ```
@@ -193,7 +212,8 @@ Alla prima apertura indica l'indirizzo del server (ad esempio `http://localhost:
 - **Preventivi e listino:** elenco con filtri, editor con le voci del listino, PDF, conversione in intervento.
 - **Rapporti di controllo:** elenco con il termine di trasmissione, scheda con il modulo del tracciato SIERT, errori sotto ogni campo, bollino, convalida, firma e annullamento.
 - **Bollini e invii al SIERT:** registro dei bollini con i disponibili per tipo; preparazione del file di import, scarico, caricamento sul portale ed esiti del report.
-- **Dati aziendali:** intestazione dei documenti e codice ditta SIERT, modificabili dal Titolare.
+- **Dichiarazioni di conformità:** elenco con i filtri e il deposito in scadenza; scheda con i campi del modello, gli allegati, la verifica, il PDF, la copia firmata, il deposito e l'annullamento. Si creano dalla scheda impianto o da un intervento completato.
+- **Dati aziendali:** intestazione dei documenti e codice ditta SIERT, modificabili dal Titolare, con le iscrizioni per la dichiarazione di conformità e il certificato dei requisiti.
 - **Tema:** chiaro, scuro o come il sistema, dal menu utente. I colori sono in `src/Gestionale.Desktop/Tema/Stili.axaml`, con le due varianti e contrasti almeno AA.
 - **Testi:** tutti in `src/Gestionale.Desktop/Risorse/Testi.resx`.
 

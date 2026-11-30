@@ -1,6 +1,6 @@
 # ADR 0007 – Milestone M4b prima del chatbot
 
-- **Stato:** accettato
+- **Stato:** realizzato (30/11/2026)
 - **Data:** 27 novembre 2026
 - **Riguarda:** piano di sviluppo, perimetro dell'MVP
 
@@ -36,4 +36,5 @@ Importazione e promemoria vengono prima perché non dipendono da regole normativ
 
 - **Importazione** (PR 34, 27/11/2026): un file con una riga per impianto; i clienti già presenti si usano senza modificarli; tutto o niente. L'anteprima fa l'importazione vera in una transazione e la annulla.
 - **Promemoria email** (28/11/2026, migrazione 0014). Scelte dell'utente: invio a mano dalla lista delle scadenze con anteprima; testo fisso con una nota facoltativa; Mailpit (MIT) nel compose per le prove in sviluppo. I parametri stanno in `sec.parametri_posta` (non in un generico `parametri_azienda`), con la password cifrata dall'API come i segreti TOTP. L'invio usa MailKit (MIT). Ogni email partita diventa un richiamo con esito `promemoria_inviato`, solo per email. L'invio automatico resta possibile in seguito.
-- **Registro F-Gas** (28/11/2026, migrazione 0015): decisioni e fonti nell'ADR 0008. Prima il server con l'API (PR 36), poi le schermate (29/11/2026): registro nella scheda impianto, operazioni registrate dalla scheda intervento, pagina della Banca dati F-Gas per l'ufficio, certificati nei dati aziendali.
+- **Registro F-Gas** (28/11/2026, migrazione 0015): decisioni e fonti nell'ADR 0008. Prima il server con l'API (PR 36), poi le schermate (PR 37, 29/11/2026): registro nella scheda impianto, operazioni registrate dalla scheda intervento, pagina della Banca dati F-Gas per l'ufficio, certificati nei dati aziendali.
+- **Dichiarazione di conformità** (30/11/2026, migrazione 0016): decisioni e fonti nell'ADR 0009. Server, API e PDF nella PR 38; schermate nella PR 39: elenco, scheda con allegati e verifica, copia firmata, deposito, collegamenti da impianto e intervento, iscrizioni e certificato dei requisiti nei dati aziendali. Con questa M4b è completa: la prossima milestone è M5, chatbot base.
