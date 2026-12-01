@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Come per il Migrator: in sviluppo su Windows il programma parte da dotnet.exe, firmato da Microsoft. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug' and $([MSBuild]::IsOSPlatform('Windows'))">
+    <UseAppHost>false</UseAppHost>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Gestionale.Application\Gestionale.Application.csproj" />
+    <ProjectReference Include="..\Gestionale.Infrastructure\Gestionale.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

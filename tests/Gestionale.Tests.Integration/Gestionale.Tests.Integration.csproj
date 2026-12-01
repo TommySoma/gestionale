@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Gestionale.Migrator\Gestionale.Migrator.csproj" />
     <ProjectReference Include="..\..\src\Gestionale.Api\Gestionale.Api.csproj" />
+    <ProjectReference Include="..\..\src\Gestionale.Demo\Gestionale.Demo.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />
