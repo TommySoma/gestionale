@@ -416,7 +416,7 @@ L'MVP richiede circa 21 settimane a tempo parziale (M0-M4, M4b aggiunta il 27/11
 | M3 | Scadenze e preventivi | 3 | 18 gen – 8 feb 2027 |
 | M4 | Compliance Toscana | 4 | 8 feb – 8 mar 2027 |
 | M4b | Importazione, promemoria email, registro F-Gas, dichiarazione di conformità | 4 | 8 mar – 5 apr 2027 |
-| M6 | Rilascio MVP, con demo pubblica e demo locale | 2 | 5 apr – 19 apr 2027 |
+| M6 | Rilascio MVP, con demo locale | 2 | 5 apr – 19 apr 2027 |
 | MVP pronto | | | 19 apr 2027 |
 | M5 (Fase 2) | Chatbot base, con fornitore locale o in cloud | 3 | 19 apr – 10 mag 2027 |
 | Fase 2 | Campo e manuali | 5 | 10 mag – 14 giu 2027 |
@@ -428,7 +428,7 @@ L'MVP richiede circa 21 settimane a tempo parziale (M0-M4, M4b aggiunta il 27/11
 - **M1:** login con secondo fattore e ruoli funzionanti, con test automatici.
 - **M4:** un rapporto di controllo completo, con bollino e file di invio, generato e validato contro la specifica SIERT. Perimetro deciso il 26/11/2026: RCEE tipo 1 e 2, bollini e file di import; dichiarazione di conformità e registro F-Gas passano a M4b. Realizzato con le PR 25-29: schema e tracciato come dati, API, dati aziendali, bozza alla chiusura dell'intervento e schermate di rapporti, bollini e invii; il PDF del rapporto è rimandato.
 - **M4b:** clienti, sedi e impianti importati da CSV con anteprima degli errori; promemoria email delle scadenze inviati solo a chi ha il consenso e registrati; registro F-Gas e bozza della dichiarazione di conformità con le regole verificate sui testi ufficiali (Reg. UE 2024/573, DPR 146/2018, DM 37/08) e caricate come dati. Ordine: importazione, promemoria, F-Gas, dichiarazione (ADR 0007). Realizzato con le PR 34-39 (27-30/11/2026); restano da verificare le composizioni delle miscele F-Gas (ISO 817) e, per la dichiarazione, le frasi del modello confrontate con la Gazzetta Ufficiale.
-- **M6:** installazione pulita su Windows e macOS contro un server di prova, ripristino da backup verificato, README e demo pronti. Dal 30/11/2026 (ADR 0010) il gestionale si prova senza installare il server: demo pubblica con un'azienda fittizia, demo locale con un solo comando, installer Velopack con le istruzioni per gli avvisi del sistema operativo.
+- **M6:** installazione pulita su Windows e macOS contro un server di prova, ripristino da backup verificato, README e demo pronti. Dal 30/11/2026 (ADR 0010) il gestionale si prova senza installare il server: demo locale con un solo comando e dati demo di un'azienda fittizia, installer Velopack con le istruzioni per gli avvisi del sistema operativo. La demo pubblica è rimandata a quando ci sarà un server che la ospiti (ADR 0011, 1/12/2026).
 - **M5 (Fase 2):** domande sui dati con funzioni predefinite e bozze di testo, con fornitore locale (Ollama, predefinito) o in cloud attivato dal Titolare; regole di sicurezza della sezione Chatbot verificate da test. ADR iniziale su modello, fornitori e viste `v_chatbot_*`.
 
 ## Rischi e decisioni aperte
