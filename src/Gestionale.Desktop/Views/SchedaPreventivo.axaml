@@ -23,15 +23,15 @@
                     Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" />
           </WrapPanel>
           <StackPanel Spacing="6">
-            <StackPanel Orientation="Horizontal" Spacing="12">
-              <TextBlock Classes="titolo2" Text="{Binding Titolo}" />
+            <WrapPanel ItemSpacing="12" LineSpacing="6">
+              <TextBlock Classes="titolo2" Text="{Binding Titolo}" TextWrapping="Wrap" />
               <Border Classes="distintivo" Classes.inScadenza="{Binding Scaduto}">
                 <StackPanel Orientation="Horizontal" Spacing="4">
                   <Path Classes="icona" Data="{StaticResource IconaAvviso}" Width="12" Height="12" IsVisible="{Binding Scaduto}" />
                   <TextBlock Text="{Binding Stato}" />
                 </StackPanel>
               </Border>
-            </StackPanel>
+            </WrapPanel>
             <TextBlock FontSize="14" Text="{Binding Oggetto}" TextWrapping="Wrap" />
           </StackPanel>
         </DockPanel>
