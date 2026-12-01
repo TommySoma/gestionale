@@ -73,6 +73,21 @@ jobs:
       - name: Spazi e fine riga
         run: dotnet format whitespace Gestionale.slnx --verify-no-changes
 
+  # Demo locale avviata da zero, backup cifrato, volumi cancellati, ripristino:
+  # righe di ogni tabella, documenti e accesso devono tornare uguali.
+  ripristino:
+    name: Backup e ripristino
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Demo, backup e ripristino verificato
+        run: deploy/backup/verifica-ripristino.sh
+
+      - name: Log dei container
+        if: failure()
+        run: docker compose -f deploy/docker-compose.demo.yml logs --tail 200
+
   segreti:
     name: Scansione dei segreti
     runs-on: ubuntu-latest
