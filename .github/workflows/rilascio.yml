@@ -1,0 +1,104 @@
+name: Rilascio del client
+
+# Installer Velopack del client desktop per Windows e macOS (ADR 0010), senza firma a pagamento.
+# - Su un tag v1.2.3: pacchetti e GitHub Release con le istruzioni per gli avvisi del sistema.
+# - Su una pull request che tocca il client o questo file: solo i pacchetti, come artefatti da provare.
+on:
+  push:
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - ".github/workflows/rilascio.yml"
+      - "src/Gestionale.Desktop/**"
+      - "Directory.Packages.props"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  # La stessa versione del pacchetto Velopack in Directory.Packages.props.
+  VPK_VERSIONE: 1.2.161
+
+jobs:
+  pacchetti:
+    name: Pacchetto ${{ matrix.rid }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            rid: win-x64
+            eseguibile: Gestionale.Desktop.exe
+          - os: macos-latest
+            rid: osx-arm64
+            eseguibile: Gestionale.Desktop
+          - os: macos-latest
+            rid: osx-x64
+            eseguibile: Gestionale.Desktop
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # Dal tag (v1.2.3 -> 1.2.3); altrimenti una versione di prova che non si confonde con i rilasci.
+      - name: Versione
+        id: versione
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "valore=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "valore=0.0.0-prova.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pubblicazione autonoma
+        shell: bash
+        run: >
+          dotnet publish src/Gestionale.Desktop/Gestionale.Desktop.csproj
+          --configuration Release --runtime ${{ matrix.rid }} --self-contained
+          --output pubblicato -p:Version=${{ steps.versione.outputs.valore }}
+
+      - name: Installer Velopack
+        shell: bash
+        run: |
+          dotnet tool install --global vpk --version "$VPK_VERSIONE"
+          vpk pack --packId Gestionale --packVersion "${{ steps.versione.outputs.valore }}" \
+            --packDir pubblicato --mainExe "${{ matrix.eseguibile }}" --packTitle "Gestionale impianti" \
+            --channel "${{ matrix.rid }}" --outputDir rilascio
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer-${{ matrix.rid }}
+          path: rilascio/
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: pacchetti
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: installer-*
+          path: rilascio
+          merge-multiple: true
+
+      - name: Pubblicazione della release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" rilascio/*
+          --title "Gestionale impianti $GITHUB_REF_NAME"
+          --notes-file docs/installazione-client.md
