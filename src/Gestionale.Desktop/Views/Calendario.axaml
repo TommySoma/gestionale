@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
+             xmlns:c="using:Gestionale.Desktop.Controlli"
              x:Class="Gestionale.Desktop.Views.CalendarioView"
              x:DataType="vm:CalendarioViewModel">
   <DockPanel Margin="24">
@@ -63,7 +64,7 @@
           <ItemsControl Grid.Column="1" ItemsSource="{Binding Giorni}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
-                <UniformGrid Rows="1" Columns="{Binding $parent[UserControl].((vm:CalendarioViewModel)DataContext).NumeroGiorni}" />
+                <c:ColonneGiorni />
               </ItemsPanelTemplate>
             </ItemsControl.ItemsPanel>
             <ItemsControl.ItemTemplate>
@@ -89,7 +90,7 @@
                       <ItemsControl Grid.Column="1" ItemsSource="{Binding Celle}">
                         <ItemsControl.ItemsPanel>
                           <ItemsPanelTemplate>
-                            <UniformGrid Rows="1" Columns="{Binding $parent[UserControl].((vm:CalendarioViewModel)DataContext).NumeroGiorni}" />
+                            <c:ColonneGiorni />
                           </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>
@@ -104,8 +105,8 @@
                                             Command="{Binding $parent[UserControl].((vm:CalendarioViewModel)DataContext).ApriCommand}" CommandParameter="{Binding Id}">
                                       <StackPanel Spacing="1">
                                         <TextBlock Text="{Binding Orario}" FontSize="12" FontWeight="SemiBold" TextWrapping="NoWrap" />
-                                        <TextBlock Text="{Binding Cliente}" FontSize="13" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
-                                        <TextBlock Classes="secondario" Text="{Binding Dettaglio}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding Cliente}" FontSize="13" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Classes="secondario" Text="{Binding Dettaglio}" FontSize="12" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
                                         <TextBlock Classes="secondario" Text="{Binding Stato}" FontSize="12" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
                                       </StackPanel>
                                     </Button>

@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -16,7 +17,7 @@
           <StackPanel Spacing="6">
             <WrapPanel ItemSpacing="12" LineSpacing="6">
               <TextBlock Classes="titolo2" Text="{Binding Titolo}" TextWrapping="Wrap" />
-              <Border Classes="distintivo">
+              <Border Classes="distintivo" t:Distintivo.Stato="{Binding Stato}">
                 <TextBlock Text="{Binding Stato}" />
               </Border>
             </WrapPanel>
@@ -207,7 +208,7 @@
                             BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1"
                             Command="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).ApriRapportoCommand}" CommandParameter="{Binding Id}">
                       <DockPanel>
-                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center">
+                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center" t:Distintivo.Stato="{Binding Stato}">
                           <TextBlock Text="{Binding Stato}" />
                         </Border>
                         <StackPanel Spacing="2">
@@ -238,7 +239,7 @@
                             BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1"
                             Command="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).ApriDichiarazioneCommand}" CommandParameter="{Binding Id}">
                       <DockPanel>
-                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center">
+                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center" t:Distintivo.Stato="{Binding Stato}">
                           <TextBlock Text="{Binding Stato}" />
                         </Border>
                         <StackPanel Spacing="2">
@@ -269,7 +270,7 @@
                             BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1"
                             Command="{Binding $parent[UserControl].((vm:SchedaImpiantoViewModel)DataContext).ApriInterventoCommand}" CommandParameter="{Binding Id}">
                       <DockPanel>
-                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center">
+                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center" t:Distintivo.Stato="{Binding Stato}">
                           <TextBlock Text="{Binding Stato}" />
                         </Border>
                         <StackPanel Spacing="2">

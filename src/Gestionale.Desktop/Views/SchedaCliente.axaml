@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -127,7 +128,7 @@
                             BorderBrush="{DynamicResource Divisore}" BorderThickness="0,0,0,1"
                             Command="{Binding $parent[UserControl].((vm:SchedaClienteViewModel)DataContext).ApriPreventivoCommand}" CommandParameter="{Binding}">
                       <DockPanel>
-                        <Border DockPanel.Dock="Right" Classes="distintivo" Classes.inScadenza="{Binding Scaduto}" VerticalAlignment="Center">
+                        <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center" t:Distintivo.Stato="{Binding Stato}">
                           <StackPanel Orientation="Horizontal" Spacing="4">
                             <Path Classes="icona" Data="{StaticResource IconaAvviso}" Width="12" Height="12" IsVisible="{Binding Scaduto}" />
                             <TextBlock Text="{Binding Stato}" />

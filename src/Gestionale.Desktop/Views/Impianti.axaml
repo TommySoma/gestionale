@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -28,6 +29,13 @@
 
     <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <!-- Con una sola pagina i pulsanti non servono. -->
+        <StackPanel.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="PuoPrecedente" />
+            <Binding Path="PuoSuccessiva" />
+          </MultiBinding>
+        </StackPanel.IsVisible>
         <Button Classes="secondario" Content="{x:Static r:Testi.Precedente}" IsEnabled="{Binding PuoPrecedente}" Command="{Binding PrecedenteCommand}" />
         <Button Classes="secondario" Content="{x:Static r:Testi.Successiva}" IsEnabled="{Binding PuoSuccessiva}" Command="{Binding SuccessivaCommand}" />
       </StackPanel>
@@ -57,7 +65,7 @@
                     <TextBlock Grid.Column="1" Text="{Binding Tipo}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="2" Text="{Binding Indirizzo}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="3" Classes="codice" Text="{Binding Codice}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
-                    <Border Grid.Column="4" Classes="distintivo" Width="80" HorizontalAlignment="Left">
+                    <Border Grid.Column="4" Classes="distintivo" Width="80" HorizontalAlignment="Left" t:Distintivo.Stato="{Binding Stato}">
                       <TextBlock Text="{Binding Stato}" HorizontalAlignment="Center" />
                     </Border>
                   </Grid>
