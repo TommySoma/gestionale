@@ -12,6 +12,8 @@
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <!-- Codici QR senza dipendenze (QRCoder richiede System.Drawing.Common, solo Windows). -->
     <PackageVersion Include="Net.Codecrete.QrCodeGenerator" Version="3.2.1" />
+    <!-- Installer e aggiornamenti (MIT); lo strumento vpk della CI usa la stessa versione. -->
+    <PackageVersion Include="Velopack" Version="1.2.161" />
   </ItemGroup>
 
   <ItemGroup Label="Database (DbUp: MIT, Npgsql: PostgreSQL License, Dapper: Apache 2.0)">
