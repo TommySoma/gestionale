@@ -252,6 +252,29 @@ I test di integrazione avviano un PostgreSQL usa e getta con Testcontainers, app
 dotnet test --filter-not-trait "Category=Integration"
 ```
 
+## Backup e ripristino
+
+Gli script in `deploy/backup` girano con bash (su Windows Git Bash) e usano solo Docker: `pg_dump`, `tar` e `gpg` lavorano nei container. Il backup salva in un unico archivio il database di tutte le aziende, i documenti caricati, l'ultima migrazione applicata e le somme di controllo:
+
+```
+GESTIONALE_BACKUP_PASSPHRASE='una frase lunga' deploy/backup/backup.sh -f deploy/docker-compose.yml /percorso/dei/backup
+```
+
+Con la passphrase l'archivio è cifrato con gpg (AES-256). Va sempre impostata per le copie che lasciano il server, e va conservata separata dalle copie: senza non si ripristina nulla. Sul server il backup si pianifica ogni notte, per esempio con cron, e una copia va su un secondo supporto.
+
+Il ripristino accetta solo un database vuoto, controlla le somme di controllo e poi ripristina database e documenti:
+
+```
+docker compose -f deploy/docker-compose.yml down -v
+docker compose -f deploy/docker-compose.yml up -d --wait db
+GESTIONALE_BACKUP_PASSPHRASE='una frase lunga' deploy/backup/ripristina.sh -f deploy/docker-compose.yml gestionale-backup-AAAAMMGG-hhmmss.tar.gpg
+docker compose -f deploy/docker-compose.yml --profile api up -d
+```
+
+Le password dei ruoli e le chiavi dell'API non sono nel backup: stanno in `deploy/.env`, da conservare a parte. Con una `API_CHIAVE_CIFRATURA_MFA` diversa i secondi fattori già configurati non si leggono più.
+
+`deploy/backup/verifica-ripristino.sh` fa la prova completa sulla demo locale: backup cifrato, volumi cancellati, ripristino e confronto delle righe di ogni tabella, dei documenti e dell'accesso. La CI la esegue a ogni pull request.
+
 ## Sicurezza del database
 
 - Tre ruoli: `app_owner` (migrazioni, proprietario degli oggetti), `app_api` (runtime, soggetto a RLS, senza `BYPASSRLS`), `app_chatbot` (sola lettura su viste dedicate).
