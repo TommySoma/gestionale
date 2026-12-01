@@ -17,12 +17,12 @@
                     Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" />
           </WrapPanel>
           <StackPanel Spacing="6">
-            <StackPanel Orientation="Horizontal" Spacing="12">
-              <TextBlock Classes="titolo2" Text="{Binding Titolo}" />
+            <WrapPanel ItemSpacing="12" LineSpacing="6">
+              <TextBlock Classes="titolo2" Text="{Binding Titolo}" TextWrapping="Wrap" />
               <Border Classes="distintivo">
                 <TextBlock Text="{Binding Stato}" />
               </Border>
-            </StackPanel>
+            </WrapPanel>
             <TextBlock FontSize="14" Text="{Binding NomeFile}" TextWrapping="Wrap" />
           </StackPanel>
         </DockPanel>

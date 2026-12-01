@@ -14,12 +14,12 @@
             <Button Classes="secondario" Content="{x:Static r:Testi.Elimina}" Foreground="{DynamicResource Errore}" Command="{Binding EliminaCommand}" IsVisible="{Binding PuoModificare}" />
           </StackPanel>
           <StackPanel Spacing="6">
-            <StackPanel Orientation="Horizontal" Spacing="12">
-              <TextBlock Classes="titolo2" Text="{Binding Titolo}" />
+            <WrapPanel ItemSpacing="12" LineSpacing="6">
+              <TextBlock Classes="titolo2" Text="{Binding Titolo}" TextWrapping="Wrap" />
               <Border Classes="distintivo">
                 <TextBlock Text="{Binding Stato}" />
               </Border>
-            </StackPanel>
+            </WrapPanel>
             <StackPanel Orientation="Horizontal" Spacing="8">
               <Path Classes="icona" Data="{StaticResource IconaLuogo}" Width="16" Height="16" VerticalAlignment="Center" />
               <SelectableTextBlock FontSize="14" Text="{Binding Indirizzo}" VerticalAlignment="Center" />
