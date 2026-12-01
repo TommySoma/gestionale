@@ -1,7 +1,8 @@
-# API e migrazioni in un'unica immagine Linux, costruita dalla radice del repository:
+# API, migrazioni e dati demo in un'unica immagine Linux, costruita dalla radice del repository:
 #   docker build -f deploy/api.Dockerfile .
-# Due servizi del compose la usano con due comandi diversi: le migrazioni girano una
-# volta come app_owner, poi l'API resta attiva come app_api.
+# I servizi del compose la usano con comandi diversi: le migrazioni girano una
+# volta come app_owner, i dati demo (solo nella demo) una volta come app_api,
+# poi l'API resta attiva come app_api.
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS compilazione
 WORKDIR /sorgenti
@@ -13,13 +14,16 @@ COPY src/Gestionale.Application/Gestionale.Application.csproj src/Gestionale.App
 COPY src/Gestionale.Infrastructure/Gestionale.Infrastructure.csproj src/Gestionale.Infrastructure/
 COPY src/Gestionale.Api/Gestionale.Api.csproj src/Gestionale.Api/
 COPY src/Gestionale.Migrator/Gestionale.Migrator.csproj src/Gestionale.Migrator/
+COPY src/Gestionale.Demo/Gestionale.Demo.csproj src/Gestionale.Demo/
 RUN dotnet restore src/Gestionale.Api/Gestionale.Api.csproj \
-    && dotnet restore src/Gestionale.Migrator/Gestionale.Migrator.csproj
+    && dotnet restore src/Gestionale.Migrator/Gestionale.Migrator.csproj \
+    && dotnet restore src/Gestionale.Demo/Gestionale.Demo.csproj
 
 COPY src/ src/
 COPY db/migrations/ db/migrations/
 RUN dotnet publish src/Gestionale.Api/Gestionale.Api.csproj -c Release --no-restore -o /app/api \
-    && dotnet publish src/Gestionale.Migrator/Gestionale.Migrator.csproj -c Release --no-restore -o /app/migratore
+    && dotnet publish src/Gestionale.Migrator/Gestionale.Migrator.csproj -c Release --no-restore -o /app/migratore \
+    && dotnet publish src/Gestionale.Demo/Gestionale.Demo.csproj -c Release --no-restore -o /app/demo
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app

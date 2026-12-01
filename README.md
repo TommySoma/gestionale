@@ -57,6 +57,28 @@ tests/
   Gestionale.Tests.Integration   Testcontainers + pgTAP (richiede Docker)
 ```
 
+## Demo locale
+
+Per provare il gestionale con un'azienda fittizia già piena di dati basta Docker. Dalla cartella del progetto:
+
+```
+docker compose -f deploy/docker-compose.demo.yml up -d --build
+```
+
+Il comando compila l'immagine (la prima volta richiede qualche minuto) e avvia database, migrazioni, dati demo, API su `http://localhost:5225` e un finto server di posta su `http://localhost:8025`. Le date dei dati partono dal giorno del primo avvio. Poi si avvia il client desktop (vedi [Client desktop](#client-desktop)) con l'indirizzo predefinito.
+
+| Utente | Ruolo |
+| --- | --- |
+| `titolare@termo-demo.example` | Titolare e Amministratore di sistema, con secondo fattore |
+| `ufficio@termo-demo.example` | Amministrativo |
+| `responsabile@termo-demo.example` | Responsabile tecnico |
+| `tecnico@termo-demo.example`, `tecnico2@termo-demo.example` | Tecnico |
+| `consulente@termo-demo.example` | Sola lettura |
+
+Tutti hanno la password `prova-il-gestionale`. Per il Titolare serve anche il codice a sei cifre: aggiungi a un'app di autenticazione (Google Authenticator, Microsoft Authenticator, Aegis e simili) una chiave inserita a mano, a tempo, con il segreto `DEMOGESTIONALEIMPIANTITERMICI234`.
+
+**Solo per prova:** password, chiavi e segreto della demo sono pubblici. Non inserire dati veri. Per fermare la demo `docker compose -f deploy/docker-compose.demo.yml down`; aggiungendo `-v` si cancellano anche i dati e al prossimo avvio si riparte da zero. La demo usa le stesse porte dell'ambiente di sviluppo: non si possono tenere accesi tutti e due. Le scelte sulla demo sono nell'[ADR 0011](docs/adr/0011-demo-locale-e-dati-demo.md).
+
 ## Requisiti
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download) (la versione è fissata in `global.json`)

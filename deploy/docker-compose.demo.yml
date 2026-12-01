@@ -1,0 +1,95 @@
+# Demo locale con un solo comando (ADR 0011), dalla cartella del progetto:
+#
+#   docker compose -f deploy/docker-compose.demo.yml up -d --build
+#
+# Avvia database, migrazioni, dati demo di un'azienda fittizia, API e un finto server di
+# posta. Il client desktop si collega a http://localhost:5225; le email dei promemoria si
+# leggono su http://localhost:8025. Utenti, password e segreto TOTP sono nel README.
+#
+# SOLO PER PROVA: password e chiavi qui sotto sono pubbliche. Non usare questo file per
+# dati veri. Se l'ambiente di sviluppo è acceso, fermalo prima: usano le stesse porte.
+#
+# Per fermare la demo:                  docker compose -f deploy/docker-compose.demo.yml down
+# Per ripartire da zero, dati compresi: docker compose -f deploy/docker-compose.demo.yml down -v
+
+name: gestionale-demo
+
+x-segreti-demo: &segreti-demo
+  APP_OWNER_PASSWORD: demo-owner-pubblica
+  APP_API_PASSWORD: demo-api-pubblica
+  APP_CHATBOT_PASSWORD: demo-chatbot-pubblica
+
+services:
+  db:
+    # Stessa immagine dell'ambiente di sviluppo: pgvector 0.8.7 su PostgreSQL 18.
+    image: pgvector/pgvector:0.8.7-pg18
+    restart: unless-stopped
+    environment:
+      <<: *segreti-demo
+      POSTGRES_DB: gestionale
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demo-postgres-pubblica
+    # Nessuna porta pubblicata: il database lo raggiungono solo i container della demo.
+    volumes:
+      - dati_db:/var/lib/postgresql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gestionale"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrazioni:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    image: gestionale-api:demo
+    working_dir: /app/migratore
+    entrypoint: ["dotnet", "Gestionale.Migrator.dll"]
+    environment:
+      GESTIONALE_DB_MIGRAZIONI: Host=db;Port=5432;Database=gestionale;Username=app_owner;Password=demo-owner-pubblica
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Carica l'azienda fittizia la prima volta; le volte dopo vede che c'è già ed esce.
+  dati-demo:
+    image: gestionale-api:demo
+    working_dir: /app/demo
+    entrypoint: ["dotnet", "Gestionale.Demo.dll"]
+    environment:
+      GESTIONALE_DEMO_DB: Host=db;Port=5432;Database=gestionale;Username=app_api;Password=demo-api-pubblica
+      # La stessa chiave dell'API: serve a cifrare il segreto TOTP del Titolare demo.
+      GESTIONALE_DEMO_CHIAVE_MFA: Y2hpYXZlLW1mYS1kZW1vLXB1YmJsaWNhLTMyYnl0ZSE=
+    depends_on:
+      migrazioni:
+        condition: service_completed_successfully
+
+  api:
+    image: gestionale-api:demo
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__Database: Host=db;Port=5432;Database=gestionale;Username=app_api;Password=demo-api-pubblica
+      Autenticazione__ChiaveFirma: Y2hpYXZlLWZpcm1hLWRlbW8tcHViYmxpY2Etc29sby1wZXItcHJvdmE=
+      Autenticazione__ChiaveCifraturaMfa: Y2hpYXZlLW1mYS1kZW1vLXB1YmJsaWNhLTMyYnl0ZSE=
+    ports:
+      # Anche su ::1: su Windows "localhost" prova prima IPv6 e, senza risposta, attende secondi.
+      - "127.0.0.1:5225:8080"
+      - "[::1]:5225:8080"
+    volumes:
+      - documenti:/dati/documenti
+    depends_on:
+      dati-demo:
+        condition: service_completed_successfully
+
+  # Finto server di posta (Mailpit, MIT): raccoglie le email senza spedirle.
+  # Nei dati aziendali: server "posta", porta 1025, sicurezza nessuna.
+  posta:
+    image: axllent/mailpit:v1.33.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+
+volumes:
+  dati_db:
+  documenti:

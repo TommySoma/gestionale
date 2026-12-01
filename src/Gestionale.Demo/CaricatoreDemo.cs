@@ -7,6 +7,7 @@ using Gestionale.Application.Documenti;
 using Gestionale.Application.Fgas;
 using Gestionale.Application.Impianti;
 using Gestionale.Application.Interventi;
+using Gestionale.Application.Promemoria;
 using Gestionale.Application.Rapporti;
 using Gestionale.Application.Scadenze;
 using Gestionale.Domain.Anagrafica;
@@ -15,6 +16,7 @@ using Gestionale.Domain.Dichiarazioni;
 using Gestionale.Domain.Fgas;
 using Gestionale.Domain.Impianti;
 using Gestionale.Domain.Interventi;
+using Gestionale.Domain.Promemoria;
 using Gestionale.Domain.Rapporti;
 using Gestionale.Domain.Scadenze;
 using Gestionale.Domain.Sicurezza;
@@ -27,6 +29,7 @@ using Gestionale.Infrastructure.Documenti;
 using Gestionale.Infrastructure.Fgas;
 using Gestionale.Infrastructure.Impianti;
 using Gestionale.Infrastructure.Interventi;
+using Gestionale.Infrastructure.Promemoria;
 using Gestionale.Infrastructure.Rapporti;
 using Gestionale.Infrastructure.Scadenze;
 using Gestionale.Infrastructure.Sicurezza;
@@ -72,6 +75,7 @@ public static class CaricatoreDemo
         private readonly ServizioBollini _bollini;
         private readonly ServizioFgas _fgas;
         private readonly ServizioDichiarazioni _dichiarazioni;
+        private readonly ServizioPromemoria _promemoria;
         private readonly ICifratoreSegreti _cifratore;
         private readonly HasherArgon2id _hasher = new(new ParametriArgon2());
         private readonly ElencoPasswordNote _passwordNote = new();
@@ -104,6 +108,8 @@ public static class CaricatoreDemo
                 new RepositoryDocumenti(db), new ArchivioDocumentiSuDisco(Path.Combine(Path.GetTempPath(), "gestionale-demo")), impianti);
             _dichiarazioni = new ServizioDichiarazioni(new RepositoryDichiarazioni(db), documenti, new GeneratoreDichiarazione(), orologio);
             _cifratore = new CifratoreAesGcm(chiaveMfa);
+            _promemoria = new ServizioPromemoria(
+                new RepositoryPromemoria(db), new PostinoSmtp(), new ComponitorePromemoria(), _cifratore, orologio);
             _orologio = orologio;
             _log = log;
             _ct = ct;
@@ -178,6 +184,16 @@ public static class CaricatoreDemo
                 _ufficio, VersioneDi(esito),
                 new DatiIscrizioni("Installazione e manutenzione di impianti termici", "055 000 0000", "Arezzo-Siena", "AR-000000", "Arezzo", "00000"),
                 _ct));
+
+            // Il finto server di posta della demo (Mailpit nel compose): i promemoria funzionano subito.
+            var posta = await _promemoria.SalvaParametriAsync(
+                _ufficio, null,
+                new DatiPosta("posta", 1025, SicurezzePosta.Nessuna, null, null, CredenzialiDemo.EmailAmministrativo, "Termoidraulica Valdarno (demo)"),
+                _ct);
+            if (posta is not EsitoPromemoria.Salvato)
+            {
+                throw new InvalidOperationException($"Dati demo non caricati: parametri della posta non salvati ({posta}).");
+            }
         }
 
         private string HashPassword(string email)
