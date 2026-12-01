@@ -72,6 +72,7 @@ jobs:
           vpk pack --packId Gestionale --packVersion "${{ steps.versione.outputs.valore }}" \
             --packDir pubblicato --mainExe "${{ matrix.eseguibile }}" --packTitle "Gestionale impianti" \
             --channel "${{ matrix.rid }}" --outputDir rilascio
+          ls -l rilascio
 
       - uses: actions/upload-artifact@v7
         with:
