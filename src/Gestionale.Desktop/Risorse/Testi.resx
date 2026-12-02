@@ -1506,6 +1506,33 @@
   <data name="NavDatiAziendali" xml:space="preserve">
     <value>Dati aziendali</value>
   </data>
+  <data name="GruppoLavoro" xml:space="preserve">
+    <value>Lavoro</value>
+  </data>
+  <data name="GruppoCommerciale" xml:space="preserve">
+    <value>Commerciale</value>
+  </data>
+  <data name="GruppoNormativa" xml:space="preserve">
+    <value>Catasto e normativa</value>
+  </data>
+  <data name="GruppoAzienda" xml:space="preserve">
+    <value>Azienda</value>
+  </data>
+  <data name="Altro" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="AltreAzioni" xml:space="preserve">
+    <value>Altre azioni</value>
+  </data>
+  <data name="PassoDepositata" xml:space="preserve">
+    <value>Depositata</value>
+  </data>
+  <data name="PercorsoDocumento" xml:space="preserve">
+    <value>Stato del documento</value>
+  </data>
+  <data name="DaSistemare" xml:space="preserve">
+    <value>Da sistemare</value>
+  </data>
   <data name="DatiAziendaliTitolo" xml:space="preserve">
     <value>Dati aziendali</value>
   </data>

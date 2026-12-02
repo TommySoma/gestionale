@@ -32,6 +32,13 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
 
     public string Iniziali => $"{Profilo.Nome.FirstOrDefault()}{Profilo.Cognome.FirstOrDefault()}".ToUpperInvariant();
 
+    // Gruppi della barra laterale: il titolo compare solo se il ruolo vede almeno una voce.
+    public bool VedeGruppoLavoro => VedeInterventi || VedeScadenze || VedeImpianti || VedeClienti;
+
+    public bool VedeGruppoCommerciale => VedePreventivi || VedeListino;
+
+    public bool VedeGruppoNormativa => VedeRapporti || VedeBollini || VedeInvii || VedeDichiarazioni || VedeComunicazioniFgas;
+
     public bool VedeClienti => Profilo.Ha("clienti.lettura");
 
     public bool ModificaClienti => Profilo.Ha("clienti.scrittura");

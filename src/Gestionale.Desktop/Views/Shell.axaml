@@ -8,37 +8,112 @@
     <DockPanel>
       <!-- Barra laterale: ogni area compare solo a chi ha il permesso di leggerla. -->
       <Border DockPanel.Dock="Left" Width="232" Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Bordo}" BorderThickness="0,0,1,0" Padding="12,16">
-        <StackPanel Spacing="4">
-          <StackPanel Orientation="Horizontal" Spacing="10" Height="48" Margin="12,0,0,12">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Height="48" Margin="12,0,0,12">
             <Path Classes="icona" Data="{StaticResource IconaGoccia}" Stroke="{DynamicResource Accento}" Width="24" Height="24" />
             <TextBlock Text="{x:Static r:Testi.NomeBreve}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
           </StackPanel>
-          <Button Classes="voceMenu" Classes.attiva="{Binding OggiAttivo}" Content="{x:Static r:Testi.NavOggi}" Command="{Binding ApriOggiCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding ClientiAttivo}" IsVisible="{Binding VedeClienti}"
-                  Content="{x:Static r:Testi.NavClienti}" Command="{Binding ApriClientiCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding ImpiantiAttivo}" IsVisible="{Binding VedeImpianti}"
-                  Content="{x:Static r:Testi.NavImpianti}" Command="{Binding ApriImpiantiCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding InterventiAttivo}" IsVisible="{Binding VedeInterventi}"
-                  Content="{x:Static r:Testi.NavInterventi}" Command="{Binding ApriInterventiCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding ScadenzeAttivo}" IsVisible="{Binding VedeScadenze}"
-                  Content="{x:Static r:Testi.NavScadenze}" Command="{Binding ApriScadenzeCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding PreventiviAttivo}" IsVisible="{Binding VedePreventivi}"
-                  Content="{x:Static r:Testi.NavPreventivi}" Command="{Binding ApriPreventiviCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding ListinoAttivo}" IsVisible="{Binding VedeListino}"
-                  Content="{x:Static r:Testi.NavListino}" Command="{Binding ApriListinoCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding RapportiAttivo}" IsVisible="{Binding VedeRapporti}"
-                  Content="{x:Static r:Testi.NavRapporti}" Command="{Binding ApriRapportiCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding BolliniAttivo}" IsVisible="{Binding VedeBollini}"
-                  Content="{x:Static r:Testi.NavBollini}" Command="{Binding ApriBolliniCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding InviiAttivo}" IsVisible="{Binding VedeInvii}"
-                  Content="{x:Static r:Testi.NavInvii}" Command="{Binding ApriInviiCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding FgasAttivo}" IsVisible="{Binding VedeComunicazioniFgas}"
-                  Content="{x:Static r:Testi.NavBancaDatiFgas}" Command="{Binding ApriComunicazioniFgasCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding DichiarazioniAttivo}" IsVisible="{Binding VedeDichiarazioni}"
-                  Content="{x:Static r:Testi.NavDichiarazioni}" Command="{Binding ApriDichiarazioniCommand}" />
-          <Button Classes="voceMenu" Classes.attiva="{Binding AziendaAttivo}" IsVisible="{Binding VedeAzienda}"
-                  Content="{x:Static r:Testi.NavDatiAziendali}" Command="{Binding ApriDatiAziendaliCommand}" />
-        </StackPanel>
+          <!-- Voci raggruppate per area; con molti gruppi su uno schermo basso la lista scorre. -->
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="2">
+            <Button Classes="voceMenu" Classes.attiva="{Binding OggiAttivo}" Command="{Binding ApriOggiCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavOggi}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaOggi}" />
+                <TextBlock Text="{x:Static r:Testi.NavOggi}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="titoloGruppo" IsVisible="{Binding VedeGruppoLavoro}" Text="{x:Static r:Testi.GruppoLavoro}" />
+            <Button Classes="voceMenu" Classes.attiva="{Binding InterventiAttivo}" IsVisible="{Binding VedeInterventi}" Command="{Binding ApriInterventiCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavInterventi}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaInterventi}" />
+                <TextBlock Text="{x:Static r:Testi.NavInterventi}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding ScadenzeAttivo}" IsVisible="{Binding VedeScadenze}" Command="{Binding ApriScadenzeCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavScadenze}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaScadenze}" />
+                <TextBlock Text="{x:Static r:Testi.NavScadenze}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding ImpiantiAttivo}" IsVisible="{Binding VedeImpianti}" Command="{Binding ApriImpiantiCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavImpianti}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaImpianti}" />
+                <TextBlock Text="{x:Static r:Testi.NavImpianti}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding ClientiAttivo}" IsVisible="{Binding VedeClienti}" Command="{Binding ApriClientiCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavClienti}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaClienti}" />
+                <TextBlock Text="{x:Static r:Testi.NavClienti}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="titoloGruppo" IsVisible="{Binding VedeGruppoCommerciale}" Text="{x:Static r:Testi.GruppoCommerciale}" />
+            <Button Classes="voceMenu" Classes.attiva="{Binding PreventiviAttivo}" IsVisible="{Binding VedePreventivi}" Command="{Binding ApriPreventiviCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavPreventivi}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaPreventivi}" />
+                <TextBlock Text="{x:Static r:Testi.NavPreventivi}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding ListinoAttivo}" IsVisible="{Binding VedeListino}" Command="{Binding ApriListinoCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavListino}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaListino}" />
+                <TextBlock Text="{x:Static r:Testi.NavListino}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="titoloGruppo" IsVisible="{Binding VedeGruppoNormativa}" Text="{x:Static r:Testi.GruppoNormativa}" />
+            <Button Classes="voceMenu" Classes.attiva="{Binding RapportiAttivo}" IsVisible="{Binding VedeRapporti}" Command="{Binding ApriRapportiCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavRapporti}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaRapporti}" />
+                <TextBlock Text="{x:Static r:Testi.NavRapporti}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding BolliniAttivo}" IsVisible="{Binding VedeBollini}" Command="{Binding ApriBolliniCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavBollini}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaBollini}" />
+                <TextBlock Text="{x:Static r:Testi.NavBollini}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding InviiAttivo}" IsVisible="{Binding VedeInvii}" Command="{Binding ApriInviiCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavInvii}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaInvii}" />
+                <TextBlock Text="{x:Static r:Testi.NavInvii}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding DichiarazioniAttivo}" IsVisible="{Binding VedeDichiarazioni}" Command="{Binding ApriDichiarazioniCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavDichiarazioni}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaDichiarazioni}" />
+                <TextBlock Text="{x:Static r:Testi.NavDichiarazioni}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button Classes="voceMenu" Classes.attiva="{Binding FgasAttivo}" IsVisible="{Binding VedeComunicazioniFgas}" Command="{Binding ApriComunicazioniFgasCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavBancaDatiFgas}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaFgas}" />
+                <TextBlock Text="{x:Static r:Testi.NavBancaDatiFgas}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <TextBlock Classes="titoloGruppo" IsVisible="{Binding VedeAzienda}" Text="{x:Static r:Testi.GruppoAzienda}" />
+            <Button Classes="voceMenu" Classes.attiva="{Binding AziendaAttivo}" IsVisible="{Binding VedeAzienda}" Command="{Binding ApriDatiAziendaliCommand}"
+                    AutomationProperties.Name="{x:Static r:Testi.NavDatiAziendali}">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <Path Classes="icona" Data="{StaticResource IconaAzienda}" />
+                <TextBlock Text="{x:Static r:Testi.NavDatiAziendali}" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
       </Border>
 
       <!-- Barra superiore: ricerca globale e utente. -->
