@@ -217,6 +217,8 @@ public partial class RigaModificabile : ObservableObject
 /// <summary>Chiusura: esito, note e righe insieme, in una sola operazione sul server.</summary>
 public partial class ChiusuraInterventoViewModel : DialogoViewModel
 {
+    public override bool Laterale => true;
+
     private readonly Intervento _intervento;
     private readonly Action<Guid?> _salvato;
     private Guid? _rapportoId;

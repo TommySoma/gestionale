@@ -6,6 +6,7 @@
         x:DataType="vm:MainViewModel"
         Width="1280" Height="800" MinWidth="960" MinHeight="640"
         WindowStartupLocation="CenterScreen"
+        Icon="avares://Gestionale.Desktop/Assets/icona.ico"
         Title="{x:Static r:Testi.TitoloApplicazione}">
   <ContentControl Content="{Binding Pagina}" />
 </Window>

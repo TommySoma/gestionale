@@ -72,10 +72,13 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
     public partial ViewModelBase? Contenuto { get; set; }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HaDialogo))]
+    [NotifyPropertyChangedFor(nameof(HaDialogo), nameof(DialogoLaterale))]
     public partial ViewModelBase? Dialogo { get; set; }
 
     public bool HaDialogo => Dialogo is not null;
+
+    /// <summary>Il dialogo aperto va nel pannello a destra invece che al centro.</summary>
+    public bool DialogoLaterale => Dialogo is DialogoViewModel { Laterale: true };
 
     [ObservableProperty]
     public partial bool OggiAttivo { get; set; }

@@ -12,7 +12,7 @@ public sealed record RigaOggiIntervento(Guid Id, string Orario, string Titolo, s
 /// La pagina iniziale: gli interventi di oggi, le scadenze scadute o della
 /// settimana e i preventivi in attesa di risposta. Ognuno vede solo ciò che i
 /// suoi permessi gli mostrano (il Tecnico i propri interventi e impianti).
-/// Rapporti da trasmettere e bollini arrivano con M4.
+/// In alto i numeri chiave, ognuno porta alla sua lista.
 /// </summary>
 public partial class OggiViewModel(ShellViewModel shell) : ViewModelBase
 {
@@ -37,12 +37,7 @@ public partial class OggiViewModel(ShellViewModel shell) : ViewModelBase
 
     /// <summary>Rapporti non ancora trasmessi al SIERT, dalla bozza allo scartato.</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ConteggioRapporti))]
     public partial int RapportiDaTrasmettere { get; set; }
-
-    public string ConteggioRapporti => RapportiDaTrasmettere == 1
-        ? Testi.OggiUnRapportoDaTrasmettere
-        : string.Format(CultureInfo.CurrentCulture, Testi.OggiRapportiDaTrasmettere, RapportiDaTrasmettere);
 
     [RelayCommand]
     private Task ApriRapportiAsync() => shell.ApriRapportiAsync();
@@ -93,7 +88,17 @@ public partial class OggiViewModel(ShellViewModel shell) : ViewModelBase
         ? Testi.OggiUnoDaPianificare
         : string.Format(CultureInfo.CurrentCulture, Testi.OggiDaPianificare, DaPianificare);
 
-    public string ConteggioPreventivi => string.Format(CultureInfo.CurrentCulture, Testi.OggiPreventiviInAttesa, PreventiviInAttesa, PreventiviScaduti);
+    /// <summary>Gli interventi di oggi senza gli annullati.</summary>
+    public int InterventiOggi => Interventi.Count;
+
+    public bool CiSonoScadute => ScaduteTotali > 0;
+
+    public string SottotitoloInterventi => !PianificaInterventi ? string.Empty
+        : DaPianificare == 0 ? Testi.OggiNessunoDaPianificare : ConteggioDaPianificare;
+
+    public string SottotitoloScadute => string.Format(CultureInfo.CurrentCulture, Testi.OggiEntroSettimana, ScadenzeTotali - ScaduteTotali);
+
+    public string SottotitoloPreventivi => string.Format(CultureInfo.CurrentCulture, Testi.OggiValiditaScaduta, PreventiviScaduti);
 
     public async Task CaricaAsync()
     {
@@ -152,7 +157,8 @@ public partial class OggiViewModel(ShellViewModel shell) : ViewModelBase
         foreach (var nome in new[]
         {
             nameof(SenzaInterventi), nameof(SenzaScadenze), nameof(AltreScadenze),
-            nameof(ConteggioScadenze), nameof(ConteggioDaPianificare), nameof(ConteggioPreventivi),
+            nameof(ConteggioScadenze), nameof(ConteggioDaPianificare), nameof(InterventiOggi),
+            nameof(CiSonoScadute), nameof(SottotitoloInterventi), nameof(SottotitoloScadute), nameof(SottotitoloPreventivi),
         })
         {
             OnPropertyChanged(nome);

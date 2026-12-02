@@ -11,6 +11,8 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <!-- Richiesto dal codice generato per le chiamate al portachiavi di sistema (LibraryImport). -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Icona dell'eseguibile su Windows; Velopack usa icona.ico e icona.icns per gli installer. -->
+    <ApplicationIcon>Assets/icona.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -21,6 +23,11 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Net.Codecrete.QrCodeGenerator" />
     <PackageReference Include="Velopack" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Icona della finestra, dalla stessa sorgente Assets/icona.svg. -->
+    <AvaloniaResource Include="Assets/icona.ico" />
   </ItemGroup>
 
   <ItemGroup>

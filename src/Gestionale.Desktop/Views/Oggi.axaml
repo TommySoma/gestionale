@@ -16,6 +16,50 @@
         <TextBlock Text="{Binding Errore}" />
       </Border>
 
+      <!-- Numeri chiave: ognuno apre la lista che lo spiega. -->
+      <UniformGrid Rows="1" ColumnSpacing="16" AutomationProperties.Name="{x:Static r:Testi.NumeriChiave}">
+        <Button Classes="numeroChiave" IsVisible="{Binding VedeInterventi}" Command="{Binding ApriCalendarioCommand}">
+          <StackPanel Spacing="2">
+            <DockPanel>
+              <Path DockPanel.Dock="Right" Classes="icona" Data="{StaticResource IconaInterventi}" Width="18" Height="18" />
+              <TextBlock Classes="secondario" FontSize="13" FontWeight="SemiBold" Text="{x:Static r:Testi.NumeroInterventiOggi}" />
+            </DockPanel>
+            <TextBlock Classes="cifra" Text="{Binding InterventiOggi}" />
+            <TextBlock Classes="secondario" FontSize="12" TextTrimming="CharacterEllipsis" Text="{Binding SottotitoloInterventi}" />
+          </StackPanel>
+        </Button>
+        <Button Classes="numeroChiave" Classes.attenzione="{Binding CiSonoScadute}" IsVisible="{Binding VedeScadenze}" Command="{Binding ApriScadenzeCommand}">
+          <StackPanel Spacing="2">
+            <DockPanel>
+              <Path DockPanel.Dock="Right" Classes="icona" Data="{StaticResource IconaAvviso}" Width="18" Height="18" />
+              <TextBlock Classes="secondario" FontSize="13" FontWeight="SemiBold" Text="{x:Static r:Testi.NumeroScadute}" />
+            </DockPanel>
+            <TextBlock Classes="cifra" Text="{Binding ScaduteTotali}" />
+            <TextBlock Classes="secondario" FontSize="12" TextTrimming="CharacterEllipsis" Text="{Binding SottotitoloScadute}" />
+          </StackPanel>
+        </Button>
+        <Button Classes="numeroChiave" IsVisible="{Binding VedeRapporti}" Command="{Binding ApriRapportiCommand}">
+          <StackPanel Spacing="2">
+            <DockPanel>
+              <Path DockPanel.Dock="Right" Classes="icona" Data="{StaticResource IconaRapporti}" Width="18" Height="18" />
+              <TextBlock Classes="secondario" FontSize="13" FontWeight="SemiBold" Text="{x:Static r:Testi.NumeroRapporti}" />
+            </DockPanel>
+            <TextBlock Classes="cifra" Text="{Binding RapportiDaTrasmettere}" />
+            <TextBlock Classes="secondario" FontSize="12" TextTrimming="CharacterEllipsis" Text="{x:Static r:Testi.OggiAlSiert}" />
+          </StackPanel>
+        </Button>
+        <Button Classes="numeroChiave" IsVisible="{Binding VedePreventivi}" Command="{Binding ApriPreventiviCommand}">
+          <StackPanel Spacing="2">
+            <DockPanel>
+              <Path DockPanel.Dock="Right" Classes="icona" Data="{StaticResource IconaPreventivi}" Width="18" Height="18" />
+              <TextBlock Classes="secondario" FontSize="13" FontWeight="SemiBold" Text="{x:Static r:Testi.NumeroPreventivi}" />
+            </DockPanel>
+            <TextBlock Classes="cifra" Text="{Binding PreventiviInAttesa}" />
+            <TextBlock Classes="secondario" FontSize="12" TextTrimming="CharacterEllipsis" Text="{Binding SottotitoloPreventivi}" />
+          </StackPanel>
+        </Button>
+      </UniformGrid>
+
       <Grid ColumnDefinitions="3*,20,2*">
         <!-- Interventi di oggi, in ordine di orario -->
         <Border Grid.Column="0" Classes="scheda" VerticalAlignment="Top" IsVisible="{Binding VedeInterventi}">
@@ -25,7 +69,13 @@
               <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.InterventiDiOggi}" VerticalAlignment="Center" />
             </DockPanel>
             <Border Height="1" Background="{DynamicResource Divisore}" />
-            <TextBlock Classes="secondario" FontSize="14" Margin="20,16" IsVisible="{Binding SenzaInterventi}" Text="{x:Static r:Testi.NessunInterventoOggi}" />
+            <StackPanel Margin="20,28" Spacing="8" HorizontalAlignment="Center" IsVisible="{Binding SenzaInterventi}">
+              <Border Classes="cerchioVuoto">
+                <Path Classes="icona" Data="{StaticResource IconaInterventi}" />
+              </Border>
+              <TextBlock FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" Text="{x:Static r:Testi.NessunInterventoOggi}" />
+              <TextBlock Classes="secondario" FontSize="13" MaxWidth="360" TextWrapping="Wrap" TextAlignment="Center" Text="{x:Static r:Testi.OggiNessunInterventoSuggerimento}" />
+            </StackPanel>
             <ItemsControl ItemsSource="{Binding Interventi}">
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:RigaOggiIntervento">
@@ -60,8 +110,14 @@
                 <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.NavScadenze}" VerticalAlignment="Center" />
               </DockPanel>
               <Border Height="1" Background="{DynamicResource Divisore}" />
-              <TextBlock Classes="secondario" FontSize="14" Margin="20,12,20,4" TextWrapping="Wrap" Text="{Binding ConteggioScadenze}" />
-              <TextBlock Classes="secondario" FontSize="14" Margin="20,4,20,16" IsVisible="{Binding SenzaScadenze}" Text="{x:Static r:Testi.NessunaScadenzaSettimana}" TextWrapping="Wrap" />
+              <TextBlock Classes="secondario" FontSize="14" Margin="20,12,20,4" TextWrapping="Wrap" IsVisible="{Binding !SenzaScadenze}" Text="{Binding ConteggioScadenze}" />
+              <StackPanel Margin="20,12,20,24" Spacing="8" HorizontalAlignment="Center" IsVisible="{Binding SenzaScadenze}">
+                <Border Classes="cerchioVuoto">
+                  <Path Classes="icona" Data="{StaticResource IconaOk}" />
+                </Border>
+                <TextBlock FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Text="{x:Static r:Testi.NessunaScadenzaSettimana}" />
+                <TextBlock Classes="secondario" FontSize="13" TextWrapping="Wrap" TextAlignment="Center" Text="{x:Static r:Testi.OggiNessunaScadenzaSuggerimento}" />
+              </StackPanel>
               <ItemsControl ItemsSource="{Binding Scadenze}">
                 <ItemsControl.ItemTemplate>
                   <DataTemplate x:DataType="vm:RigaScadenza">
@@ -91,28 +147,6 @@
               </ItemsControl>
               <Button Classes="collegamento" Margin="20,12" HorizontalAlignment="Left" IsVisible="{Binding AltreScadenze}"
                       Content="{x:Static r:Testi.VediTutteLeScadenze}" Command="{Binding ApriScadenzeCommand}" />
-            </StackPanel>
-          </Border>
-
-          <!-- Preventivi in attesa di risposta -->
-          <Border Classes="scheda" Padding="20,16" IsVisible="{Binding VedePreventivi}">
-            <StackPanel Spacing="8">
-              <DockPanel>
-                <Button DockPanel.Dock="Right" Classes="collegamento" Content="{x:Static r:Testi.ApriPreventivi}" Command="{Binding ApriPreventiviCommand}" />
-                <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.PreventiviTitolo}" VerticalAlignment="Center" />
-              </DockPanel>
-              <TextBlock FontSize="14" TextWrapping="Wrap" Text="{Binding ConteggioPreventivi}" />
-            </StackPanel>
-          </Border>
-
-          <!-- Rapporti di controllo non ancora trasmessi al SIERT -->
-          <Border Classes="scheda" Padding="20,16" IsVisible="{Binding VedeRapporti}">
-            <StackPanel Spacing="8">
-              <DockPanel>
-                <Button DockPanel.Dock="Right" Classes="collegamento" Content="{x:Static r:Testi.ApriRapporti}" Command="{Binding ApriRapportiCommand}" />
-                <TextBlock Classes="titoloSezione" Text="{x:Static r:Testi.RapportiTitolo}" VerticalAlignment="Center" />
-              </DockPanel>
-              <TextBlock FontSize="14" TextWrapping="Wrap" Text="{Binding ConteggioRapporti}" />
             </StackPanel>
           </Border>
         </StackPanel>

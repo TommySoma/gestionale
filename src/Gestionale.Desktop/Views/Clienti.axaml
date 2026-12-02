@@ -63,7 +63,7 @@
         <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource Bordo}" />
         <Panel>
           <TextBlock Classes="secondario" FontSize="14" Margin="16,24" HorizontalAlignment="Center" IsVisible="{Binding Vuoto}" Text="{Binding MessaggioVuoto}" />
-          <ListBox ItemsSource="{Binding Righe}" Background="Transparent" AutomationProperties.Name="{x:Static r:Testi.ClientiTitolo}">
+          <ListBox Classes="tabella" ItemsSource="{Binding Righe}" Background="Transparent" AutomationProperties.Name="{x:Static r:Testi.ClientiTitolo}">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:RigaCliente">
                 <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="44"

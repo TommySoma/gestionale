@@ -41,7 +41,7 @@
         <Panel>
           <TextBlock Classes="secondario" FontSize="14" Margin="16,24" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"
                      IsVisible="{Binding Vuoto}" Text="{x:Static r:Testi.NessunaDichiarazione}" />
-          <ListBox ItemsSource="{Binding Righe}" Background="Transparent" AutomationProperties.Name="{x:Static r:Testi.DichiarazioniTitolo}">
+          <ListBox Classes="tabella" ItemsSource="{Binding Righe}" Background="Transparent" AutomationProperties.Name="{x:Static r:Testi.DichiarazioniTitolo}">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:RigaElencoDichiarazione">
                 <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="44"
