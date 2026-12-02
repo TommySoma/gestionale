@@ -7,11 +7,11 @@
   <Panel>
     <DockPanel>
       <!-- Barra laterale: ogni area compare solo a chi ha il permesso di leggerla. -->
-      <Border DockPanel.Dock="Left" Width="232" Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Bordo}" BorderThickness="0,0,1,0" Padding="12,16">
+      <Border DockPanel.Dock="Left" Width="232" Classes="barraLaterale" Padding="12,16">
         <DockPanel>
           <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Height="48" Margin="12,0,0,12">
-            <Path Classes="icona" Data="{StaticResource IconaFiamma}" Stroke="{DynamicResource Accento}" Width="24" Height="24" />
-            <TextBlock Text="{x:Static r:Testi.NomeBreve}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
+            <Path Classes="icona logo" Data="{StaticResource IconaFiamma}" Width="24" Height="24" />
+            <TextBlock Classes="nomeProdotto" Text="{x:Static r:Testi.NomeBreve}" FontSize="17" FontWeight="Bold" VerticalAlignment="Center" />
           </StackPanel>
           <!-- Voci raggruppate per area; con molti gruppi su uno schermo basso la lista scorre. -->
           <ScrollViewer HorizontalScrollBarVisibility="Disabled">
@@ -124,7 +124,7 @@
               <TextBlock Text="{Binding NomeUtente}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Right" />
               <TextBlock Text="{Binding Ruolo}" FontSize="12" Foreground="{DynamicResource TestoSecondario}" HorizontalAlignment="Right" />
             </StackPanel>
-            <Button Width="40" Height="40" MinHeight="40" Padding="0" CornerRadius="20" Classes="primario"
+            <Button Width="40" Height="40" MinHeight="40" Padding="0" CornerRadius="20" Classes="primario avatar"
                     Content="{Binding Iniziali}" AutomationProperties.Name="{x:Static r:Testi.MenuUtente}">
               <Button.Flyout>
                 <MenuFlyout>

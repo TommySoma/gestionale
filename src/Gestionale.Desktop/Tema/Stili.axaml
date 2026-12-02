@@ -7,7 +7,7 @@
   <Styles.Resources>
     <ResourceDictionary>
       <!-- Accento per i controlli Fluent: stesso blu petrolio, con le gradazioni esplicite. -->
-      <Color x:Key="SystemAccentColor">#0B5C6B</Color>
+      <Color x:Key="SystemAccentColor">#16325C</Color>
       <Color x:Key="SystemAccentColorDark1">#084652</Color>
       <Color x:Key="SystemAccentColorDark2">#06343D</Color>
       <Color x:Key="SystemAccentColorDark3">#042329</Color>
@@ -22,19 +22,19 @@
 
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="Accento" Color="#0B5C6B" />
-          <SolidColorBrush x:Key="AccentoScuro" Color="#084652" />
-          <SolidColorBrush x:Key="AccentoTenue" Color="#E6F0F2" />
-          <SolidColorBrush x:Key="AccentoDisabilitato" Color="#9BB9BF" />
+          <SolidColorBrush x:Key="Accento" Color="#16325C" />
+          <SolidColorBrush x:Key="AccentoScuro" Color="#0E2142" />
+          <SolidColorBrush x:Key="AccentoTenue" Color="#E9EEF7" />
+          <SolidColorBrush x:Key="AccentoDisabilitato" Color="#A9B6CC" />
           <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Sfondo" Color="#F4F6F7" />
+          <SolidColorBrush x:Key="Sfondo" Color="#F4F6FA" />
           <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Bordo" Color="#DCE1E4" />
-          <SolidColorBrush x:Key="BordoCampo" Color="#C9D0D4" />
-          <SolidColorBrush x:Key="Divisore" Color="#EEF1F3" />
-          <SolidColorBrush x:Key="Testo" Color="#172026" />
-          <SolidColorBrush x:Key="TestoSecondario" Color="#55626B" />
-          <SolidColorBrush x:Key="TestoTenue" Color="#66727A" />
+          <SolidColorBrush x:Key="Bordo" Color="#E1E6EE" />
+          <SolidColorBrush x:Key="BordoCampo" Color="#CDD4DF" />
+          <SolidColorBrush x:Key="Divisore" Color="#EDF0F5" />
+          <SolidColorBrush x:Key="Testo" Color="#121A2B" />
+          <SolidColorBrush x:Key="TestoSecondario" Color="#526075" />
+          <SolidColorBrush x:Key="TestoTenue" Color="#68768A" />
           <SolidColorBrush x:Key="TestoDistintivo" Color="#3D4950" />
           <SolidColorBrush x:Key="Errore" Color="#B42318" />
           <SolidColorBrush x:Key="ErroreTenue" Color="#FEF3F2" />
@@ -46,22 +46,30 @@
           <SolidColorBrush x:Key="AttenzioneTenue" Color="#FFFAEB" />
           <SolidColorBrush x:Key="AttenzioneBordo" Color="#FEDF89" />
           <SolidColorBrush x:Key="Velo" Color="#7A172026" />
+          <!-- Proposta premium: blu notte primario, petrolio secondario, oro terziario (5-10%). -->
+          <SolidColorBrush x:Key="Secondario" Color="#0E7C86" />
+          <SolidColorBrush x:Key="SecondarioTenue" Color="#E3F3F4" />
+          <SolidColorBrush x:Key="Terziario" Color="#C9972F" />
+          <SolidColorBrush x:Key="SfondoBarra" Color="#0F1F3A" />
+          <SolidColorBrush x:Key="TestoBarra" Color="#D5DEEC" />
+          <SolidColorBrush x:Key="TestoBarraTenue" Color="#8394B0" />
+          <SolidColorBrush x:Key="VoceBarraAttiva" Color="#1C335C" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <!-- Sul fondo scuro l'accento si schiarisce e il testo sopra diventa scuro. -->
-          <SolidColorBrush x:Key="Accento" Color="#4FB0C1" />
-          <SolidColorBrush x:Key="AccentoScuro" Color="#7CC8D4" />
-          <SolidColorBrush x:Key="AccentoTenue" Color="#16353B" />
-          <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2E4A50" />
-          <SolidColorBrush x:Key="TestoSuAccento" Color="#06232A" />
-          <SolidColorBrush x:Key="Sfondo" Color="#0F1417" />
-          <SolidColorBrush x:Key="Superficie" Color="#171E22" />
-          <SolidColorBrush x:Key="Bordo" Color="#2A343A" />
-          <SolidColorBrush x:Key="BordoCampo" Color="#3A464D" />
-          <SolidColorBrush x:Key="Divisore" Color="#242D33" />
-          <SolidColorBrush x:Key="Testo" Color="#E6EBEE" />
-          <SolidColorBrush x:Key="TestoSecondario" Color="#A3B0B8" />
-          <SolidColorBrush x:Key="TestoTenue" Color="#8D9AA2" />
+          <SolidColorBrush x:Key="Accento" Color="#8FB3F5" />
+          <SolidColorBrush x:Key="AccentoScuro" Color="#B5CDFA" />
+          <SolidColorBrush x:Key="AccentoTenue" Color="#18264A" />
+          <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2C3A5A" />
+          <SolidColorBrush x:Key="TestoSuAccento" Color="#0A1224" />
+          <SolidColorBrush x:Key="Sfondo" Color="#0A0F1C" />
+          <SolidColorBrush x:Key="Superficie" Color="#111829" />
+          <SolidColorBrush x:Key="Bordo" Color="#1F2A40" />
+          <SolidColorBrush x:Key="BordoCampo" Color="#2E3B55" />
+          <SolidColorBrush x:Key="Divisore" Color="#1A2337" />
+          <SolidColorBrush x:Key="Testo" Color="#E7ECF5" />
+          <SolidColorBrush x:Key="TestoSecondario" Color="#A3AEC2" />
+          <SolidColorBrush x:Key="TestoTenue" Color="#8B97AD" />
           <SolidColorBrush x:Key="TestoDistintivo" Color="#C5CFD5" />
           <SolidColorBrush x:Key="Errore" Color="#F97066" />
           <SolidColorBrush x:Key="ErroreTenue" Color="#3A1715" />
@@ -73,6 +81,13 @@
           <SolidColorBrush x:Key="AttenzioneTenue" Color="#33260C" />
           <SolidColorBrush x:Key="AttenzioneBordo" Color="#7A4E0E" />
           <SolidColorBrush x:Key="Velo" Color="#B3000000" />
+          <SolidColorBrush x:Key="Secondario" Color="#4CC3C9" />
+          <SolidColorBrush x:Key="SecondarioTenue" Color="#10302F" />
+          <SolidColorBrush x:Key="Terziario" Color="#E6B85C" />
+          <SolidColorBrush x:Key="SfondoBarra" Color="#060A14" />
+          <SolidColorBrush x:Key="TestoBarra" Color="#C9D3E4" />
+          <SolidColorBrush x:Key="TestoBarraTenue" Color="#6F7D96" />
+          <SolidColorBrush x:Key="VoceBarraAttiva" Color="#15213A" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
 
@@ -582,5 +597,80 @@
   <Style Selector="Button.voceCalendario.completato">
     <Setter Property="Background" Value="{DynamicResource SuccessoTenue}" />
     <Setter Property="BorderBrush" Value="{DynamicResource SuccessoBordo}" />
+  </Style>
+
+  <!-- Proposta premium: barra laterale blu notte, schede con ombra leggera, oro solo sui dettagli. -->
+  <Style Selector="Border.scheda">
+    <Setter Property="BorderBrush" Value="{DynamicResource Bordo}" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #0F1F3A0F, 0 6 16 0 #0F1F3A0A" />
+  </Style>
+  <Style Selector="Button.numeroChiave">
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BorderThickness" Value="1,1,1,1" />
+  </Style>
+  <Style Selector="Button.numeroChiave TextBlock.cifra">
+    <Setter Property="FontSize" Value="32" />
+    <Setter Property="FontWeight" Value="Bold" />
+    <Setter Property="Foreground" Value="{DynamicResource Accento}" />
+  </Style>
+  <Style Selector="Button.numeroChiave Path.icona">
+    <Setter Property="Stroke" Value="{DynamicResource Secondario}" />
+  </Style>
+  <Style Selector="Button.collegamento">
+    <Setter Property="Foreground" Value="{DynamicResource Secondario}" />
+  </Style>
+  <Style Selector="Button.collegamento:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SecondarioTenue}" />
+    <Setter Property="Foreground" Value="{DynamicResource Secondario}" />
+  </Style>
+  <Style Selector="TextBlock.titolo2">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="Border.barraLaterale">
+    <Setter Property="Background" Value="{DynamicResource SfondoBarra}" />
+  </Style>
+  <Style Selector="Border.barraLaterale Path.logo">
+    <Setter Property="Stroke" Value="{DynamicResource Terziario}" />
+  </Style>
+  <Style Selector="Border.barraLaterale TextBlock.nomeProdotto">
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="LetterSpacing" Value="0.5" />
+  </Style>
+  <Style Selector="Border.barraLaterale TextBlock.titoloGruppo">
+    <Setter Property="Foreground" Value="{DynamicResource TestoBarraTenue}" />
+    <Setter Property="LetterSpacing" Value="0.8" />
+  </Style>
+  <Style Selector="Border.barraLaterale Button.voceMenu">
+    <Setter Property="Foreground" Value="{DynamicResource TestoBarra}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="Border.barraLaterale Button.voceMenu:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource VoceBarraAttiva}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Border.barraLaterale Button.voceMenu Path.icona">
+    <Setter Property="Stroke" Value="{DynamicResource TestoBarraTenue}" />
+  </Style>
+  <Style Selector="Border.barraLaterale Button.voceMenu.attiva">
+    <Setter Property="Background" Value="{DynamicResource VoceBarraAttiva}" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Terziario}" />
+  </Style>
+  <Style Selector="Border.barraLaterale Button.voceMenu.attiva Path.icona">
+    <Setter Property="Stroke" Value="{DynamicResource Terziario}" />
+  </Style>
+  <Style Selector="Button.avatar">
+    <Setter Property="BorderBrush" Value="{DynamicResource Terziario}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Button.numeroChiave.attenzione TextBlock.cifra">
+    <Setter Property="Foreground" Value="{DynamicResource Attenzione}" />
+  </Style>
+  <Style Selector="Button.numeroChiave.attenzione Path.icona">
+    <Setter Property="Stroke" Value="{DynamicResource Attenzione}" />
   </Style>
 </Styles>
