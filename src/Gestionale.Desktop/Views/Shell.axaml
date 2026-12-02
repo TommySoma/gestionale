@@ -142,14 +142,52 @@
               </Button.Flyout>
             </Button>
           </StackPanel>
-          <TextBox Classes="ricercaGlobale" Width="520" MinHeight="40" HorizontalAlignment="Left" VerticalAlignment="Center" IsEnabled="False"
-                   PlaceholderText="{x:Static r:Testi.CercaGlobale}" ToolTip.Tip="{Binding EtichettaRicerca}"
-                   AutomationProperties.Name="{x:Static r:Testi.CercaGlobale}" />
+          <TextBox x:Name="CampoRicerca" Classes="ricercaGlobale" Width="520" MinHeight="40" HorizontalAlignment="Left" VerticalAlignment="Center"
+                   IsEnabled="{Binding Ricerca.Attiva}" Text="{Binding Ricerca.Testo}" PlaceholderText="{Binding Ricerca.Suggerimento}"
+                   AutomationProperties.Name="{Binding Ricerca.Suggerimento}">
+            <TextBox.InnerLeftContent>
+              <Path Classes="icona" Data="{StaticResource IconaCerca}" Width="16" Height="16" Margin="12,0,0,0" />
+            </TextBox.InnerLeftContent>
+            <TextBox.KeyBindings>
+              <KeyBinding Gesture="Enter" Command="{Binding Ricerca.ApriPrimoCommand}" />
+              <KeyBinding Gesture="Escape" Command="{Binding Ricerca.ChiudiCommand}" />
+            </TextBox.KeyBindings>
+          </TextBox>
         </DockPanel>
       </Border>
 
       <ContentControl Content="{Binding Contenuto}" />
     </DockPanel>
+
+    <!-- Risultati della ricerca globale, sotto la casella e sopra la pagina. -->
+    <Border Classes="scheda risultatiRicerca" Margin="256,58,0,0" Width="520" MaxHeight="520" HorizontalAlignment="Left" VerticalAlignment="Top"
+            IsVisible="{Binding Ricerca.Aperta}">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Bottom" Classes="secondario" FontSize="12" Margin="16,8,16,10" Text="{x:Static r:Testi.RicercaTasti}" />
+        <Border DockPanel.Dock="Bottom" Height="1" Background="{DynamicResource Divisore}" />
+        <StackPanel DockPanel.Dock="Top">
+          <TextBlock Classes="secondario" FontSize="14" Margin="16,16" TextWrapping="Wrap" IsVisible="{Binding Ricerca.Vuota}" Text="{Binding Ricerca.MessaggioVuoto}" />
+          <TextBlock Foreground="{DynamicResource Errore}" FontSize="14" Margin="16,12" TextWrapping="Wrap" IsVisible="{Binding Ricerca.Errore, Converter={x:Static ObjectConverters.IsNotNull}}" Text="{Binding Ricerca.Errore}" />
+        </StackPanel>
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding Ricerca.Risultati}" Margin="0,4">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:RisultatoRicerca">
+                <StackPanel>
+                  <TextBlock Classes="titoloGruppo" Margin="16,10,16,4" IsVisible="{Binding PrimoDelGruppo}" Text="{Binding Gruppo}" />
+                  <Button Classes="rigaRicerca" Command="{Binding $parent[UserControl].((vm:ShellViewModel)DataContext).Ricerca.ApriCommand}" CommandParameter="{Binding}">
+                    <StackPanel Spacing="2">
+                      <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" TextTrimming="CharacterEllipsis" Text="{Binding Titolo}" />
+                      <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
+                    </StackPanel>
+                  </Button>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
 
     <!-- Dialogo sopra il contenuto, con lo sfondo velato: al centro, oppure a destra a tutta altezza per i moduli lunghi. -->
     <Border Background="{DynamicResource Velo}" IsVisible="{Binding HaDialogo}">

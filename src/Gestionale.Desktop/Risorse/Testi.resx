@@ -1497,9 +1497,6 @@
   <data name="ApriPreventivi" xml:space="preserve">
     <value>Apri</value>
   </data>
-  <data name="RicercaGlobaleInArrivo" xml:space="preserve">
-    <value>La ricerca in tutto il gestionale arriverà più avanti: per ora cerca dentro ogni elenco.</value>
-  </data>
   <data name="NavDatiAziendali" xml:space="preserve">
     <value>Dati aziendali</value>
   </data>
@@ -2912,5 +2909,29 @@
   </data>
   <data name="OggiNessunaScadenzaSuggerimento" xml:space="preserve">
     <value>Tutti gli impianti sono in regola per questa settimana.</value>
+  </data>
+  <data name="RicercaCerca" xml:space="preserve">
+    <value>Cerca {0}…</value>
+  </data>
+  <data name="RicercaClienti" xml:space="preserve">
+    <value>clienti</value>
+  </data>
+  <data name="RicercaImpianti" xml:space="preserve">
+    <value>impianti</value>
+  </data>
+  <data name="RicercaPreventivi" xml:space="preserve">
+    <value>preventivi</value>
+  </data>
+  <data name="RicercaE" xml:space="preserve">
+    <value>e</value>
+  </data>
+  <data name="RicercaNonDisponibile" xml:space="preserve">
+    <value>Ricerca non disponibile per il tuo ruolo</value>
+  </data>
+  <data name="RicercaNessunRisultato" xml:space="preserve">
+    <value>Nessun risultato per «{0}».</value>
+  </data>
+  <data name="RicercaTasti" xml:space="preserve">
+    <value>Invio apre il primo risultato, Esc chiude.</value>
   </data>
 </root>

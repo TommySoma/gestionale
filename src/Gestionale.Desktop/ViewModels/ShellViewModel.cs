@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Gestionale.Desktop.Risorse;
 using Gestionale.Desktop.Servizi;
 
 namespace Gestionale.Desktop.ViewModels;
@@ -66,7 +65,8 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
     /// <summary>Data e ora correnti; nei test si fissa per avere schermate ripetibili.</summary>
     public TimeProvider Orologio { get; init; } = TimeProvider.System;
 
-    public string EtichettaRicerca => Testi.RicercaGlobaleInArrivo;
+    /// <summary>La casella di ricerca in cima alla finestra.</summary>
+    public RicercaGlobaleViewModel Ricerca => field ??= new(this);
 
     [ObservableProperty]
     public partial ViewModelBase? Contenuto { get; set; }

@@ -27,7 +27,11 @@ La barra laterale mostra solo le pagine che il ruolo può aprire.
 
 ## La giornata: pagina Oggi
 
-È la pagina iniziale. Mostra gli **interventi di oggi** con il loro stato, le **scadenze** scadute o entro sette giorni e i **preventivi** in attesa di risposta. Ogni riga apre la sua scheda.
+È la pagina iniziale. In alto ci sono i numeri chiave (interventi di oggi, scadenze già passate, rapporti da trasmettere, preventivi in attesa): ognuno apre la sua lista. Sotto ci sono gli **interventi di oggi** con il loro stato e le **scadenze** scadute o entro sette giorni. Ogni riga apre la sua scheda.
+
+## Ricerca
+
+La casella in cima alla finestra cerca insieme clienti, impianti e preventivi, secondo ciò che il ruolo può vedere (il Tecnico, per esempio, solo i propri impianti). Bastano due caratteri: Invio apre il primo risultato, Esc svuota la casella.
 
 ![Pagina Oggi](immagini/oggi.png)
 

@@ -133,6 +133,16 @@ internal static partial class DatiFittizi
             "/api/scadenze" => ElencoScadenze(),
             "/api/listino" => new { elementi = Listino(), totale = 3, numeroPagina = 1, dimensione = 50 },
             "/api/preventivi" => new { elementi = ElencoPreventivi(), totale = 3, numeroPagina = 1, dimensione = 50 },
+            "/api/clienti" => new
+            {
+                elementi = new object[]
+                {
+                    new { clienteId = Cliente, tipo = "privato", nomeVisualizzato = "Rossi Mario", codiceFiscale = "RSSMRA80A01D612X", partitaIva = (string?)null, comunePrincipale = "Firenze", versione = 1 },
+                },
+                totale = 1,
+                numeroPagina = 1,
+                dimensione = 5,
+            },
             _ when percorso == $"/api/preventivi/{PreventivoEmesso}" => SchedaPreventivo(PreventivoEmesso, "emesso", 7, scaduto: true),
             _ when percorso == $"/api/preventivi/{PreventivoBozza}" => SchedaPreventivo(PreventivoBozza, "bozza", null, scaduto: false),
             _ when percorso == $"/api/preventivi/{PreventivoAccettato}" => SchedaPreventivo(PreventivoAccettato, "accettato", 6, scaduto: false),
