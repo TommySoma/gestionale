@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -25,7 +26,7 @@
           <StackPanel Spacing="6">
             <WrapPanel ItemSpacing="12" LineSpacing="6">
               <TextBlock Classes="titolo2" Text="{Binding Titolo}" TextWrapping="Wrap" />
-              <Border Classes="distintivo" Classes.inScadenza="{Binding Scaduto}">
+              <Border Classes="distintivo" t:Distintivo.Stato="{Binding Stato}">
                 <StackPanel Orientation="Horizontal" Spacing="4">
                   <Path Classes="icona" Data="{StaticResource IconaAvviso}" Width="12" Height="12" IsVisible="{Binding Scaduto}" />
                   <TextBlock Text="{Binding Stato}" />

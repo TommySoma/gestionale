@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -33,7 +34,7 @@
                           Command="{Binding $parent[UserControl].((vm:OggiViewModel)DataContext).ApriInterventoCommand}" CommandParameter="{Binding}">
                     <DockPanel>
                       <TextBlock DockPanel.Dock="Left" Width="104" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding Orario}" />
-                      <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center">
+                      <Border DockPanel.Dock="Right" Classes="distintivo" VerticalAlignment="Center" t:Distintivo.Stato="{Binding Stato}">
                         <TextBlock Text="{Binding Stato}" />
                       </Border>
                       <StackPanel Spacing="2">

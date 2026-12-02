@@ -45,6 +45,13 @@
 
     <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <!-- Con una sola pagina i pulsanti non servono. -->
+        <StackPanel.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="PuoPrecedente" />
+            <Binding Path="PuoSuccessiva" />
+          </MultiBinding>
+        </StackPanel.IsVisible>
         <Button Classes="secondario" Content="{x:Static r:Testi.Precedente}" IsEnabled="{Binding PuoPrecedente}" Command="{Binding PrecedenteCommand}" />
         <Button Classes="secondario" Content="{x:Static r:Testi.Successiva}" IsEnabled="{Binding PuoSuccessiva}" Command="{Binding SuccessivaCommand}" />
       </StackPanel>
@@ -59,7 +66,7 @@
           <TextBlock Grid.Column="2" Classes="secondario" FontSize="12" FontWeight="SemiBold" Text="{x:Static r:Testi.ColTipo}" />
           <TextBlock Grid.Column="3" Classes="secondario" FontSize="12" FontWeight="SemiBold" Text="{x:Static r:Testi.ColData}" />
           <TextBlock Grid.Column="4" Classes="secondario" FontSize="12" FontWeight="SemiBold" Text="{x:Static r:Testi.ColRichiamo}" />
-          <Border Grid.Column="5" Width="196" />
+          <Border Grid.Column="5" Width="150" />
         </Grid>
         <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource Bordo}" />
         <Panel>
@@ -97,11 +104,11 @@
                         <TextBlock Classes="secondario" FontSize="13" Text="{Binding UltimoRichiamo}" IsVisible="{Binding HaUltimoRichiamo}" TextWrapping="Wrap" />
                         <SelectableTextBlock Classes="secondario" FontSize="13" Text="{Binding Telefono}" IsVisible="{Binding Telefono, Converter={x:Static ObjectConverters.IsNotNull}}" />
                       </StackPanel>
-                      <StackPanel Grid.Column="5" Width="196" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" HorizontalAlignment="Right"
+                      <StackPanel Grid.Column="5" Width="150" Spacing="0" VerticalAlignment="Center" HorizontalAlignment="Left"
                                   IsVisible="{Binding $parent[UserControl].((vm:ScadenzeViewModel)DataContext).GestisceScadenze}">
-                        <Button Classes="collegamento" Content="{x:Static r:Testi.RegistraRichiamo}"
+                        <Button Classes="collegamento" HorizontalAlignment="Left" Content="{x:Static r:Testi.RegistraRichiamo}"
                                 Command="{Binding $parent[UserControl].((vm:ScadenzeViewModel)DataContext).RegistraRichiamoCommand}" CommandParameter="{Binding}" />
-                        <Button Classes="collegamento" Content="{x:Static r:Testi.CorreggiData}"
+                        <Button Classes="collegamento" HorizontalAlignment="Left" Content="{x:Static r:Testi.CorreggiData}"
                                 Command="{Binding $parent[UserControl].((vm:ScadenzeViewModel)DataContext).CorreggiDataCommand}" CommandParameter="{Binding}" />
                       </StackPanel>
                     </Grid>

@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -55,7 +56,7 @@
                       <Path Grid.Column="0" Margin="0,0,4,0" Classes="icona" Data="{StaticResource IconaAvviso}" Width="12" Height="12" Stroke="{DynamicResource Errore}" IsVisible="{Binding DepositoVicino}" />
                       <TextBlock Grid.Column="1" Text="{Binding Deposito}" TextTrimming="CharacterEllipsis" />
                     </Grid>
-                    <Border Grid.Column="6" Classes="distintivo" Width="110" HorizontalAlignment="Left">
+                    <Border Grid.Column="6" Classes="distintivo" Width="110" HorizontalAlignment="Left" t:Distintivo.Stato="{Binding Stato}">
                       <TextBlock Text="{Binding Stato}" HorizontalAlignment="Center" />
                     </Border>
                   </Grid>

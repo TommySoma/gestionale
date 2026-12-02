@@ -258,6 +258,16 @@
   <Style Selector="Border.distintivo.inRegola Path.icona">
     <Setter Property="Stroke" Value="{DynamicResource Successo}" />
   </Style>
+  <!-- Stato a metà del percorso (pianificato, emesso, convalidato): il colore d'accento. -->
+  <Style Selector="Border.distintivo.accento">
+    <Setter Property="Background" Value="{DynamicResource AccentoTenue}" />
+  </Style>
+  <Style Selector="Border.distintivo.accento TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource Accento}" />
+  </Style>
+  <Style Selector="Border.distintivo.accento Path.icona">
+    <Setter Property="Stroke" Value="{DynamicResource Accento}" />
+  </Style>
   <Style Selector="Border.avvisoErrore">
     <Setter Property="Background" Value="{DynamicResource ErroreTenue}" />
     <Setter Property="BorderBrush" Value="{DynamicResource ErroreBordo}" />

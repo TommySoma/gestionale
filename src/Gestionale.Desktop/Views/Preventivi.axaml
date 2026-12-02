@@ -1,4 +1,5 @@
 <UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:t="using:Gestionale.Desktop.Tema"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Gestionale.Desktop.ViewModels"
              xmlns:r="using:Gestionale.Desktop.Risorse"
@@ -34,6 +35,13 @@
 
     <DockPanel DockPanel.Dock="Bottom" Margin="0,16,0,0">
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+        <!-- Con una sola pagina i pulsanti non servono. -->
+        <StackPanel.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.Or}">
+            <Binding Path="PuoPrecedente" />
+            <Binding Path="PuoSuccessiva" />
+          </MultiBinding>
+        </StackPanel.IsVisible>
         <Button Classes="secondario" Content="{x:Static r:Testi.Precedente}" IsEnabled="{Binding PuoPrecedente}" Command="{Binding PrecedenteCommand}" />
         <Button Classes="secondario" Content="{x:Static r:Testi.Successiva}" IsEnabled="{Binding PuoSuccessiva}" Command="{Binding SuccessivaCommand}" />
       </StackPanel>
@@ -65,7 +73,7 @@
                     <TextBlock Grid.Column="2" Text="{Binding Oggetto}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="3" Text="{Binding Data}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="4" Text="{Binding Totale}" VerticalAlignment="Center" />
-                    <Border Grid.Column="5" Classes="distintivo" Classes.inScadenza="{Binding Scaduto}" Width="100" HorizontalAlignment="Left">
+                    <Border Grid.Column="5" Classes="distintivo" Width="100" HorizontalAlignment="Left" t:Distintivo.Stato="{Binding Stato}">
                       <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
                         <Path Classes="icona" Data="{StaticResource IconaAvviso}" Width="12" Height="12" IsVisible="{Binding Scaduto}" />
                         <TextBlock Text="{Binding Stato}" />
