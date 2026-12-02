@@ -125,7 +125,8 @@ internal static partial class DatiFittizi
             {
                 new { campo = "NUMERO_BOLLINO", messaggio = "nessun bollino assegnato", bloccante = true },
                 new { campo = "TEMPERATURA_FUMI", messaggio = "campo obbligatorio", bloccante = true },
-                new { campo = (string?)null, messaggio = "termine di trasmissione vicino", bloccante = false },
+                // Un avviso vero della validazione SQL (norma.valida_rapporto), non uno inventato: il termine ha già la sua riga.
+                new { campo = "NUMERO_BOLLINO", messaggio = "la potenza 24.5 kW non rientra nella fascia del bollino (prova)", bloccante = false },
             }
             : [],
     };

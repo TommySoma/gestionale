@@ -233,8 +233,8 @@ public sealed class Impaginatore
         {
             Title = titolo,
             Author = autore,
-            Creator = "Gestionale impianti",
-            Producer = "Gestionale impianti (SkiaSharp)",
+            Creator = "Libretto",
+            Producer = "Libretto (SkiaSharp)",
             // Data fissa: lo stesso intervento produce lo stesso file, e i test restano ripetibili.
             Creation = DateTime.UnixEpoch,
             Modified = DateTime.UnixEpoch,

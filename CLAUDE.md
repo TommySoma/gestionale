@@ -1,4 +1,4 @@
-# Gestionale impianti termici e clima
+# Libretto — gestionale per impianti termici e clima
 
 Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installano e manutengono caldaie, climatizzatori e pompe di calore. Trasforma gli obblighi normativi in scadenze e documenti già pronti. Progetto da portfolio, pubblico su GitHub e LinkedIn, con licenza MIT.
 
@@ -22,6 +22,7 @@ Prossimo passo: M6, rilascio dell'MVP (ADR 0010 e 0011), in cinque PR impilate d
 
 ## Decisioni già prese (non riaprirle senza un motivo)
 
+- **Nome del prodotto:** Libretto (scelto il 2/12/2026, sapendo che ACCA ed Edilclima usano "libretto" nei nomi dei loro software). Nomi interni invariati apposta: repository, progetti `Gestionale.*`, `packId` di Velopack, cartella delle preferenze e servizio del portachiavi `Gestionale impianti`; cambiarli farebbe perdere aggiornamenti, preferenze e sessioni salvate.
 - **Settore:** manutenzione e installazione di impianti termici e climatizzazione. La manutenzione è il motore; installazione, interventi e preventivi lo alimentano.
 - **Regioni:** Toscana per prima (catasto SIERT), Lombardia seconda (CURIT). Un'interfaccia comune e un adattatore per regione.
 - **Stack:** Avalonia 12 con MVVM (CommunityToolkit.Mvvm); ASP.NET Core su .NET 10 LTS con minimal API; Npgsql + Dapper per tutto l'accesso ai dati, CRUD compreso (ADR 0003); PostgreSQL 18 con pgvector; migrazioni DbUp (script SQL numerati); xUnit, Testcontainers, pgTAP; Docker Compose con Caddy; Ollama per l'AI locale; Velopack per installer; Serilog e OpenTelemetry.

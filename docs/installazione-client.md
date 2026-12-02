@@ -44,7 +44,7 @@ Le credenziali di accesso restano nel portachiavi del sistema (Gestione credenzi
 
 ## Disinstallare
 
-- **Windows:** Impostazioni > App > App installate > Gestionale impianti > Disinstalla.
-- **macOS:** trascina Gestionale impianti dalla cartella Applicazioni al Cestino.
+- **Windows:** Impostazioni > App > App installate > Libretto > Disinstalla.
+- **macOS:** trascina Libretto dalla cartella Applicazioni al Cestino.
 
 La disinstallazione lascia le preferenze non segrete (server, ultima email, tema) in `impostazioni.json`, nella cartella `Gestionale impianti` dentro `%AppData%` su Windows e dentro `~/Library/Application Support` su macOS: si può cancellare a mano. Per togliere anche la sessione salvata nel portachiavi del sistema, esci dal menu utente prima di disinstallare.

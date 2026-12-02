@@ -13,16 +13,16 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="TitoloApplicazione" xml:space="preserve">
-    <value>Gestionale impianti termici e clima</value>
+    <value>Libretto – impianti termici e clima</value>
   </data>
   <data name="MessaggioBenvenuto" xml:space="preserve">
     <value>Benvenuto. Le funzioni arriveranno con le prossime milestone.</value>
   </data>
   <data name="NomeProdotto" xml:space="preserve">
-    <value>Gestionale impianti</value>
+    <value>Libretto</value>
   </data>
   <data name="NomeBreve" xml:space="preserve">
-    <value>Gestionale</value>
+    <value>Libretto</value>
   </data>
   <data name="Slogan" xml:space="preserve">
     <value>Scadenze e documenti degli impianti, sempre in ordine.</value>
@@ -100,7 +100,7 @@
     <value>Inserisci il codice</value>
   </data>
   <data name="MfaIstruzioni" xml:space="preserve">
-    <value>Apri l'app di autenticazione sul telefono e scrivi il codice a 6 cifre di Gestionale impianti.</value>
+    <value>Apri l'app di autenticazione sul telefono e scrivi il codice a 6 cifre di Libretto.</value>
   </data>
   <data name="MfaCodice" xml:space="preserve">
     <value>Codice a 6 cifre o codice di recupero</value>

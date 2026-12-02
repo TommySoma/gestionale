@@ -73,7 +73,7 @@ jobs:
         run: |
           dotnet tool install --global vpk --version "$VPK_VERSIONE"
           vpk pack --packId Gestionale --packVersion "${{ steps.versione.outputs.valore }}" \
-            --packDir pubblicato --mainExe "${{ matrix.eseguibile }}" --packTitle "Gestionale impianti" \
+            --packDir pubblicato --mainExe "${{ matrix.eseguibile }}" --packTitle "Libretto" \
             --icon "src/Gestionale.Desktop/Assets/${{ matrix.icona }}" \
             --channel "${{ matrix.rid }}" --outputDir rilascio
           ls -l rilascio
@@ -106,5 +106,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: >
           gh release create "$GITHUB_REF_NAME" rilascio/*
-          --title "Gestionale impianti $GITHUB_REF_NAME"
+          --title "Libretto $GITHUB_REF_NAME"
           --notes-file docs/installazione-client.md

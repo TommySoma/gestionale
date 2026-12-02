@@ -1,4 +1,4 @@
-# Piano di sviluppo – Gestionale impianti termici e clima
+# Piano di sviluppo – Libretto, gestionale per impianti termici e clima
 
 Versione del 21 novembre 2026. Questo file è l'esportazione del documento di pianificazione. Le decisioni segnate come "deciso" sono confermate; le sezioni "da validare" vanno verificate sui testi ufficiali prima di scrivere codice.
 
