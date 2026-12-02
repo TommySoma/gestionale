@@ -55,7 +55,7 @@
         <Panel>
           <TextBlock Classes="secondario" FontSize="14" Margin="16,24" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"
                      IsVisible="{Binding Vuoto}" Text="{Binding MessaggioVuoto}" />
-          <ListBox ItemsSource="{Binding Righe}" Background="Transparent" AutomationProperties.Name="{x:Static r:Testi.ImpiantiTitolo}">
+          <ListBox Classes="tabella" ItemsSource="{Binding Righe}" Background="Transparent" AutomationProperties.Name="{x:Static r:Testi.ImpiantiTitolo}">
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:RigaImpianto">
                 <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="44"

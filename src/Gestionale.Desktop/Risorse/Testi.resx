@@ -1497,9 +1497,6 @@
   <data name="ApriPreventivi" xml:space="preserve">
     <value>Apri</value>
   </data>
-  <data name="OggiPreventiviInAttesa" xml:space="preserve">
-    <value>{0} emessi in attesa di risposta, di cui {1} con la validità scaduta</value>
-  </data>
   <data name="RicercaGlobaleInArrivo" xml:space="preserve">
     <value>La ricerca in tutto il gestionale arriverà più avanti: per ora cerca dentro ogni elenco.</value>
   </data>
@@ -2027,12 +2024,6 @@
   </data>
   <data name="ApriRapporto" xml:space="preserve">
     <value>Apri il rapporto</value>
-  </data>
-  <data name="OggiUnRapportoDaTrasmettere" xml:space="preserve">
-    <value>1 rapporto da trasmettere al SIERT.</value>
-  </data>
-  <data name="OggiRapportiDaTrasmettere" xml:space="preserve">
-    <value>{0} rapporti da trasmettere al SIERT.</value>
   </data>
   <data name="ApriRapporti" xml:space="preserve">
     <value>Apri i rapporti</value>
@@ -2888,5 +2879,38 @@
   </data>
   <data name="UsoEdificio" xml:space="preserve">
     <value>Uso dell'edificio</value>
+  </data>
+  <data name="NumeriChiave" xml:space="preserve">
+    <value>Numeri chiave</value>
+  </data>
+  <data name="NumeroInterventiOggi" xml:space="preserve">
+    <value>Interventi di oggi</value>
+  </data>
+  <data name="NumeroScadute" xml:space="preserve">
+    <value>Scadenze già passate</value>
+  </data>
+  <data name="NumeroRapporti" xml:space="preserve">
+    <value>Rapporti da trasmettere</value>
+  </data>
+  <data name="NumeroPreventivi" xml:space="preserve">
+    <value>Preventivi in attesa</value>
+  </data>
+  <data name="OggiEntroSettimana" xml:space="preserve">
+    <value>{0} entro 7 giorni</value>
+  </data>
+  <data name="OggiAlSiert" xml:space="preserve">
+    <value>Non ancora inviati al SIERT</value>
+  </data>
+  <data name="OggiValiditaScaduta" xml:space="preserve">
+    <value>{0} con la validità scaduta</value>
+  </data>
+  <data name="OggiNessunoDaPianificare" xml:space="preserve">
+    <value>Niente da pianificare</value>
+  </data>
+  <data name="OggiNessunInterventoSuggerimento" xml:space="preserve">
+    <value>Gli interventi pianificati per oggi compariranno qui, in ordine di orario.</value>
+  </data>
+  <data name="OggiNessunaScadenzaSuggerimento" xml:space="preserve">
+    <value>Tutti gli impianti sono in regola per questa settimana.</value>
   </data>
 </root>

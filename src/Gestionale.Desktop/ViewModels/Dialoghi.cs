@@ -18,6 +18,9 @@ public abstract partial class DialogoViewModel(ShellViewModel shell) : ViewModel
 {
     protected ShellViewModel Shell { get; } = shell;
 
+    /// <summary>I moduli lunghi si aprono in un pannello a destra, a tutta altezza, invece che al centro.</summary>
+    public virtual bool Laterale => false;
+
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HaErrore))]
     public partial string? Errore { get; set; }

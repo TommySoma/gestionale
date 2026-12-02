@@ -33,12 +33,15 @@ jobs:
           - os: windows-latest
             rid: win-x64
             eseguibile: Gestionale.Desktop.exe
+            icona: icona.ico
           - os: macos-latest
             rid: osx-arm64
             eseguibile: Gestionale.Desktop
+            icona: icona.icns
           - os: macos-latest
             rid: osx-x64
             eseguibile: Gestionale.Desktop
+            icona: icona.icns
     steps:
       - uses: actions/checkout@v7
 
@@ -71,6 +74,7 @@ jobs:
           dotnet tool install --global vpk --version "$VPK_VERSIONE"
           vpk pack --packId Gestionale --packVersion "${{ steps.versione.outputs.valore }}" \
             --packDir pubblicato --mainExe "${{ matrix.eseguibile }}" --packTitle "Gestionale impianti" \
+            --icon "src/Gestionale.Desktop/Assets/${{ matrix.icona }}" \
             --channel "${{ matrix.rid }}" --outputDir rilascio
           ls -l rilascio
 
