@@ -370,6 +370,22 @@
     <Setter Property="CornerRadius" Value="16,0,0,16" />
   </Style>
 
+  <!-- Ricerca globale: riquadro dei risultati sotto la casella. -->
+  <Style Selector="Border.risultatiRicerca">
+    <Setter Property="BoxShadow" Value="0 8 24 0 #33000000" />
+  </Style>
+  <Style Selector="Button.rigaRicerca">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="16,8" />
+    <Setter Property="MinHeight" Value="44" />
+  </Style>
+  <Style Selector="Button.rigaRicerca:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentoTenue}" />
+  </Style>
+
   <!-- Numeri chiave della pagina Oggi -->
   <Style Selector="Button.numeroChiave">
     <Setter Property="Background" Value="{DynamicResource Superficie}" />
