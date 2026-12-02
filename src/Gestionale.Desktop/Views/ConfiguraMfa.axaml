@@ -10,7 +10,7 @@
       <DockPanel>
         <TextBlock DockPanel.Dock="Right" Classes="secondario" FontSize="14" VerticalAlignment="Center" Text="{Binding Email}" />
         <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
-          <Path Classes="icona" Data="{StaticResource IconaGoccia}" Stroke="{DynamicResource Accento}" Width="24" Height="24" />
+          <Path Classes="icona" Data="{StaticResource IconaFiamma}" Stroke="{DynamicResource Accento}" Width="24" Height="24" />
           <TextBlock Text="{x:Static r:Testi.NomeProdotto}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
         </StackPanel>
       </DockPanel>

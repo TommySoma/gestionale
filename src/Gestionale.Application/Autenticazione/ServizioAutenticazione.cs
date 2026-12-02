@@ -69,7 +69,7 @@ public sealed class ServizioAutenticazione(
 {
     private const int NumeroCodiciRecupero = 10;
     private const string AlfabetoCodiciRecupero = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-    private const string EmittenteTotp = "Gestionale impianti";
+    private const string EmittenteTotp = "Libretto";
 
     // Hash calcolato una volta: verificarlo per email inesistenti rende i tempi
     // di risposta simili a quelli di un'email esistente.

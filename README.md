@@ -1,4 +1,4 @@
-# Gestionale impianti termici e clima
+# Libretto — gestionale per impianti termici e clima
 
 Gestionale desktop on-premise (Windows e macOS) per piccole imprese che installano e manutengono caldaie, climatizzatori e pompe di calore. Trasforma gli obblighi normativi in scadenze e documenti già pronti.
 

@@ -10,7 +10,7 @@
       <Border DockPanel.Dock="Left" Width="232" Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Bordo}" BorderThickness="0,0,1,0" Padding="12,16">
         <DockPanel>
           <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Height="48" Margin="12,0,0,12">
-            <Path Classes="icona" Data="{StaticResource IconaGoccia}" Stroke="{DynamicResource Accento}" Width="24" Height="24" />
+            <Path Classes="icona" Data="{StaticResource IconaFiamma}" Stroke="{DynamicResource Accento}" Width="24" Height="24" />
             <TextBlock Text="{x:Static r:Testi.NomeBreve}" FontSize="16" FontWeight="Bold" VerticalAlignment="Center" />
           </StackPanel>
           <!-- Voci raggruppate per area; con molti gruppi su uno schermo basso la lista scorre. -->
