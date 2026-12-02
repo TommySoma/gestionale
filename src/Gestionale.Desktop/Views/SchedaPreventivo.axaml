@@ -14,14 +14,29 @@
             <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ScaricaPdf}" Click="ScaricaPdf_Click" />
             <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.Modifica}" Command="{Binding ModificaCommand}" IsVisible="{Binding PuoModificare}" />
             <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.Emetti}" Command="{Binding EmettiCommand}" IsVisible="{Binding PuoModificare}" />
-            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.Elimina}" Foreground="{DynamicResource Errore}"
-                    Command="{Binding EliminaCommand}" IsVisible="{Binding PuoModificare}" />
             <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.SegnaAccettato}" Command="{Binding AccettaCommand}" IsVisible="{Binding PuoRispondere}" />
             <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.SegnaRifiutato}" Command="{Binding RifiutaCommand}" IsVisible="{Binding PuoRispondere}" />
             <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.GeneraIntervento}" Command="{Binding GeneraInterventoCommand}" IsVisible="{Binding PuoGenerareIntervento}" />
-            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ApriIntervento}" Command="{Binding ApriInterventoCommand}" IsVisible="{Binding HaIntervento}" />
-            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.AnnullaPreventivo}" Foreground="{DynamicResource Errore}"
-                    Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" />
+            <Button Classes="secondario" Margin="0,0,8,8" AutomationProperties.Name="{x:Static r:Testi.AltreAzioni}">
+              <Button.IsVisible>
+                <MultiBinding Converter="{x:Static BoolConverters.Or}">
+                  <Binding Path="HaIntervento" />
+                  <Binding Path="PuoModificare" />
+                  <Binding Path="PuoAnnullare" />
+                </MultiBinding>
+              </Button.IsVisible>
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="{x:Static r:Testi.Altro}" VerticalAlignment="Center" />
+                <Path Classes="icona" Data="{StaticResource IconaGiu}" Width="14" Height="14" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                  <MenuItem Header="{x:Static r:Testi.ApriIntervento}" Command="{Binding ApriInterventoCommand}" IsVisible="{Binding HaIntervento}" />
+                  <MenuItem Header="{x:Static r:Testi.Elimina}" Command="{Binding EliminaCommand}" IsVisible="{Binding PuoModificare}" Foreground="{DynamicResource Errore}" />
+                  <MenuItem Header="{x:Static r:Testi.AnnullaPreventivo}" Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" Foreground="{DynamicResource Errore}" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
           </WrapPanel>
           <StackPanel Spacing="6">
             <WrapPanel ItemSpacing="12" LineSpacing="6">

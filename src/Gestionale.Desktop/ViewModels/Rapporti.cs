@@ -398,6 +398,10 @@ public partial class SchedaRapportoViewModel(ShellViewModel shell, Guid rapporto
     [ObservableProperty]
     public partial string Stato { get; set; } = "";
 
+    /// <summary>Passi del percorso del rapporto, vuoto se annullato.</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<PassoPercorso> Passi { get; set; } = [];
+
     [ObservableProperty]
     public partial string? Sottotitolo { get; set; }
 
@@ -486,6 +490,7 @@ public partial class SchedaRapportoViewModel(ShellViewModel shell, Guid rapporto
         _versione = r.Versione;
         Titolo = string.Format(CultureInfo.CurrentCulture, Testi.TitoloRapporto, FormatoRapporti.Modello(r.Modello));
         Stato = FormatoRapporti.Stato(r.Stato);
+        Passi = Percorso.Rapporto(r.Stato);
         Sottotitolo = string.Join(" · ", new[] { Testo(r.Dati, "responsabile_impianto") ?? Testo(r.Dati, "ragione_sociale"), Testo(r.Dati, "indirizzo_impianto") }
             .Where(v => !string.IsNullOrEmpty(v)));
         DataControllo = FormatoImpianti.PerSelettore(r.DataControllo);

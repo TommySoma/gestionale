@@ -245,6 +245,10 @@ public partial class SchedaDichiarazioneViewModel(ShellViewModel shell, Guid dic
     [ObservableProperty]
     public partial string Stato { get; set; } = "";
 
+    /// <summary>Passi del percorso del documento, vuoto se annullato.</summary>
+    [ObservableProperty]
+    public partial IReadOnlyList<PassoPercorso> Passi { get; set; } = [];
+
     [ObservableProperty]
     public partial string? Sottotitolo { get; set; }
 
@@ -428,6 +432,7 @@ public partial class SchedaDichiarazioneViewModel(ShellViewModel shell, Guid dic
             ? Testi.TitoloBozzaDichiarazione
             : string.Format(CultureInfo.CurrentCulture, Testi.TitoloDichiarazione, FormatoDichiarazioni.Numero(d.Numero, d.Anno));
         Stato = FormatoDichiarazioni.Stato(d.Stato);
+        Passi = Percorso.Dichiarazione(d.Stato, d.DepositoRichiesto, d.DepositataIl);
         Sottotitolo = string.Join(" · ", new[] { d.Committente, d.Luogo }.Where(v => !string.IsNullOrEmpty(v)));
         var ambito = voci.Ambiti.FirstOrDefault(a => a.Codice == d.Ambito);
         Ambito = ambito is null ? d.Ambito : $"{d.Ambito}) {ambito.Descrizione}";

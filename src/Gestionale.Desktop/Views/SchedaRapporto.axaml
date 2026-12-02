@@ -19,10 +19,20 @@
                     IsVisible="{Binding PuoRiaprire}" IsEnabled="{Binding !InCorso}" />
             <Button Classes="primario" Margin="0,0,8,8" Content="{x:Static r:Testi.Firma}" Command="{Binding FirmaCommand}"
                     IsVisible="{Binding PuoFirmare}" IsEnabled="{Binding !InCorso}" />
-            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ApriImpianto}" Command="{Binding ApriImpiantoCommand}" />
-            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.ApriIntervento}" Command="{Binding ApriInterventoCommand}" IsVisible="{Binding HaIntervento}" />
-            <Button Classes="secondario" Margin="0,0,8,8" Content="{x:Static r:Testi.AnnullaRapporto}" Foreground="{DynamicResource Errore}"
-                    Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" />
+            <Button Classes="secondario" Margin="0,0,8,8" AutomationProperties.Name="{x:Static r:Testi.AltreAzioni}">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="{x:Static r:Testi.Altro}" VerticalAlignment="Center" />
+                <Path Classes="icona" Data="{StaticResource IconaGiu}" Width="14" Height="14" />
+              </StackPanel>
+              <Button.Flyout>
+                <MenuFlyout Placement="BottomEdgeAlignedRight">
+                  <MenuItem Header="{x:Static r:Testi.ApriImpianto}" Command="{Binding ApriImpiantoCommand}" />
+                  <MenuItem Header="{x:Static r:Testi.ApriIntervento}" Command="{Binding ApriInterventoCommand}" IsVisible="{Binding HaIntervento}" />
+                  <Separator IsVisible="{Binding PuoAnnullare}" />
+                  <MenuItem Header="{x:Static r:Testi.AnnullaRapporto}" Command="{Binding AnnullaCommand}" IsVisible="{Binding PuoAnnullare}" Foreground="{DynamicResource Errore}" />
+                </MenuFlyout>
+              </Button.Flyout>
+            </Button>
           </WrapPanel>
           <StackPanel Spacing="6">
             <WrapPanel ItemSpacing="12" LineSpacing="6">
@@ -35,40 +45,77 @@
           </StackPanel>
         </DockPanel>
 
+        <!-- Percorso del documento: i passi raggiunti con la spunta, quello attuale in evidenza. -->
+        <ItemsControl ItemsSource="{Binding Passi}" AutomationProperties.Name="{x:Static r:Testi.PercorsoDocumento}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:PassoPercorso">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Classes="trattoPercorso" Classes.raggiunto="{Binding Raggiunto}" IsVisible="{Binding !Primo}" />
+                <Border Classes="pallinoPercorso" Classes.raggiunto="{Binding Raggiunto}">
+                  <Path Classes="icona" Data="{StaticResource IconaSpunta}" Width="12" Height="12" IsVisible="{Binding Raggiunto}" />
+                </Border>
+                <TextBlock Classes="passoPercorso" Classes.corrente="{Binding Corrente}" Classes.raggiunto="{Binding Raggiunto}"
+                           Text="{Binding Nome}" VerticalAlignment="Center" Margin="0,0,8,0" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
         <Border Classes="avvisoErrore" IsVisible="{Binding HaErrore}">
           <TextBlock Text="{Binding Errore}" TextWrapping="Wrap" />
         </Border>
         <Border Classes="avvisoSuccesso" IsVisible="{Binding HaAvviso}">
           <TextBlock Text="{Binding Avviso}" TextWrapping="Wrap" />
         </Border>
-        <Border Classes="avvisoAttenzione" IsVisible="{Binding TermineVicino}">
-          <TextBlock Text="{Binding Termine}" TextWrapping="Wrap" />
-        </Border>
         <Border Classes="avvisoAttenzione" IsVisible="{Binding Annullamento, Converter={x:Static ObjectConverters.IsNotNull}}">
           <TextBlock Text="{Binding Annullamento}" TextWrapping="Wrap" />
         </Border>
-        <Border Classes="avvisoErrore" IsVisible="{Binding HaErroriGenerali}">
-          <StackPanel Spacing="4">
-            <TextBlock FontWeight="SemiBold" Text="{x:Static r:Testi.ErroriDaCorreggere}" />
-            <ItemsControl ItemsSource="{Binding ErroriGenerali}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="x:String">
-                  <TextBlock Text="{Binding}" TextWrapping="Wrap" />
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
-          </StackPanel>
-        </Border>
-        <Border Classes="avvisoAttenzione" IsVisible="{Binding HaAvvisi}">
-          <StackPanel Spacing="4">
-            <TextBlock FontWeight="SemiBold" Text="{x:Static r:Testi.AvvisiRapporto}" />
-            <ItemsControl ItemsSource="{Binding Avvisi}">
-              <ItemsControl.ItemTemplate>
-                <DataTemplate x:DataType="x:String">
-                  <TextBlock Text="{Binding}" TextWrapping="Wrap" />
-                </DataTemplate>
-              </ItemsControl.ItemTemplate>
-            </ItemsControl>
+        <!-- Un solo riquadro per quello che resta da fare: termine, errori che bloccano, avvisi. -->
+        <Border Classes="scheda" Padding="20,16">
+          <Border.IsVisible>
+            <MultiBinding Converter="{x:Static BoolConverters.Or}">
+              <Binding Path="TermineVicino" />
+              <Binding Path="HaErroriGenerali" />
+              <Binding Path="HaAvvisi" />
+            </MultiBinding>
+          </Border.IsVisible>
+          <StackPanel Spacing="12">
+            <TextBlock FontSize="16" FontWeight="SemiBold" Text="{x:Static r:Testi.DaSistemare}" />
+            <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding TermineVicino}">
+              <Path Classes="icona attenzione" Data="{StaticResource IconaInfo}" Width="18" Height="18" VerticalAlignment="Top" />
+              <TextBlock Text="{Binding Termine}" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding HaErroriGenerali}">
+              <TextBlock Classes="secondario" FontSize="12" FontWeight="SemiBold" Text="{x:Static r:Testi.ErroriDaCorreggere}" />
+              <ItemsControl ItemsSource="{Binding ErroriGenerali}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,4">
+                      <Path Classes="icona errore" Data="{StaticResource IconaNo}" Width="18" Height="18" VerticalAlignment="Top" />
+                      <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding HaAvvisi}">
+              <TextBlock Classes="secondario" FontSize="12" FontWeight="SemiBold" Text="{x:Static r:Testi.AvvisiRapporto}" />
+              <ItemsControl ItemsSource="{Binding Avvisi}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,0,0,4">
+                      <Path Classes="icona attenzione" Data="{StaticResource IconaAvviso}" Width="18" Height="18" VerticalAlignment="Top" />
+                      <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
           </StackPanel>
         </Border>
       </StackPanel>
