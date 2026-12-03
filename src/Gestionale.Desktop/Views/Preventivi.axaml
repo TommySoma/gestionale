@@ -68,7 +68,7 @@
                 <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="44"
                         Command="{Binding $parent[UserControl].((vm:PreventiviViewModel)DataContext).ApriCommand}" CommandParameter="{Binding}">
                   <Grid ColumnDefinitions="1.2*,2*,3*,1.6*,1.2*,Auto" Margin="4,0">
-                    <TextBlock Grid.Column="0" Text="{Binding Numero}" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="0" Text="{Binding Numero}" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" VerticalAlignment="Center" />
                     <TextBlock Grid.Column="1" Text="{Binding Cliente}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="2" Text="{Binding Oggetto}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="3" Text="{Binding Data}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />

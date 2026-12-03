@@ -212,7 +212,7 @@
                           <TextBlock Text="{Binding Stato}" />
                         </Border>
                         <StackPanel Spacing="2">
-                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" />
+                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" />
                           <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
                         </StackPanel>
                       </DockPanel>
@@ -243,7 +243,7 @@
                           <TextBlock Text="{Binding Stato}" />
                         </Border>
                         <StackPanel Spacing="2">
-                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" />
+                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" />
                           <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
                         </StackPanel>
                       </DockPanel>
@@ -274,7 +274,7 @@
                           <TextBlock Text="{Binding Stato}" />
                         </Border>
                         <StackPanel Spacing="2">
-                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" />
+                          <TextBlock Text="{Binding Titolo}" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" />
                           <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
                         </StackPanel>
                       </DockPanel>

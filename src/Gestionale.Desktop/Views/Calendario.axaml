@@ -46,7 +46,7 @@
                       ToolTip.Tip="{x:Static r:Testi.SuggerimentoTrascinaDaPianificare}"
                       Command="{Binding $parent[UserControl].((vm:CalendarioViewModel)DataContext).ApriCommand}" CommandParameter="{Binding Id}">
                 <StackPanel Spacing="2">
-                  <TextBlock Text="{Binding Cliente}" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding Cliente}" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" TextTrimming="CharacterEllipsis" />
                   <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
                 </StackPanel>
               </Button>

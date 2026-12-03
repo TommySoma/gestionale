@@ -61,7 +61,7 @@
                 <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="44"
                         Command="{Binding $parent[UserControl].((vm:ImpiantiViewModel)DataContext).ApriCommand}" CommandParameter="{Binding}">
                   <Grid ColumnDefinitions="2*,2*,3*,1.5*,Auto" Margin="4,0">
-                    <TextBlock Grid.Column="0" Text="{Binding Cliente}" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Grid.Column="0" Text="{Binding Cliente}" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="1" Text="{Binding Tipo}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="2" Text="{Binding Indirizzo}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="3" Classes="codice" Text="{Binding Codice}" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
