@@ -31,6 +31,8 @@
           <SolidColorBrush x:Key="AccentoDisabilitato" Color="#A9B6CC" />
           <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
           <SolidColorBrush x:Key="Sfondo" Color="#F4F6FA" />
+          <!-- Celle del giorno di oggi nel calendario: appena diverse dalla superficie. -->
+          <SolidColorBrush x:Key="CellaOggi" Color="#F4F6FA" />
           <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
           <SolidColorBrush x:Key="Bordo" Color="#E1E6EE" />
           <SolidColorBrush x:Key="BordoCampo" Color="#CDD4DF" />
@@ -68,6 +70,7 @@
           <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2C3A5A" />
           <SolidColorBrush x:Key="TestoSuAccento" Color="#0A1224" />
           <SolidColorBrush x:Key="Sfondo" Color="#0A0F1C" />
+          <SolidColorBrush x:Key="CellaOggi" Color="#1A2540" />
           <SolidColorBrush x:Key="Superficie" Color="#151E33" />
           <SolidColorBrush x:Key="Bordo" Color="#26324B" />
           <SolidColorBrush x:Key="BordoCampo" Color="#34425E" />
@@ -577,7 +580,7 @@
     <Setter Property="BorderThickness" Value="1,0,0,0" />
   </Style>
   <Style Selector="Border.cella.oggi">
-    <Setter Property="Background" Value="{DynamicResource Sfondo}" />
+    <Setter Property="Background" Value="{DynamicResource CellaOggi}" />
   </Style>
   <!-- Dove si sta per lasciare un intervento trascinato. -->
   <Style Selector="Border.cella.bersaglio">
