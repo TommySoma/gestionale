@@ -88,7 +88,7 @@
                         <TextBlock Text="{Binding Stato}" />
                       </Border>
                       <StackPanel Spacing="2">
-                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" Text="{Binding Titolo}" />
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" Text="{Binding Titolo}" />
                         <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
                       </StackPanel>
                     </DockPanel>
@@ -134,7 +134,7 @@
                             <TextBlock Text="{Binding Urgenza}" />
                           </StackPanel>
                         </Border>
-                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" Text="{Binding Cliente}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" Text="{Binding Cliente}" TextTrimming="CharacterEllipsis" />
                         <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis">
                           <Run Text="{Binding Tipo}" />
                           <Run Text="·" />

@@ -177,7 +177,7 @@
                   <TextBlock Classes="titoloGruppo" Margin="16,10,16,4" IsVisible="{Binding PrimoDelGruppo}" Text="{Binding Gruppo}" />
                   <Button Classes="rigaRicerca" Command="{Binding $parent[UserControl].((vm:ShellViewModel)DataContext).Ricerca.ApriCommand}" CommandParameter="{Binding}">
                     <StackPanel Spacing="2">
-                      <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" TextTrimming="CharacterEllipsis" Text="{Binding Titolo}" />
+                      <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" TextTrimming="CharacterEllipsis" Text="{Binding Titolo}" />
                       <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis" Text="{Binding Dettaglio}" />
                     </StackPanel>
                   </Button>

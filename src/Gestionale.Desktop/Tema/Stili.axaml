@@ -1,28 +1,31 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Design system minimo del piano: palette neutra, un solo accento (blu petrolio),
+  <!-- Design system minimo del piano: palette neutra, blu notte come accento, petrolio per
+       collegamenti e icone, oro solo per i dettagli della barra laterale e l'avatar,
        colori di stato sempre accompagnati da icona e testo, griglia a 8 px.
        Tema chiaro e scuro: ogni colore ha le due varianti e le viste lo usano con
        DynamicResource, così il cambio di tema vale subito. Contrasti almeno AA (4,5:1). -->
   <Styles.Resources>
     <ResourceDictionary>
-      <!-- Accento per i controlli Fluent: stesso blu petrolio, con le gradazioni esplicite. -->
+      <!-- Accento per i controlli Fluent: stesso blu notte, con le gradazioni esplicite. -->
       <Color x:Key="SystemAccentColor">#16325C</Color>
-      <Color x:Key="SystemAccentColorDark1">#084652</Color>
-      <Color x:Key="SystemAccentColorDark2">#06343D</Color>
-      <Color x:Key="SystemAccentColorDark3">#042329</Color>
-      <Color x:Key="SystemAccentColorLight1">#2C7887</Color>
-      <Color x:Key="SystemAccentColorLight2">#4FB0C1</Color>
-      <Color x:Key="SystemAccentColorLight3">#7CC8D4</Color>
+      <Color x:Key="SystemAccentColorDark1">#0E2142</Color>
+      <Color x:Key="SystemAccentColorDark2">#0A1730</Color>
+      <Color x:Key="SystemAccentColorDark3">#060E1F</Color>
+      <Color x:Key="SystemAccentColorLight1">#3A5A8C</Color>
+      <Color x:Key="SystemAccentColorLight2">#8FB3F5</Color>
+      <Color x:Key="SystemAccentColorLight3">#B5CDFA</Color>
 
-      <!-- Uguali nei due temi: il pannello del marchio e il pulsante di pericolo. -->
-      <SolidColorBrush x:Key="SfondoMarca" Color="#0B5C6B" />
-      <SolidColorBrush x:Key="AccentoSuScuro" Color="#D7E7EA" />
+      <!-- Uguali nei due temi: il pannello del marchio (come la barra laterale) e il pulsante di pericolo. -->
+      <SolidColorBrush x:Key="SfondoMarca" Color="#0F1F3A" />
+      <SolidColorBrush x:Key="AccentoSuScuro" Color="#D5DEEC" />
       <SolidColorBrush x:Key="Pericolo" Color="#B42318" />
 
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
           <SolidColorBrush x:Key="Accento" Color="#16325C" />
+          <!-- Titoli delle righe che si aprono (cliente, numero, intervento): nel chiaro il blu notte. -->
+          <SolidColorBrush x:Key="TitoloRiga" Color="#16325C" />
           <SolidColorBrush x:Key="AccentoScuro" Color="#0E2142" />
           <SolidColorBrush x:Key="AccentoTenue" Color="#E9EEF7" />
           <SolidColorBrush x:Key="AccentoDisabilitato" Color="#A9B6CC" />
@@ -46,7 +49,7 @@
           <SolidColorBrush x:Key="AttenzioneTenue" Color="#FFFAEB" />
           <SolidColorBrush x:Key="AttenzioneBordo" Color="#FEDF89" />
           <SolidColorBrush x:Key="Velo" Color="#7A172026" />
-          <!-- Proposta premium: blu notte primario, petrolio secondario, oro terziario (5-10%). -->
+          <!-- Blu notte primario, petrolio secondario, oro terziario (5-10% della superficie). -->
           <SolidColorBrush x:Key="Secondario" Color="#0E7C86" />
           <SolidColorBrush x:Key="SecondarioTenue" Color="#E3F3F4" />
           <SolidColorBrush x:Key="Terziario" Color="#C9972F" />
@@ -58,15 +61,17 @@
         <ResourceDictionary x:Key="Dark">
           <!-- Sul fondo scuro l'accento si schiarisce e il testo sopra diventa scuro. -->
           <SolidColorBrush x:Key="Accento" Color="#8FB3F5" />
+          <!-- Nello scuro i titoli restano neutri: il celeste farebbe concorrenza al petrolio dei collegamenti. -->
+          <SolidColorBrush x:Key="TitoloRiga" Color="#F2F5FA" />
           <SolidColorBrush x:Key="AccentoScuro" Color="#B5CDFA" />
           <SolidColorBrush x:Key="AccentoTenue" Color="#18264A" />
           <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2C3A5A" />
           <SolidColorBrush x:Key="TestoSuAccento" Color="#0A1224" />
           <SolidColorBrush x:Key="Sfondo" Color="#0A0F1C" />
-          <SolidColorBrush x:Key="Superficie" Color="#111829" />
-          <SolidColorBrush x:Key="Bordo" Color="#1F2A40" />
-          <SolidColorBrush x:Key="BordoCampo" Color="#2E3B55" />
-          <SolidColorBrush x:Key="Divisore" Color="#1A2337" />
+          <SolidColorBrush x:Key="Superficie" Color="#151E33" />
+          <SolidColorBrush x:Key="Bordo" Color="#26324B" />
+          <SolidColorBrush x:Key="BordoCampo" Color="#34425E" />
+          <SolidColorBrush x:Key="Divisore" Color="#1F2940" />
           <SolidColorBrush x:Key="Testo" Color="#E7ECF5" />
           <SolidColorBrush x:Key="TestoSecondario" Color="#A3AEC2" />
           <SolidColorBrush x:Key="TestoTenue" Color="#8B97AD" />
@@ -599,7 +604,7 @@
     <Setter Property="BorderBrush" Value="{DynamicResource SuccessoBordo}" />
   </Style>
 
-  <!-- Proposta premium: barra laterale blu notte, schede con ombra leggera, oro solo sui dettagli. -->
+  <!-- Barra laterale blu notte, schede con ombra leggera, oro solo sui dettagli. -->
   <Style Selector="Border.scheda">
     <Setter Property="BorderBrush" Value="{DynamicResource Bordo}" />
     <Setter Property="CornerRadius" Value="10" />

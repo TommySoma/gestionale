@@ -136,7 +136,7 @@
                         </Border>
                         <TextBlock DockPanel.Dock="Right" FontSize="14" Margin="0,0,16,0" VerticalAlignment="Center" Text="{Binding Totale}" />
                         <StackPanel Spacing="2">
-                          <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" Text="{Binding Numero}" />
+                          <TextBlock FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" Text="{Binding Numero}" />
                           <TextBlock Classes="secondario" FontSize="13" TextTrimming="CharacterEllipsis">
                             <Run Text="{Binding Oggetto}" />
                             <Run Text="·" />

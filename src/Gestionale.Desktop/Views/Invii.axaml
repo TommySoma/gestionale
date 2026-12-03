@@ -57,7 +57,7 @@
                 <Button Background="Transparent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="44"
                         Command="{Binding $parent[UserControl].((vm:InviiViewModel)DataContext).ApriCommand}" CommandParameter="{Binding}">
                   <Grid ColumnDefinitions="1.6*,0.8*,3*,0.6*,Auto" Margin="4,0">
-                    <TextBlock Grid.Column="0" Text="{Binding Creato}" FontWeight="SemiBold" Foreground="{DynamicResource Accento}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="0" Text="{Binding Creato}" FontWeight="SemiBold" Foreground="{DynamicResource TitoloRiga}" VerticalAlignment="Center" />
                     <TextBlock Grid.Column="1" Text="{Binding Modello}" VerticalAlignment="Center" />
                     <TextBlock Grid.Column="2" Text="{Binding NomeFile}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <TextBlock Grid.Column="3" Text="{Binding Righe}" VerticalAlignment="Center" />
