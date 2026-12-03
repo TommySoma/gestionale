@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Petrolio: la tavolozza originale, monocromatica, con dettagli sabbia.
+       Contiene solo i colori che cambiano da una palette all'altra; quelli di stato
+       (errore, attenzione, successo) sono in Stili.axaml e restano uguali in tutte.
+       I contrasti minimi li controlla TestPalette. -->
+  <Color x:Key="SystemAccentColor">#0B5C6B</Color>
+  <Color x:Key="SystemAccentColorDark1">#084652</Color>
+  <Color x:Key="SystemAccentColorDark2">#06343D</Color>
+  <Color x:Key="SystemAccentColorDark3">#042329</Color>
+  <Color x:Key="SystemAccentColorLight1">#2C7887</Color>
+  <Color x:Key="SystemAccentColorLight2">#4FB0C1</Color>
+  <Color x:Key="SystemAccentColorLight3">#7CC8D4</Color>
+
+  <!-- Pannello delle schermate di accesso, uguale nei due temi. -->
+  <SolidColorBrush x:Key="SfondoMarca" Color="#0B5C6B" />
+  <SolidColorBrush x:Key="AccentoSuScuro" Color="#D7E7EA" />
+  <SolidColorBrush x:Key="LogoMarca" Color="#E2B865" />
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Accento" Color="#0B5C6B" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#084652" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#E6F0F2" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#9BB9BF" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#0B5C6B" />
+      <SolidColorBrush x:Key="Sfondo" Color="#F4F6F7" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#F4F6F7" />
+      <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bordo" Color="#DCE1E4" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#C9D0D4" />
+      <SolidColorBrush x:Key="Divisore" Color="#EEF1F3" />
+      <SolidColorBrush x:Key="Testo" Color="#172026" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#55626B" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#66727A" />
+      <SolidColorBrush x:Key="Secondario" Color="#0B6B7C" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#E6F0F2" />
+      <SolidColorBrush x:Key="Terziario" Color="#D4A24C" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#0A3940" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#D3E5E8" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#8FB2B8" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#12505A" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Accento" Color="#4FB0C1" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#7CC8D4" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#16353B" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2E4A50" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#06232A" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#EEF3F4" />
+      <SolidColorBrush x:Key="Sfondo" Color="#0F1417" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#1D292E" />
+      <SolidColorBrush x:Key="Superficie" Color="#171E22" />
+      <SolidColorBrush x:Key="Bordo" Color="#2A343A" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#3A464D" />
+      <SolidColorBrush x:Key="Divisore" Color="#242D33" />
+      <SolidColorBrush x:Key="Testo" Color="#E6EBEE" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#A3B0B8" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#8D9AA2" />
+      <SolidColorBrush x:Key="Secondario" Color="#5CC2D1" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#14353A" />
+      <SolidColorBrush x:Key="Terziario" Color="#E2B865" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#0A1114" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#C8D6DA" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#7A939A" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#15272C" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

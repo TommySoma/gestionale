@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Grafite: grigi neutri, collegamenti blu.
+       Contiene solo i colori che cambiano da una palette all'altra; quelli di stato
+       (errore, attenzione, successo) sono in Stili.axaml e restano uguali in tutte.
+       I contrasti minimi li controlla TestPalette. -->
+  <Color x:Key="SystemAccentColor">#2B3440</Color>
+  <Color x:Key="SystemAccentColorDark1">#1B222B</Color>
+  <Color x:Key="SystemAccentColorDark2">#12171D</Color>
+  <Color x:Key="SystemAccentColorDark3">#0A0D11</Color>
+  <Color x:Key="SystemAccentColorLight1">#4A5563</Color>
+  <Color x:Key="SystemAccentColorLight2">#C3CAD4</Color>
+  <Color x:Key="SystemAccentColorLight3">#DDE2E8</Color>
+
+  <!-- Pannello delle schermate di accesso, uguale nei due temi. -->
+  <SolidColorBrush x:Key="SfondoMarca" Color="#1C2127" />
+  <SolidColorBrush x:Key="AccentoSuScuro" Color="#DADDE2" />
+  <SolidColorBrush x:Key="LogoMarca" Color="#8FB2F2" />
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Accento" Color="#2B3440" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#1B222B" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#ECEEF1" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#AEB4BC" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#1F2630" />
+      <SolidColorBrush x:Key="Sfondo" Color="#F5F5F6" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#F2F3F5" />
+      <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bordo" Color="#E2E4E8" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#CED2D8" />
+      <SolidColorBrush x:Key="Divisore" Color="#EEEFF2" />
+      <SolidColorBrush x:Key="Testo" Color="#16191E" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#565D68" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#6A717C" />
+      <SolidColorBrush x:Key="Secondario" Color="#2459C4" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#E8EFFC" />
+      <SolidColorBrush x:Key="Terziario" Color="#8FB2F2" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#1C2127" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#DADDE2" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#979EA8" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#2C333C" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Accento" Color="#C3CAD4" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#DDE2E8" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#262B33" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#3A414B" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#14171C" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#F1F3F5" />
+      <SolidColorBrush x:Key="Sfondo" Color="#101215" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#22262C" />
+      <SolidColorBrush x:Key="Superficie" Color="#181B20" />
+      <SolidColorBrush x:Key="Bordo" Color="#2B3038" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#3B424C" />
+      <SolidColorBrush x:Key="Divisore" Color="#23272E" />
+      <SolidColorBrush x:Key="Testo" Color="#E8EAED" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#A7ADB6" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#8E949E" />
+      <SolidColorBrush x:Key="Secondario" Color="#7EA6F0" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#1A2740" />
+      <SolidColorBrush x:Key="Terziario" Color="#8FB2F2" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#0B0D10" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#CDD1D7" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#828A95" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#1E2228" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

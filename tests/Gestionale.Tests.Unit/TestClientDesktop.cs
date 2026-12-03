@@ -301,6 +301,42 @@ public sealed class TestPreferenzaTema
 
         Assert.Equal(CodiciTema.Sistema, new PreferenzaTema(archivio, _ => { }).Corrente);
     }
+
+    [Fact]
+    public void Senza_scelta_all_avvio_si_applica_la_palette_predefinita()
+    {
+        Gestionale.Desktop.Tema.Palette? applicata = null;
+        var tema = new PreferenzaTema(new ArchivioImpostazioniInMemoria(), _ => { }, p => applicata = p);
+
+        tema.ApplicaSalvato();
+
+        Assert.Same(Gestionale.Desktop.Tema.CatalogoPalette.BluNotte, applicata);
+    }
+
+    [Fact]
+    public void La_palette_scelta_si_applica_subito_e_resta_insieme_alla_modalita()
+    {
+        var archivio = new ArchivioImpostazioniInMemoria();
+        Gestionale.Desktop.Tema.Palette? applicata = null;
+        var tema = new PreferenzaTema(archivio, _ => { }, p => applicata = p);
+
+        tema.Imposta(CodiciTema.Scuro);
+        tema.ImpostaPalette("bosco");
+
+        Assert.Equal("bosco", applicata?.Codice);
+        Assert.Equal("bosco", archivio.Carica().Palette);
+        Assert.Equal("scuro", archivio.Carica().Tema);
+        Assert.Equal("bosco", new PreferenzaTema(archivio, _ => { }).Palette.Codice);
+    }
+
+    [Fact]
+    public void Una_palette_sconosciuta_nelle_impostazioni_torna_alla_predefinita()
+    {
+        var archivio = new ArchivioImpostazioniInMemoria();
+        archivio.Salva(new Impostazioni { Palette = "arcobaleno" });
+
+        Assert.Same(Gestionale.Desktop.Tema.CatalogoPalette.BluNotte, new PreferenzaTema(archivio, _ => { }).Palette);
+    }
 }
 
 public sealed class TestPortachiavi

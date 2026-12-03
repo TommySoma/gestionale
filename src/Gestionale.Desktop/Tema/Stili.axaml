@@ -1,45 +1,20 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <!-- Design system minimo del piano: palette neutra, blu notte come accento, petrolio per
-       collegamenti e icone, oro solo per i dettagli della barra laterale e l'avatar,
+  <!-- Design system minimo del piano: palette neutra, un accento, un colore per collegamenti e
+       icone, un terzo colore solo per i dettagli della barra laterale e l'avatar,
        colori di stato sempre accompagnati da icona e testo, griglia a 8 px.
+       I colori della palette (accento, fondi, testi, barra laterale) sono in Tema/Palette e
+       si scelgono dalla finestra Aspetto; qui restano quelli uguali in ogni palette.
        Tema chiaro e scuro: ogni colore ha le due varianti e le viste lo usano con
-       DynamicResource, così il cambio di tema vale subito. Contrasti almeno AA (4,5:1). -->
+       DynamicResource, così il cambio di tema o di palette vale subito. Contrasti almeno AA (4,5:1). -->
   <Styles.Resources>
     <ResourceDictionary>
-      <!-- Accento per i controlli Fluent: stesso blu notte, con le gradazioni esplicite. -->
-      <Color x:Key="SystemAccentColor">#16325C</Color>
-      <Color x:Key="SystemAccentColorDark1">#0E2142</Color>
-      <Color x:Key="SystemAccentColorDark2">#0A1730</Color>
-      <Color x:Key="SystemAccentColorDark3">#060E1F</Color>
-      <Color x:Key="SystemAccentColorLight1">#3A5A8C</Color>
-      <Color x:Key="SystemAccentColorLight2">#8FB3F5</Color>
-      <Color x:Key="SystemAccentColorLight3">#B5CDFA</Color>
-
-      <!-- Uguali nei due temi: il pannello del marchio (come la barra laterale) e il pulsante di pericolo. -->
-      <SolidColorBrush x:Key="SfondoMarca" Color="#0F1F3A" />
-      <SolidColorBrush x:Key="AccentoSuScuro" Color="#D5DEEC" />
+      <!-- Uguale nei due temi: il pulsante di pericolo. -->
       <SolidColorBrush x:Key="Pericolo" Color="#B42318" />
 
+      <!-- Colori di stato: non cambiano con la palette, così rosso vuol dire sempre la stessa cosa. -->
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
-          <SolidColorBrush x:Key="Accento" Color="#16325C" />
-          <!-- Titoli delle righe che si aprono (cliente, numero, intervento): nel chiaro il blu notte. -->
-          <SolidColorBrush x:Key="TitoloRiga" Color="#16325C" />
-          <SolidColorBrush x:Key="AccentoScuro" Color="#0E2142" />
-          <SolidColorBrush x:Key="AccentoTenue" Color="#E9EEF7" />
-          <SolidColorBrush x:Key="AccentoDisabilitato" Color="#A9B6CC" />
-          <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Sfondo" Color="#F4F6FA" />
-          <!-- Celle del giorno di oggi nel calendario: appena diverse dalla superficie. -->
-          <SolidColorBrush x:Key="CellaOggi" Color="#F4F6FA" />
-          <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
-          <SolidColorBrush x:Key="Bordo" Color="#E1E6EE" />
-          <SolidColorBrush x:Key="BordoCampo" Color="#CDD4DF" />
-          <SolidColorBrush x:Key="Divisore" Color="#EDF0F5" />
-          <SolidColorBrush x:Key="Testo" Color="#121A2B" />
-          <SolidColorBrush x:Key="TestoSecondario" Color="#526075" />
-          <SolidColorBrush x:Key="TestoTenue" Color="#68768A" />
           <SolidColorBrush x:Key="TestoDistintivo" Color="#3D4950" />
           <SolidColorBrush x:Key="Errore" Color="#B42318" />
           <SolidColorBrush x:Key="ErroreTenue" Color="#FEF3F2" />
@@ -51,33 +26,8 @@
           <SolidColorBrush x:Key="AttenzioneTenue" Color="#FFFAEB" />
           <SolidColorBrush x:Key="AttenzioneBordo" Color="#FEDF89" />
           <SolidColorBrush x:Key="Velo" Color="#7A172026" />
-          <!-- Blu notte primario, petrolio secondario, oro terziario (5-10% della superficie). -->
-          <SolidColorBrush x:Key="Secondario" Color="#0E7C86" />
-          <SolidColorBrush x:Key="SecondarioTenue" Color="#E3F3F4" />
-          <SolidColorBrush x:Key="Terziario" Color="#C9972F" />
-          <SolidColorBrush x:Key="SfondoBarra" Color="#0F1F3A" />
-          <SolidColorBrush x:Key="TestoBarra" Color="#D5DEEC" />
-          <SolidColorBrush x:Key="TestoBarraTenue" Color="#8394B0" />
-          <SolidColorBrush x:Key="VoceBarraAttiva" Color="#1C335C" />
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
-          <!-- Sul fondo scuro l'accento si schiarisce e il testo sopra diventa scuro. -->
-          <SolidColorBrush x:Key="Accento" Color="#8FB3F5" />
-          <!-- Nello scuro i titoli restano neutri: il celeste farebbe concorrenza al petrolio dei collegamenti. -->
-          <SolidColorBrush x:Key="TitoloRiga" Color="#F2F5FA" />
-          <SolidColorBrush x:Key="AccentoScuro" Color="#B5CDFA" />
-          <SolidColorBrush x:Key="AccentoTenue" Color="#18264A" />
-          <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2C3A5A" />
-          <SolidColorBrush x:Key="TestoSuAccento" Color="#0A1224" />
-          <SolidColorBrush x:Key="Sfondo" Color="#0A0F1C" />
-          <SolidColorBrush x:Key="CellaOggi" Color="#1A2540" />
-          <SolidColorBrush x:Key="Superficie" Color="#151E33" />
-          <SolidColorBrush x:Key="Bordo" Color="#26324B" />
-          <SolidColorBrush x:Key="BordoCampo" Color="#34425E" />
-          <SolidColorBrush x:Key="Divisore" Color="#1F2940" />
-          <SolidColorBrush x:Key="Testo" Color="#E7ECF5" />
-          <SolidColorBrush x:Key="TestoSecondario" Color="#A3AEC2" />
-          <SolidColorBrush x:Key="TestoTenue" Color="#8B97AD" />
           <SolidColorBrush x:Key="TestoDistintivo" Color="#C5CFD5" />
           <SolidColorBrush x:Key="Errore" Color="#F97066" />
           <SolidColorBrush x:Key="ErroreTenue" Color="#3A1715" />
@@ -89,13 +39,6 @@
           <SolidColorBrush x:Key="AttenzioneTenue" Color="#33260C" />
           <SolidColorBrush x:Key="AttenzioneBordo" Color="#7A4E0E" />
           <SolidColorBrush x:Key="Velo" Color="#B3000000" />
-          <SolidColorBrush x:Key="Secondario" Color="#4CC3C9" />
-          <SolidColorBrush x:Key="SecondarioTenue" Color="#10302F" />
-          <SolidColorBrush x:Key="Terziario" Color="#E6B85C" />
-          <SolidColorBrush x:Key="SfondoBarra" Color="#060A14" />
-          <SolidColorBrush x:Key="TestoBarra" Color="#C9D3E4" />
-          <SolidColorBrush x:Key="TestoBarraTenue" Color="#6F7D96" />
-          <SolidColorBrush x:Key="VoceBarraAttiva" Color="#15213A" />
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
 
@@ -611,7 +554,7 @@
   <Style Selector="Border.scheda">
     <Setter Property="BorderBrush" Value="{DynamicResource Bordo}" />
     <Setter Property="CornerRadius" Value="10" />
-    <Setter Property="BoxShadow" Value="0 1 2 0 #0F1F3A0F, 0 6 16 0 #0F1F3A0A" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #0000000F, 0 6 16 0 #0000000A" />
   </Style>
   <Style Selector="Button.numeroChiave">
     <Setter Property="CornerRadius" Value="10" />
@@ -680,5 +623,22 @@
   </Style>
   <Style Selector="Button.numeroChiave.attenzione Path.icona">
     <Setter Property="Stroke" Value="{DynamicResource Attenzione}" />
+  </Style>
+
+  <!-- Finestra Aspetto: riquadri delle palette con l'anteprima; quello scelto ha il bordo dell'accento. -->
+  <Style Selector="Button.riquadroPalette">
+    <Setter Property="Background" Value="{DynamicResource Superficie}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Bordo}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="10" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.riquadroPalette:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentoTenue}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BordoCampo}" />
+  </Style>
+  <Style Selector="Button.riquadroPalette.scelta /template/ ContentPresenter">
+    <Setter Property="BorderBrush" Value="{DynamicResource Accento}" />
   </Style>
 </Styles>

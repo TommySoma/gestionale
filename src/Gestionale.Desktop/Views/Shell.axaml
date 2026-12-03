@@ -128,14 +128,7 @@
                     Content="{Binding Iniziali}" AutomationProperties.Name="{x:Static r:Testi.MenuUtente}">
               <Button.Flyout>
                 <MenuFlyout>
-                  <MenuItem Header="{x:Static r:Testi.Tema}">
-                    <MenuItem Header="{x:Static r:Testi.TemaSistema}" ToggleType="Radio" GroupName="tema" IsChecked="{Binding TemaSistema, Mode=OneWay}"
-                              Command="{Binding ScegliTemaCommand}" CommandParameter="sistema" />
-                    <MenuItem Header="{x:Static r:Testi.TemaChiaro}" ToggleType="Radio" GroupName="tema" IsChecked="{Binding TemaChiaro, Mode=OneWay}"
-                              Command="{Binding ScegliTemaCommand}" CommandParameter="chiaro" />
-                    <MenuItem Header="{x:Static r:Testi.TemaScuro}" ToggleType="Radio" GroupName="tema" IsChecked="{Binding TemaScuro, Mode=OneWay}"
-                              Command="{Binding ScegliTemaCommand}" CommandParameter="scuro" />
-                  </MenuItem>
+                  <MenuItem Header="{x:Static r:Testi.AspettoMenu}" Command="{Binding ApriAspettoCommand}" />
                   <Separator />
                   <MenuItem Header="{x:Static r:Testi.Esci}" Command="{Binding EsciCommand}" />
                 </MenuFlyout>
