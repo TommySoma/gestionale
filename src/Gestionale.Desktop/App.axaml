@@ -4,7 +4,7 @@
              xmlns:v="using:Gestionale.Desktop.Views"
              x:Class="Gestionale.Desktop.App"
              RequestedThemeVariant="Default">
-  <!-- Il tema segue il sistema; l'utente può fissarlo dal menu utente (Servizi/PreferenzaTema). -->
+  <!-- Il tema segue il sistema; l'utente può fissarlo, e scegliere la palette, dalla finestra Aspetto (Servizi/PreferenzaTema). -->
   <Application.DataTemplates>
     <DataTemplate DataType="vm:AccessoViewModel"><v:AccessoView /></DataTemplate>
     <DataTemplate DataType="vm:VerificaMfaViewModel"><v:VerificaMfaView /></DataTemplate>
@@ -62,7 +62,17 @@
     <DataTemplate DataType="vm:InterventoDaPreventivoViewModel"><v:InterventoDaPreventivoView /></DataTemplate>
     <DataTemplate DataType="vm:OggiViewModel"><v:OggiView /></DataTemplate>
     <DataTemplate DataType="vm:ConfermaViewModel"><v:ConfermaView /></DataTemplate>
+    <DataTemplate DataType="vm:AspettoViewModel"><v:AspettoView /></DataTemplate>
   </Application.DataTemplates>
+
+  <!-- La palette scelta: App.ApplicaPalette sostituisce questo dizionario. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Gestionale.Desktop/Tema/Palette/BluNotte.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
 
   <Application.Styles>
     <FluentTheme />

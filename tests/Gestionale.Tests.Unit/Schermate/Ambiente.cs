@@ -70,6 +70,10 @@ internal static class Schermate
             return true;
         }, TestContext.Current.CancellationToken);
 
+    /// <summary>Preferenze in memoria; la palette si applica davvero all'applicazione, come nel programma.</summary>
+    public static PreferenzaTema PreferenzaDiProva() =>
+        new(new ArchivioImpostazioniInMemoria(), _ => { }, palette => ((App)Avalonia.Application.Current!).ApplicaPalette(palette));
+
     public static Task<(ShellViewModel Shell, Window Finestra)> ApriAsync(params Permesso[] permessi) =>
         ApriComeAsync(Guid.NewGuid(), "Anna", "Verdi", "responsabile_tecnico", permessi);
 
@@ -81,7 +85,7 @@ internal static class Schermate
         await api.AccediAsync("anna.verdi@prova.example", "password-di-prova-lunga");
 
         var profilo = new Profilo(utenteId, Guid.NewGuid(), "anna.verdi@prova.example", nome, cognome, [ruolo], permessi);
-        var shell = new ShellViewModel(api, profilo, new NavigazioneMuta(), new PreferenzaTema(new ArchivioImpostazioniInMemoria(), _ => { }))
+        var shell = new ShellViewModel(api, profilo, new NavigazioneMuta(), PreferenzaDiProva())
         {
             Orologio = new OrologioFisso(new DateTimeOffset(2027, 1, 13, 9, 0, 0, TimeSpan.Zero)),
         };

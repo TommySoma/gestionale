@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Gestionale.Desktop.ViewModels"
+             xmlns:c="using:Gestionale.Desktop.Controlli"
+             xmlns:r="using:Gestionale.Desktop.Risorse"
+             x:Class="Gestionale.Desktop.Views.AspettoView"
+             x:DataType="vm:AspettoViewModel">
+  <StackPanel Margin="24" Spacing="24">
+    <StackPanel Spacing="4">
+      <TextBlock Text="{x:Static r:Testi.Aspetto}" FontSize="20" FontWeight="Bold" />
+      <TextBlock Classes="secondario" Text="{x:Static r:Testi.AspettoNota}" />
+    </StackPanel>
+
+    <StackPanel Spacing="8">
+      <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Modalita}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <ToggleButton Classes="filtro" Content="{x:Static r:Testi.TemaSistema}" IsChecked="{Binding ModalitaSistema}" />
+        <ToggleButton Classes="filtro" Content="{x:Static r:Testi.TemaChiaro}" IsChecked="{Binding ModalitaChiara}" />
+        <ToggleButton Classes="filtro" Content="{x:Static r:Testi.TemaScuro}" IsChecked="{Binding ModalitaScura}" />
+      </StackPanel>
+    </StackPanel>
+
+    <StackPanel Spacing="8">
+      <TextBlock Classes="etichetta" Text="{x:Static r:Testi.Palette}" />
+      <!-- Ogni riquadro disegna una finestra in miniatura nei colori della sua palette, nella modalità attuale. -->
+      <ItemsControl ItemsSource="{Binding Palette}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><WrapPanel ItemSpacing="12" LineSpacing="12" /></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:VocePalette">
+            <Button Classes="riquadroPalette" Classes.scelta="{Binding Scelta}"
+                    Command="{Binding $parent[ItemsControl].((vm:AspettoViewModel)DataContext).ScegliPaletteCommand}" CommandParameter="{Binding}"
+                    AutomationProperties.Name="{Binding Nome}">
+              <StackPanel Spacing="8">
+                <c:PaletteLocale Palette="{Binding Palette}">
+                  <Border CornerRadius="6" ClipToBounds="True" Width="160" Height="96" BorderThickness="1" BorderBrush="{DynamicResource Bordo}">
+                    <Grid ColumnDefinitions="44,*">
+                      <Border Background="{DynamicResource SfondoBarra}" Padding="7,9">
+                        <StackPanel Spacing="7">
+                          <Ellipse Width="10" Height="10" Fill="{DynamicResource Terziario}" HorizontalAlignment="Left" />
+                          <Border Height="12" CornerRadius="3" Background="{DynamicResource VoceBarraAttiva}" BorderBrush="{DynamicResource Terziario}" BorderThickness="2,0,0,0" />
+                          <Border Height="4" Width="24" CornerRadius="2" Background="{DynamicResource TestoBarraTenue}" HorizontalAlignment="Left" />
+                          <Border Height="4" Width="18" CornerRadius="2" Background="{DynamicResource TestoBarraTenue}" HorizontalAlignment="Left" />
+                        </StackPanel>
+                      </Border>
+                      <Border Grid.Column="1" Background="{DynamicResource Sfondo}" Padding="8">
+                        <Border Background="{DynamicResource Superficie}" CornerRadius="4" BorderThickness="1" BorderBrush="{DynamicResource Bordo}" Padding="7">
+                          <StackPanel Spacing="5">
+                            <Border Height="5" Width="48" CornerRadius="2" Background="{DynamicResource Testo}" HorizontalAlignment="Left" />
+                            <Border Height="4" Width="64" CornerRadius="2" Background="{DynamicResource TestoTenue}" HorizontalAlignment="Left" />
+                            <Border Height="4" Width="34" CornerRadius="2" Background="{DynamicResource Secondario}" HorizontalAlignment="Left" />
+                            <Border Height="12" Width="40" CornerRadius="3" Background="{DynamicResource Accento}" HorizontalAlignment="Right" />
+                          </StackPanel>
+                        </Border>
+                      </Border>
+                    </Grid>
+                  </Border>
+                </c:PaletteLocale>
+                <TextBlock Text="{Binding Nome}" FontWeight="SemiBold" />
+              </StackPanel>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+
+    <Button Classes="secondario" HorizontalAlignment="Right" IsCancel="True" IsDefault="True"
+            Content="{x:Static r:Testi.Chiudi}" Command="{Binding AnnullaCommand}" />
+  </StackPanel>
+</UserControl>

@@ -2934,4 +2934,34 @@
   <data name="RicercaTasti" xml:space="preserve">
     <value>Invio apre il primo risultato, Esc chiude.</value>
   </data>
+  <data name="Aspetto" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="AspettoMenu" xml:space="preserve">
+    <value>Aspetto…</value>
+  </data>
+  <data name="AspettoNota" xml:space="preserve">
+    <value>Le scelte valgono subito e restano su questo computer.</value>
+  </data>
+  <data name="Modalita" xml:space="preserve">
+    <value>Modalità</value>
+  </data>
+  <data name="Palette" xml:space="preserve">
+    <value>Palette</value>
+  </data>
+  <data name="PaletteBluNotte" xml:space="preserve">
+    <value>Blu notte</value>
+  </data>
+  <data name="PalettePetrolio" xml:space="preserve">
+    <value>Petrolio</value>
+  </data>
+  <data name="PaletteGrafite" xml:space="preserve">
+    <value>Grafite</value>
+  </data>
+  <data name="PaletteBosco" xml:space="preserve">
+    <value>Bosco</value>
+  </data>
+  <data name="PaletteBordeaux" xml:space="preserve">
+    <value>Bordeaux</value>
+  </data>
 </root>

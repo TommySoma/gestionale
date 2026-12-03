@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Blu notte: accento blu notte, collegamenti petrolio, dettagli oro.
+       Contiene solo i colori che cambiano da una palette all'altra; quelli di stato
+       (errore, attenzione, successo) sono in Stili.axaml e restano uguali in tutte.
+       I contrasti minimi li controlla TestPalette. -->
+  <Color x:Key="SystemAccentColor">#16325C</Color>
+  <Color x:Key="SystemAccentColorDark1">#0E2142</Color>
+  <Color x:Key="SystemAccentColorDark2">#0A1730</Color>
+  <Color x:Key="SystemAccentColorDark3">#060E1F</Color>
+  <Color x:Key="SystemAccentColorLight1">#3A5A8C</Color>
+  <Color x:Key="SystemAccentColorLight2">#8FB3F5</Color>
+  <Color x:Key="SystemAccentColorLight3">#B5CDFA</Color>
+
+  <!-- Pannello delle schermate di accesso, uguale nei due temi. -->
+  <SolidColorBrush x:Key="SfondoMarca" Color="#0F1F3A" />
+  <SolidColorBrush x:Key="AccentoSuScuro" Color="#D5DEEC" />
+  <SolidColorBrush x:Key="LogoMarca" Color="#E6B85C" />
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Accento" Color="#16325C" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#0E2142" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#E9EEF7" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#A9B6CC" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#16325C" />
+      <SolidColorBrush x:Key="Sfondo" Color="#F4F6FA" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#F4F6FA" />
+      <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bordo" Color="#E1E6EE" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#CDD4DF" />
+      <SolidColorBrush x:Key="Divisore" Color="#EDF0F5" />
+      <SolidColorBrush x:Key="Testo" Color="#121A2B" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#526075" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#627083" />
+      <SolidColorBrush x:Key="Secondario" Color="#0C737D" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#E3F3F4" />
+      <SolidColorBrush x:Key="Terziario" Color="#C9972F" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#0F1F3A" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#D5DEEC" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#8D9DB8" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#1C335C" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Accento" Color="#8FB3F5" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#B5CDFA" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#18264A" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2C3A5A" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#0A1224" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#F2F5FA" />
+      <SolidColorBrush x:Key="Sfondo" Color="#0A0F1C" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#1A2540" />
+      <SolidColorBrush x:Key="Superficie" Color="#151E33" />
+      <SolidColorBrush x:Key="Bordo" Color="#26324B" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#34425E" />
+      <SolidColorBrush x:Key="Divisore" Color="#1F2940" />
+      <SolidColorBrush x:Key="Testo" Color="#E7ECF5" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#A3AEC2" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#8B97AD" />
+      <SolidColorBrush x:Key="Secondario" Color="#4CC3C9" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#10302F" />
+      <SolidColorBrush x:Key="Terziario" Color="#E6B85C" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#060A14" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#C9D3E4" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#7D8BA4" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#18243F" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

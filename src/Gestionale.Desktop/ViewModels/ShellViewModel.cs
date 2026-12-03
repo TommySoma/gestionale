@@ -408,20 +408,9 @@ public partial class ShellViewModel(ClientApi api, Profilo profilo, INavigazione
         return risposta;
     }
 
-    public bool TemaSistema => tema.Corrente == CodiciTema.Sistema;
-
-    public bool TemaChiaro => tema.Corrente == CodiciTema.Chiaro;
-
-    public bool TemaScuro => tema.Corrente == CodiciTema.Scuro;
-
+    /// <summary>Modalità chiara o scura e palette dei colori, in una finestra con le anteprime.</summary>
     [RelayCommand]
-    private void ScegliTema(string codice)
-    {
-        tema.Imposta(codice);
-        OnPropertyChanged(nameof(TemaSistema));
-        OnPropertyChanged(nameof(TemaChiaro));
-        OnPropertyChanged(nameof(TemaScuro));
-    }
+    private void ApriAspetto() => MostraDialogo(new AspettoViewModel(this, tema));
 
     public void MostraDialogo(ViewModelBase dialogo) => Dialogo = dialogo;
 

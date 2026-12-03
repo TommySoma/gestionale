@@ -10,7 +10,7 @@ Il gestionale aiuta a compilare e a non dimenticare: i documenti che produce van
 2. Accedi con email e password. Se il tuo ruolo lo richiede, inserisci il codice a sei cifre dell'app di autenticazione.
 3. Titolare e Amministratore di sistema, al primo accesso, configurano il secondo fattore: inquadrano il codice QR con l'app (Google Authenticator, Microsoft Authenticator, Aegis e simili) e conservano i **codici di recupero** in un posto sicuro.
 
-Riaprendo il programma nella stessa giornata non serve accedere di nuovo. Dal menu utente, in alto a destra, si cambia il tema (chiaro, scuro o come il sistema) e si esce.
+Riaprendo il programma nella stessa giornata non serve accedere di nuovo. Dal menu utente, in alto a destra, si apre **Aspetto**, dove si sceglie la modalità (chiara, scura o come il sistema) e una delle cinque palette di colori (Blu notte, Petrolio, Grafite, Bosco, Bordeaux): le scelte valgono subito e restano sul computer. Dallo stesso menu si esce.
 
 ## Cosa vede ciascuno
 

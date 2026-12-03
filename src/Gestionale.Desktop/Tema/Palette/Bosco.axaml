@@ -1,0 +1,70 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Bosco: verde scuro, collegamenti blu lago, dettagli ottone.
+       Contiene solo i colori che cambiano da una palette all'altra; quelli di stato
+       (errore, attenzione, successo) sono in Stili.axaml e restano uguali in tutte.
+       I contrasti minimi li controlla TestPalette. -->
+  <Color x:Key="SystemAccentColor">#1F4D3A</Color>
+  <Color x:Key="SystemAccentColorDark1">#153829</Color>
+  <Color x:Key="SystemAccentColorDark2">#0F2A1F</Color>
+  <Color x:Key="SystemAccentColorDark3">#091C14</Color>
+  <Color x:Key="SystemAccentColorLight1">#3E7059</Color>
+  <Color x:Key="SystemAccentColorLight2">#8CC7A6</Color>
+  <Color x:Key="SystemAccentColorLight3">#B0DBC2</Color>
+
+  <!-- Pannello delle schermate di accesso, uguale nei due temi. -->
+  <SolidColorBrush x:Key="SfondoMarca" Color="#13291F" />
+  <SolidColorBrush x:Key="AccentoSuScuro" Color="#D4E2DA" />
+  <SolidColorBrush x:Key="LogoMarca" Color="#E0BE55" />
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Accento" Color="#1F4D3A" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#153829" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#E8F1EC" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#A6BDB1" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#1F4D3A" />
+      <SolidColorBrush x:Key="Sfondo" Color="#F4F6F3" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#F1F4EF" />
+      <SolidColorBrush x:Key="Superficie" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="Bordo" Color="#DFE5DE" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#CAD3C9" />
+      <SolidColorBrush x:Key="Divisore" Color="#ECF0EB" />
+      <SolidColorBrush x:Key="Testo" Color="#15201A" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#52615A" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#66746C" />
+      <SolidColorBrush x:Key="Secondario" Color="#2D6A8A" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#E5F0F5" />
+      <SolidColorBrush x:Key="Terziario" Color="#C9A227" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#13291F" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#D4E2DA" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#8EAA9C" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#1F3D2F" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Accento" Color="#8CC7A6" />
+      <SolidColorBrush x:Key="AccentoScuro" Color="#B0DBC2" />
+      <SolidColorBrush x:Key="AccentoTenue" Color="#162E23" />
+      <SolidColorBrush x:Key="AccentoDisabilitato" Color="#2B4537" />
+      <SolidColorBrush x:Key="TestoSuAccento" Color="#0A1A12" />
+      <SolidColorBrush x:Key="TitoloRiga" Color="#F0F5F2" />
+      <SolidColorBrush x:Key="Sfondo" Color="#0C1410" />
+      <SolidColorBrush x:Key="CellaOggi" Color="#1C2D24" />
+      <SolidColorBrush x:Key="Superficie" Color="#142019" />
+      <SolidColorBrush x:Key="Bordo" Color="#25352C" />
+      <SolidColorBrush x:Key="BordoCampo" Color="#34473C" />
+      <SolidColorBrush x:Key="Divisore" Color="#1E2B24" />
+      <SolidColorBrush x:Key="Testo" Color="#E6EEE9" />
+      <SolidColorBrush x:Key="TestoSecondario" Color="#A4B5AB" />
+      <SolidColorBrush x:Key="TestoTenue" Color="#8B9D92" />
+      <SolidColorBrush x:Key="Secondario" Color="#74B8D6" />
+      <SolidColorBrush x:Key="SecondarioTenue" Color="#132A35" />
+      <SolidColorBrush x:Key="Terziario" Color="#E0BE55" />
+      <SolidColorBrush x:Key="SfondoBarra" Color="#07100B" />
+      <SolidColorBrush x:Key="TestoBarra" Color="#C8D8CE" />
+      <SolidColorBrush x:Key="TestoBarraTenue" Color="#789686" />
+      <SolidColorBrush x:Key="VoceBarraAttiva" Color="#15261D" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
